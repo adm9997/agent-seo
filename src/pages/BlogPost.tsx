@@ -83,43 +83,13 @@ const BlogPost = () => {
       </Helmet>
 
       <div className="min-h-screen bg-white">
-        {/* Mobile Navigation Bar */}
-        <nav className="fixed w-full bg-white/95 backdrop-blur-md z-50 border-b border-gray-100 top-0 mobile-header">
-          <div className="container-responsive">
-            <div className="flex justify-between items-center h-16">
-              <div className="flex items-center space-x-3">
-                <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="w-10 h-10" />
-                <span className="text-xl font-bold text-blue-900">IAC Marketing</span>
-              </div>
-              
-              <div className="flex items-center space-x-2">
-                <Button 
-                  variant="outline" 
-                  onClick={handleBackToBlog}
-                  size="sm"
-                  className="text-xs px-3 py-2"
-                >
-                  ← Blog
-                </Button>
-                <Button 
-                  onClick={() => window.open('https://wa.me/5547997194857', '_blank')} 
-                  size="sm" 
-                  className="bg-blue-600 hover:bg-blue-700 text-xs px-3 py-2"
-                >
-                  Contato
-                </Button>
-              </div>
-            </div>
-          </div>
-        </nav>
-
         {/* Header */}
-        <div className="pt-24 pb-8 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 via-white to-gray-50">
+        <div className="pt-20 pb-8 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 via-white to-gray-50">
           <div className="max-w-4xl mx-auto">
             <Button 
               variant="outline" 
               onClick={handleBackToBlog}
-              className="mb-6 hidden sm:flex"
+              className="mb-6"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
               Voltar ao Blog

@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, User, Search, MessageCircle, Phone, Mail, MapPin, Clock, TrendingUp, Target, Award, Zap, CheckCircle, Star, Globe, Instagram, Facebook, ExternalLink, Menu, X } from 'lucide-react';
+import { ArrowRight, User, Search, MessageCircle, Phone, Mail, MapPin, Clock, TrendingUp, Target, Award, Zap, CheckCircle, Star, Globe, Instagram, Facebook, ExternalLink } from 'lucide-react';
 import { Helmet } from 'react-helmet';
 import { blogPosts, categories, searchBlogPosts, getBlogPostsByCategory, getFeaturedPosts } from '@/data/blogPosts';
 import BlogPostCard from '@/components/blog/BlogPostCard';
@@ -19,7 +19,6 @@ import empresariosImage from '@/assets/empresarios-marketing-2025.jpg';
 const Blog = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   
   const [searchQuery, setSearchQuery] = useState(searchParams.get('search') || '');
   const [selectedCategory, setSelectedCategory] = useState(searchParams.get('category') || 'all');
@@ -29,58 +28,7 @@ const Blog = () => {
 
   const scrollToContact = () => {
     window.open('https://wa.me/5547997194857?text=Olá%20gostaria%20de%20colocar%20meu%20site%20no%20ar%20com%20a%20IAC%20Marketing%20Digital', '_blank');
-    setIsMobileMenuOpen(false);
   };
-
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
-  };
-
-  const handleNavigation = (path: string) => {
-    if (path.startsWith('/#')) {
-      // For hash links, navigate to home and then scroll
-      if (window.location.pathname !== '/') {
-        navigate('/');
-        setTimeout(() => {
-          const element = document.getElementById(path.substring(2));
-          if (element) {
-            element.scrollIntoView({ behavior: 'smooth' });
-          }
-        }, 100);
-      } else {
-        const element = document.getElementById(path.substring(2));
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }
-      }
-    } else {
-      navigate(path);
-    }
-    setIsMobileMenuOpen(false);
-  };
-
-  // Close mobile menu when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent | TouchEvent) => {
-      if (isMobileMenuOpen) {
-        const target = e.target as Element;
-        const nav = target.closest('nav');
-        if (!nav) {
-          setIsMobileMenuOpen(false);
-        }
-      }
-    };
-
-    if (isMobileMenuOpen) {
-      document.addEventListener('touchstart', handleClickOutside);
-      document.addEventListener('click', handleClickOutside);
-    }
-
-    return () => {
-      document.removeEventListener('touchstart', handleClickOutside);
-      document.removeEventListener('click', handleClickOutside);
-    };
-  }, [isMobileMenuOpen]);
 
   const handleReadMore = (slug: string) => {
     navigate(`/blog/${slug}`);
@@ -185,7 +133,7 @@ const Blog = () => {
 
       <div className="min-h-screen bg-white">
         {/* Navigation */}
-        <nav className="fixed w-full bg-white/95 backdrop-blur-md z-50 border-b border-gray-100 top-0 mobile-header">
+        <nav className="fixed w-full bg-white/95 backdrop-blur-md z-50 border-b border-gray-100 top-0">
           <div className="container-responsive">
             <div className="flex justify-between items-center h-16">
               <div className="flex items-center space-x-3">
@@ -193,58 +141,23 @@ const Blog = () => {
                 <span className="text-xl font-bold text-blue-900">IAC Marketing</span>
               </div>
               
-              {/* Desktop Menu */}
               <div className="hidden md:flex items-center space-x-8">
-                <button onClick={() => handleNavigation('/')} className="text-gray-700 hover:text-blue-600 transition-colors">Início</button>
-                <button onClick={() => handleNavigation('/#services')} className="text-gray-700 hover:text-blue-600 transition-colors">Serviços</button>
-                <button onClick={() => handleNavigation('/blog')} className="text-blue-600 font-semibold">Blog</button>
-                <button onClick={() => handleNavigation('/#about')} className="text-gray-700 hover:text-blue-600 transition-colors">Sobre</button>
-                <button onClick={() => handleNavigation('/#contact')} className="text-gray-700 hover:text-blue-600 transition-colors">Contato</button>
+                <a href="/" className="text-gray-700 hover:text-blue-600 transition-colors">Início</a>
+                <a href="/#services" className="text-gray-700 hover:text-blue-600 transition-colors">Serviços</a>
+                <a href="/blog" className="text-blue-600 font-semibold">Blog</a>
+                <a href="/#about" className="text-gray-700 hover:text-blue-600 transition-colors">Sobre</a>
+                <a href="/#contact" className="text-gray-700 hover:text-blue-600 transition-colors">Contato</a>
                 <Button onClick={scrollToContact} className="bg-blue-600 hover:bg-blue-700">
                   Site no Ar Hoje
                 </Button>
               </div>
 
-              {/* Mobile Menu Button - SEMPRE VISÍVEL */}
-              <div className="md:hidden flex items-center space-x-2">
-                <Button onClick={scrollToContact} size="sm" className="bg-blue-600 hover:bg-blue-700 text-xs px-3 py-2">
-                  Site Hoje
+              <div className="md:hidden">
+                <Button onClick={scrollToContact} size="sm" className="bg-blue-600 hover:bg-blue-700">
+                  Fale Comigo!
                 </Button>
-                <button
-                  onClick={toggleMobileMenu}
-                  className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
-                  aria-label="Toggle menu"
-                >
-                  {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-                </button>
               </div>
             </div>
-
-            {/* Mobile Menu - MELHORADO */}
-            {isMobileMenuOpen && (
-              <div className="md:hidden mobile-menu absolute left-0 right-0 bg-white border-t border-gray-100 py-4 space-y-2 shadow-lg">
-                <button onClick={() => handleNavigation('/')} className="block w-full text-left px-4 py-3 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors font-medium">
-                  🏠 Início
-                </button>
-                <button onClick={() => handleNavigation('/#services')} className="block w-full text-left px-4 py-3 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors font-medium">
-                  🏢 Serviços
-                </button>
-                <button onClick={() => handleNavigation('/blog')} className="block w-full text-left px-4 py-3 text-blue-600 font-semibold hover:bg-gray-50 transition-colors">
-                  📝 Blog
-                </button>
-                <button onClick={() => handleNavigation('/#about')} className="block w-full text-left px-4 py-3 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors font-medium">
-                  👥 Sobre
-                </button>
-                <button onClick={() => handleNavigation('/#contact')} className="block w-full text-left px-4 py-3 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors font-medium">
-                  📞 Contato
-                </button>
-                <div className="px-4 pt-2">
-                  <Button onClick={scrollToContact} className="w-full bg-blue-600 hover:bg-blue-700 py-3 font-bold">
-                    🚀 Site no Ar Hoje!
-                  </Button>
-                </div>
-              </div>
-            )}
           </div>
         </nav>
 
