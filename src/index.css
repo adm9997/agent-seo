@@ -317,3 +317,46 @@ img, video, iframe {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* Additional responsive utility classes */
+@layer components {
+  /* Mobile-first responsive containers */
+  .mobile-container {
+    @apply w-full max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  /* Safe responsive text that won't break on mobile */
+  .responsive-text {
+    @apply leading-relaxed tracking-normal;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  
+  /* Navigation specific styles */
+  .nav-link {
+    @apply text-gray-700 hover:text-blue-600 transition-colors duration-200;
+  }
+  
+  .nav-link-active {
+    @apply text-blue-600 font-semibold;
+  }
+  
+  /* Gradient backgrounds */
+  .bg-gradient-primary {
+    @apply bg-gradient-to-r from-blue-600 to-blue-800;
+  }
+  
+  .bg-gradient-secondary {
+    @apply bg-gradient-to-br from-blue-50 via-white to-gray-50;
+  }
+  
+  /* Button and card effects */
+  .btn-hover {
+    @apply transition-all duration-200 hover:scale-105 active:scale-95;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+  }
+}

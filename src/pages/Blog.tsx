@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -136,17 +136,17 @@ const Blog = () => {
         <nav className="fixed w-full bg-white/95 backdrop-blur-md z-50 border-b border-gray-100 top-0">
           <div className="container-responsive">
             <div className="flex justify-between items-center h-16">
-              <div className="flex items-center space-x-3">
+              <Link to="/" className="flex items-center space-x-3">
                 <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing 2025" className="w-10 h-10" />
                 <span className="text-xl font-bold text-blue-900">IAC Marketing</span>
-              </div>
+              </Link>
               
               <div className="hidden md:flex items-center space-x-8">
-                <a href="/" className="text-gray-700 hover:text-blue-600 transition-colors">Início</a>
-                <a href="/#services" className="text-gray-700 hover:text-blue-600 transition-colors">Serviços</a>
-                <a href="/blog" className="text-blue-600 font-semibold">Blog</a>
-                <a href="/#about" className="text-gray-700 hover:text-blue-600 transition-colors">Sobre</a>
-                <a href="/#contact" className="text-gray-700 hover:text-blue-600 transition-colors">Contato</a>
+                <Link to="/" className="text-gray-700 hover:text-blue-600 transition-colors">Início</Link>
+                <Link to="/#services" className="text-gray-700 hover:text-blue-600 transition-colors">Serviços</Link>
+                <Link to="/blog" className="text-blue-600 font-semibold">Blog</Link>
+                <Link to="/#about" className="text-gray-700 hover:text-blue-600 transition-colors">Sobre</Link>
+                <Link to="/#contact" className="text-gray-700 hover:text-blue-600 transition-colors">Contato</Link>
                 <Button onClick={scrollToContact} className="bg-blue-600 hover:bg-blue-700">
                   Site no Ar Hoje
                 </Button>
