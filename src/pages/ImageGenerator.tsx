@@ -1,7 +1,6 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import RunwareImageGenerator from '@/components/RunwareImageGenerator';
-import ChatvoltChatbox from '@/components/ChatvoltChatbox';
 
 const ImageGenerator = () => {
   return (
@@ -15,8 +14,6 @@ const ImageGenerator = () => {
       <div className="min-h-screen bg-gray-50 py-8">
         <RunwareImageGenerator />
       </div>
-      
-      <ChatvoltChatbox />
     </>
   );
 };

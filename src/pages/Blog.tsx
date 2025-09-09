@@ -9,7 +9,7 @@ import { blogPosts, categories, searchBlogPosts, getBlogPostsByCategory, getFeat
 import BlogPostCard from '@/components/blog/BlogPostCard';
 import BlogSearch from '@/components/blog/BlogSearch';
 import CategoryFilter from '@/components/blog/CategoryFilter';
-import ChatvoltChatbox from '@/components/ChatvoltChatbox';
+import WhatsAppButton from '@/components/WhatsAppButton';
 import EbookForm from '@/components/EbookForm';
 import deliveryImage from '@/assets/delivery-pizza-2025.jpg';
 import restauranteImage from '@/assets/restaurante-chef-2025.jpg';
@@ -805,7 +805,7 @@ const Blog = () => {
         </footer>
       </div>
 
-      <ChatvoltChatbox />
+      <WhatsAppButton />
     </>
   );
 };

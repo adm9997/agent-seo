@@ -7,7 +7,7 @@ import { ArrowLeft, Calendar, Clock, User, Share2, Tag, MessageCircle } from 'lu
 import { Helmet } from 'react-helmet';
 import { getBlogPostBySlug, getRecentPosts } from '@/data/blogPosts';
 import BlogPostCard from '@/components/blog/BlogPostCard';
-import ChatvoltChatbox from '@/components/ChatvoltChatbox';
+import WhatsAppButton from '@/components/WhatsAppButton';
 
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -222,7 +222,7 @@ const BlogPost = () => {
         </section>
       </div>
 
-      <ChatvoltChatbox />
+      <WhatsAppButton />
     </>
   );
 };
