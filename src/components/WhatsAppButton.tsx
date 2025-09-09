@@ -1,13 +1,10 @@
 
 import React from 'react';
 import { MessageCircle } from 'lucide-react';
-import { useFormSubmissionContext } from '../contexts/FormSubmissionContext';
 
 const WhatsAppButton = () => {
-  const { handleWhatsAppRedirect } = useFormSubmissionContext();
-
   const handleClick = () => {
-    handleWhatsAppRedirect();
+    window.open('https://wa.me/5547997194857?text=Olá%20quero%20um%20Agente%20de%20IA%20personalizado%20para%20meu%20negócio', '_blank');
   };
 
   return (

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 // Importar apenas ícones necessários para reduzir bundle
-import { ArrowRight, Clock, CheckCircle, Zap, TrendingUp, Globe, Star, MapPin, Users, Target, Award, Menu, X, MessageCircle, PenTool, Instagram } from 'lucide-react';
+import { ArrowRight, Clock, CheckCircle, Zap, TrendingUp, Globe, Star, MapPin, Users, Target, Award, Menu, X, MessageCircle, PenTool, Instagram, Bot, Shield, Settings, Headphones, BarChart3, Smartphone } from 'lucide-react';
 import { useFormSubmissionContext } from '../contexts/FormSubmissionContext';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import LazySection from '../components/LazySection';
@@ -445,6 +445,162 @@ const Index = () => {
           </section>
         </LazySection>
       )}
+
+      {/* AI Agent Section */}
+      <section className="section-padding bg-gradient-to-br from-purple-50 via-blue-50 to-white">
+        <div className="container-responsive">
+          <div className="text-center mb-12 sm:mb-16">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+              🚀 Transforme seu negócio com <span className="text-purple-600">Agentes de IA personalizados</span>
+            </h2>
+            <p className="text-lg sm:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+              Criação e configuração de agentes inteligentes para atendimento, captação de leads e automação de processos — 
+              tudo sem que você precise lidar com plataformas complexas.
+            </p>
+          </div>
+
+          {/* Benefits Grid */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-12 sm:mb-16">
+            <Card className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg bg-white">
+              <CardContent className="p-6 sm:p-8">
+                <div className="bg-purple-100 w-12 sm:w-16 h-12 sm:h-16 rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-purple-600 transition-colors">
+                  <Headphones className="w-6 sm:w-8 h-6 sm:h-8 text-purple-600 group-hover:text-white transition-colors" />
+                </div>
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4">Atendimento automático 24/7</h3>
+                <p className="text-gray-600 text-sm sm:text-base">
+                  No WhatsApp, site ou redes sociais para nunca perder um cliente
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg bg-white">
+              <CardContent className="p-6 sm:p-8">
+                <div className="bg-blue-100 w-12 sm:w-16 h-12 sm:h-16 rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-blue-600 transition-colors">
+                  <Zap className="w-6 sm:w-8 h-6 sm:h-8 text-blue-600 group-hover:text-white transition-colors" />
+                </div>
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4">Respostas rápidas e precisas</h3>
+                <p className="text-gray-600 text-sm sm:text-base">
+                  Responde perguntas frequentes com rapidez e precisão
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg bg-white">
+              <CardContent className="p-6 sm:p-8">
+                <div className="bg-green-100 w-12 sm:w-16 h-12 sm:h-16 rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-green-600 transition-colors">
+                  <Users className="w-6 sm:w-8 h-6 sm:h-8 text-green-600 group-hover:text-white transition-colors" />
+                </div>
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4">Captação inteligente de leads</h3>
+                <p className="text-gray-600 text-sm sm:text-base">
+                  Captura nome, telefone e e-mail para sua equipe
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg bg-white">
+              <CardContent className="p-6 sm:p-8">
+                <div className="bg-orange-100 w-12 sm:w-16 h-12 sm:h-16 rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-orange-600 transition-colors">
+                  <Settings className="w-6 sm:w-8 h-6 sm:h-8 text-orange-600 group-hover:text-white transition-colors" />
+                </div>
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4">Integração com sistemas</h3>
+                <p className="text-gray-600 text-sm sm:text-base">
+                  Conecta com CRM, planilhas ou e-mail marketing
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg bg-white">
+              <CardContent className="p-6 sm:p-8">
+                <div className="bg-yellow-100 w-12 sm:w-16 h-12 sm:h-16 rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-yellow-600 transition-colors">
+                  <BarChart3 className="w-6 sm:w-8 h-6 sm:h-8 text-yellow-600 group-hover:text-white transition-colors" />
+                </div>
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4">Redução de custos</h3>
+                <p className="text-gray-600 text-sm sm:text-base">
+                  Diminui custos de atendimento e aumenta produtividade
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="group hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg bg-white">
+              <CardContent className="p-6 sm:p-8">
+                <div className="bg-pink-100 w-12 sm:w-16 h-12 sm:h-16 rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-pink-600 transition-colors">
+                  <Smartphone className="w-6 sm:w-8 h-6 sm:h-8 text-pink-600 group-hover:text-white transition-colors" />
+                </div>
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4">Experiência moderna</h3>
+                <p className="text-gray-600 text-sm sm:text-base">
+                  Oferece uma experiência moderna e personalizada
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Plans Section */}
+          <div className="max-w-4xl mx-auto mb-12">
+            <div className="bg-white rounded-2xl shadow-2xl overflow-hidden">
+              <div className="bg-gradient-to-r from-purple-600 to-blue-600 text-white p-6 sm:p-8 text-center">
+                <h3 className="text-2xl sm:text-3xl font-bold mb-4">Planos e Investimento</h3>
+                <p className="text-lg sm:text-xl opacity-90">
+                  A partir de <span className="text-3xl font-bold text-yellow-300">R$ 497/mês</span> você recebe:
+                </p>
+              </div>
+              
+              <div className="p-6 sm:p-8 space-y-4">
+                <div className="flex items-center space-x-4">
+                  <div className="bg-green-100 w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">
+                    <CheckCircle className="w-5 h-5 text-green-600" />
+                  </div>
+                  <span className="text-gray-700 text-base sm:text-lg">Configuração completa do agente de IA sob medida</span>
+                </div>
+                
+                <div className="flex items-center space-x-4">
+                  <div className="bg-green-100 w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">
+                    <CheckCircle className="w-5 h-5 text-green-600" />
+                  </div>
+                  <span className="text-gray-700 text-base sm:text-lg">Treinamento com informações do seu negócio</span>
+                </div>
+                
+                <div className="flex items-center space-x-4">
+                  <div className="bg-green-100 w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">
+                    <CheckCircle className="w-5 h-5 text-green-600" />
+                  </div>
+                  <span className="text-gray-700 text-base sm:text-lg">Painel de acompanhamento de conversas e leads</span>
+                </div>
+                
+                <div className="flex items-center space-x-4">
+                  <div className="bg-green-100 w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">
+                    <CheckCircle className="w-5 h-5 text-green-600" />
+                  </div>
+                  <span className="text-gray-700 text-base sm:text-lg">Suporte técnico e ajustes mensais inclusos</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Special Offer */}
+          <div className="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-2xl p-6 sm:p-8 text-center text-white mb-12">
+            <h4 className="text-xl sm:text-2xl font-bold mb-4">🎁 Oferta Especial - Apenas Este Mês</h4>
+            <p className="text-base sm:text-lg mb-6 leading-relaxed">
+              Contratando ainda este mês, você recebe <strong>um ebook gratuito</strong>:<br/>
+              'Como Usar Inteligência Artificial para Aumentar as Vendas em 2025'
+            </p>
+          </div>
+
+          {/* CTA Button */}
+          <div className="text-center">
+            <a 
+              href="https://wa.me/5547997194857?text=Olá%20quero%20um%20Agente%20de%20IA%20personalizado%20para%20meu%20negócio"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block"
+            >
+              <Button size="lg" className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white px-8 py-4 rounded-lg group text-lg">
+                Fale comigo no WhatsApp e coloque seu Agente de IA no ar em até 24h!
+                <MessageCircle className="ml-3 w-6 h-6 group-hover:scale-110 transition-transform" />
+              </Button>
+            </a>
+          </div>
+        </div>
+      </section>
 
       {/* About Section - Lazy Load */}
       <LazySection rootMargin="50px">
