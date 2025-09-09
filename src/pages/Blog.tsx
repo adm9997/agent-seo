@@ -9,7 +9,7 @@ import { blogPosts, categories, searchBlogPosts, getBlogPostsByCategory, getFeat
 import BlogPostCard from '@/components/blog/BlogPostCard';
 import BlogSearch from '@/components/blog/BlogSearch';
 import CategoryFilter from '@/components/blog/CategoryFilter';
-import WhatsAppButton from '@/components/WhatsAppButton';
+import LeadCaptureForm from '@/components/LeadCaptureForm';
 import EbookForm from '@/components/EbookForm';
 import deliveryImage from '@/assets/delivery-pizza-2025.jpg';
 import restauranteImage from '@/assets/restaurante-chef-2025.jpg';
@@ -803,9 +803,13 @@ const Blog = () => {
             </div>
           </div>
         </footer>
+        {/* Lead Capture Form */}
+        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-white">
+          <div className="max-w-4xl mx-auto">
+            <LeadCaptureForm />
+          </div>
+        </section>
       </div>
-
-      <WhatsAppButton />
     </>
   );
 };

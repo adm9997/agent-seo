@@ -7,16 +7,21 @@ const Navigation = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
   
-  const scrollToContact = () => {
+  const scrollToSection = (sectionId: string) => {
     if (location.pathname === '/') {
-      const contactSection = document.getElementById('contact');
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: 'smooth' });
+      const section = document.getElementById(sectionId);
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth' });
       }
     } else {
-      window.open('https://wa.me/5547997194857?text=Olá%20gostaria%20de%20colocar%20meu%20site%20no%20ar%20com%20a%20IAC%20Marketing%20Digital', '_blank');
+      // Navigate to home first, then scroll
+      window.location.href = `/#${sectionId}`;
     }
     setIsMobileMenuOpen(false);
+  };
+
+  const scrollToContact = () => {
+    scrollToSection('contact');
   };
 
   const toggleMobileMenu = () => {
@@ -37,18 +42,18 @@ const Navigation = () => {
             <Link to="/" className={`transition-colors ${location.pathname === '/' ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600'}`}>
               Início
             </Link>
-            <Link to="/#services" className="text-gray-700 hover:text-blue-600 transition-colors">
+            <button onClick={() => scrollToSection('services')} className="text-gray-700 hover:text-blue-600 transition-colors">
               Serviços
-            </Link>
+            </button>
             <Link to="/blog" className={`transition-colors ${location.pathname === '/blog' ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600'}`}>
               Blog
             </Link>
-            <Link to="/#about" className="text-gray-700 hover:text-blue-600 transition-colors">
+            <button onClick={() => scrollToSection('about')} className="text-gray-700 hover:text-blue-600 transition-colors">
               Sobre
-            </Link>
-            <Link to="/#contact" className="text-gray-700 hover:text-blue-600 transition-colors">
+            </button>
+            <button onClick={() => scrollToSection('contact')} className="text-gray-700 hover:text-blue-600 transition-colors">
               Contato
-            </Link>
+            </button>
             <Button onClick={scrollToContact} className="bg-blue-600 hover:bg-blue-700">
               Site no Ar Hoje
             </Button>
@@ -86,27 +91,24 @@ const Navigation = () => {
             >
               Blog
             </Link>
-            <a 
-              href="#services" 
-              onClick={() => setIsMobileMenuOpen(false)} 
-              className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors"
+            <button 
+              onClick={() => scrollToSection('services')} 
+              className="block w-full text-left px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors"
             >
               Serviços
-            </a>
-            <a 
-              href="#about" 
-              onClick={() => setIsMobileMenuOpen(false)} 
-              className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors"
+            </button>
+            <button 
+              onClick={() => scrollToSection('about')} 
+              className="block w-full text-left px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors"
             >
               Sobre
-            </a>
-            <a 
-              href="#contact" 
-              onClick={() => setIsMobileMenuOpen(false)} 
-              className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors"
+            </button>
+            <button 
+              onClick={() => scrollToSection('contact')} 
+              className="block w-full text-left px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors"
             >
               Contato
-            </a>
+            </button>
           </div>
         )}
       </div>

@@ -2,9 +2,18 @@ import { useEffect } from 'react';
 
 const ChatvoltChatbox = () => {
   useEffect(() => {
+    // Remove any existing Chatvolt elements to prevent duplicates
+    const existingChatboxes = document.querySelectorAll('chatvolt-chatbox-standard');
+    existingChatboxes.forEach(el => el.remove());
+
+    // Remove any existing scripts to prevent duplicates
+    const existingScripts = document.querySelectorAll('script[data-chatvolt="true"]');
+    existingScripts.forEach(el => el.remove());
+
     // Create and append the script tag
     const script = document.createElement('script');
     script.type = 'module';
+    script.setAttribute('data-chatvolt', 'true');
     script.innerHTML = `
       import Chatbox from 'https://cdn.jsdelivr.net/npm/@chatvolt/embeds@latest/dist/chatbox/index.js';
 

@@ -7,7 +7,7 @@ import { ArrowLeft, Calendar, Clock, User, Share2, Tag, MessageCircle } from 'lu
 import { Helmet } from 'react-helmet';
 import { getBlogPostBySlug, getRecentPosts } from '@/data/blogPosts';
 import BlogPostCard from '@/components/blog/BlogPostCard';
-import WhatsAppButton from '@/components/WhatsAppButton';
+import LeadCaptureForm from '@/components/LeadCaptureForm';
 
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -220,9 +220,14 @@ const BlogPost = () => {
             </div>
           </div>
         </section>
-      </div>
 
-      <WhatsAppButton />
+        {/* Lead Capture Form */}
+        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-white">
+          <div className="max-w-4xl mx-auto">
+            <LeadCaptureForm />
+          </div>
+        </section>
+      </div>
     </>
   );
 };

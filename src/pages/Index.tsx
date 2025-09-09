@@ -14,7 +14,7 @@ import PerformanceMonitor from '../components/PerformanceMonitor';
 import CriticalCSS from '../components/CriticalCSS';
 import { preloadResource, prefetchResource, reportWebVitals } from '../utils/performance';
 import { getLCP, getFID, getCLS } from '../utils/webVitals';
-import WhatsAppButton from '../components/WhatsAppButton';
+import LeadCaptureForm from '../components/LeadCaptureForm';
 
 // Lazy loading para componentes não-críticos
 const ContactForm = lazy(() => import('../components/ContactForm'));
@@ -902,8 +902,14 @@ const Index = () => {
         </div>
       </footer>
 
-      {/* WhatsApp Button */}
-      <WhatsAppButton />
+      {/* Lead Capture Form */}
+      <LazySection>
+        <div className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-white">
+          <div className="max-w-4xl mx-auto">
+            <LeadCaptureForm />
+          </div>
+        </div>
+      </LazySection>
 
       {/* WhatsApp Modal */}
       <Suspense fallback={null}>
