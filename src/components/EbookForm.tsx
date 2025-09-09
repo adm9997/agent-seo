@@ -32,10 +32,13 @@ const EbookForm: React.FC<EbookFormProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    if (isSubmitting || isSubmitted) return; // Prevent multiple submissions
+    
     setIsSubmitting(true);
 
     // Validação básica
-    if (!formData.name || !formData.phone || !formData.email) {
+    if (!formData.name?.trim() || !formData.phone?.trim() || !formData.email?.trim()) {
       toast({
         title: "Atenção",
         description: "Por favor, preencha todos os campos obrigatórios.",
@@ -45,9 +48,20 @@ const EbookForm: React.FC<EbookFormProps> = ({
       return;
     }
 
-    // Simula envio (aqui você conectaria com seu backend)
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email.trim())) {
+      toast({
+        title: "Email inválido",
+        description: "Por favor, insira um email válido.",
+        variant: "destructive",
+      });
+      setIsSubmitting(false);
+      return;
+    }
+
     try {
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      await new Promise(resolve => setTimeout(resolve, 1500));
       
       setIsSubmitted(true);
       toast({

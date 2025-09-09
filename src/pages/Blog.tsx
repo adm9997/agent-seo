@@ -60,23 +60,28 @@ const Blog = () => {
   };
 
   useEffect(() => {
-    let filteredPosts = blogPosts;
+    try {
+      let filteredPosts = blogPosts;
 
-    if (searchQuery) {
-      filteredPosts = searchBlogPosts(searchQuery);
-    }
-
-    if (selectedCategory !== 'all') {
-      filteredPosts = getBlogPostsByCategory(selectedCategory);
-      if (searchQuery) {
-        const searchResults = searchBlogPosts(searchQuery);
-        filteredPosts = searchResults.filter(post => 
-          post.category.toLowerCase() === selectedCategory.toLowerCase()
-        );
+      if (searchQuery && searchQuery.trim()) {
+        filteredPosts = searchBlogPosts(searchQuery.trim());
       }
-    }
 
-    setDisplayedPosts(filteredPosts);
+      if (selectedCategory !== 'all') {
+        filteredPosts = getBlogPostsByCategory(selectedCategory);
+        if (searchQuery && searchQuery.trim()) {
+          const searchResults = searchBlogPosts(searchQuery.trim());
+          filteredPosts = searchResults.filter(post => 
+            post.category.toLowerCase() === selectedCategory.toLowerCase()
+          );
+        }
+      }
+
+      setDisplayedPosts(filteredPosts);
+    } catch (error) {
+      console.error('Error filtering posts:', error);
+      setDisplayedPosts(blogPosts); // Fallback to all posts
+    }
   }, [searchQuery, selectedCategory]);
 
   const featuredPosts = getFeaturedPosts();
