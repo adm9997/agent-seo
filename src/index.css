@@ -14,6 +14,13 @@ html, body {
   overflow-x: hidden;
   width: 100%;
   max-width: 100vw;
+  height: 100%;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
 }
 
 /* Definition of the design system. All colors, gradients, fonts, etc should be defined here. */
@@ -217,19 +224,56 @@ html {
   .mobile-gap {
     gap: 1rem !important;
   }
+  
+  /* Ensure mobile navigation is always visible */
+  nav {
+    display: block !important;
+    width: 100% !important;
+    z-index: 9999 !important;
+  }
+  
+  /* Mobile menu styling */
+  .mobile-menu {
+    background: white !important;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1) !important;
+    border-top: 1px solid #e5e7eb !important;
+  }
+  
+  /* Fix mobile header positioning */
+  .mobile-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 50 !important;
+  }
 }
 
 /* Touch-friendly buttons */
 @media (max-width: 767px) {
   button, .btn, .button {
-    min-height: 44px;
-    padding: 12px 20px;
+    min-height: 48px;  /* Increased for better touch targets */
+    padding: 14px 20px;
     font-size: 16px;
+    font-weight: 500;
   }
   
   input, textarea, select {
     font-size: 16px; /* Prevents zoom on iOS */
-    padding: 12px 15px;
+    padding: 14px 16px;
+    min-height: 48px;
+  }
+  
+  /* Mobile menu improvements */
+  .mobile-menu button {
+    min-height: 52px;
+    padding: 16px 20px;
+    font-size: 16px;
+  }
+  
+  /* Ensure proper spacing for mobile navigation */
+  .mobile-header {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
   }
 }
 
@@ -251,6 +295,21 @@ img, video, iframe {
   
   .flex {
     flex-wrap: wrap;
+  }
+  
+  /* Ensure mobile sections are properly spaced */
+  section {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  
+  /* Fix mobile header overlap */
+  .pt-20, .pt-24, .pt-28 {
+    padding-top: 5rem !important; /* 80px */
+  }
+  
+  .pt-36 {
+    padding-top: 6rem !important; /* 96px */
   }
 }
 

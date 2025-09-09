@@ -103,14 +103,20 @@ const Index = () => {
 
   // Close mobile menu when clicking outside
   useEffect(() => {
-    const handleClickOutside = () => {
+    const handleClickOutside = (e: MouseEvent | TouchEvent) => {
       if (isMobileMenuOpen) {
-        setIsMobileMenuOpen(false);
+        const target = e.target as Element;
+        const nav = target.closest('nav');
+        if (!nav) {
+          setIsMobileMenuOpen(false);
+        }
       }
     };
 
-    document.addEventListener('touchstart', handleClickOutside);
-    document.addEventListener('click', handleClickOutside);
+    if (isMobileMenuOpen) {
+      document.addEventListener('touchstart', handleClickOutside);
+      document.addEventListener('click', handleClickOutside);
+    }
 
     return () => {
       document.removeEventListener('touchstart', handleClickOutside);
@@ -130,7 +136,7 @@ const Index = () => {
       />
       
       {/* Navigation - Adjusted for offer banner */}
-      <nav className={`fixed w-full bg-white/95 backdrop-blur-md z-50 border-b border-gray-100 transition-all duration-300 ${showOfferBanner ? 'top-12 sm:top-16' : 'top-0'}`}>
+      <nav className={`fixed w-full bg-white/95 backdrop-blur-md z-50 border-b border-gray-100 transition-all duration-300 mobile-header ${showOfferBanner ? 'top-12 sm:top-16' : 'top-0'}`}>
         <div className="container-responsive">
           <div className="flex justify-between items-center h-14 sm:h-16">
             <div className="flex items-center space-x-3">
@@ -150,27 +156,42 @@ const Index = () => {
               </Button>
             </div>
 
-            {/* Mobile Menu Button */}
-            <button
-              onClick={toggleMobileMenu}
-              className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
-              aria-label="Toggle menu"
-            >
-              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
+            {/* Mobile Menu Button - SEMPRE VISÍVEL */}
+            <div className="md:hidden flex items-center space-x-2">
+              <Button onClick={scrollToContact} size="sm" className="bg-blue-600 hover:bg-blue-700 text-xs px-3 py-2">
+                Site Hoje
+              </Button>
+              <button
+                onClick={toggleMobileMenu}
+                className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+                aria-label="Toggle menu"
+              >
+                {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              </button>
+            </div>
           </div>
 
-          {/* Mobile Menu */}
+          {/* Mobile Menu - MELHORADO */}
           {isMobileMenuOpen && (
-            <div className="md:hidden bg-white border-t border-gray-100 py-4 space-y-4">
-              <button onClick={() => handleNavigation('#services')} className="block w-full text-left px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Serviços</button>
-              <button onClick={() => handleNavigation('/blog')} className="block w-full text-left px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Blog</button>
-              <button onClick={() => handleNavigation('#diferencial')} className="block w-full text-left px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Diferencial</button>
-              <button onClick={() => handleNavigation('#about')} className="block w-full text-left px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Sobre</button>
-              <button onClick={() => handleNavigation('#contact')} className="block w-full text-left px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Contato</button>
-              <div className="px-4">
-                <Button onClick={scrollToContact} className="w-full bg-blue-600 hover:bg-blue-700">
-                  Site no Ar Hoje
+            <div className="md:hidden mobile-menu absolute left-0 right-0 bg-white border-t border-gray-100 py-4 space-y-2 shadow-lg">
+              <button onClick={() => handleNavigation('#services')} className="block w-full text-left px-4 py-3 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors font-medium">
+                🏢 Serviços
+              </button>
+              <button onClick={() => handleNavigation('/blog')} className="block w-full text-left px-4 py-3 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors font-medium">
+                📝 Blog
+              </button>
+              <button onClick={() => handleNavigation('#diferencial')} className="block w-full text-left px-4 py-3 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors font-medium">
+                ⭐ Diferencial
+              </button>
+              <button onClick={() => handleNavigation('#about')} className="block w-full text-left px-4 py-3 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors font-medium">
+                👥 Sobre
+              </button>
+              <button onClick={() => handleNavigation('#contact')} className="block w-full text-left px-4 py-3 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors font-medium">
+                📞 Contato
+              </button>
+              <div className="px-4 pt-2">
+                <Button onClick={scrollToContact} className="w-full bg-blue-600 hover:bg-blue-700 py-3 font-bold">
+                  🚀 Site no Ar Hoje!
                 </Button>
               </div>
             </div>
