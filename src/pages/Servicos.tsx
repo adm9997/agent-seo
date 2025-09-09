@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, TrendingUp, MapPin, PenTool, Globe, Target, Users, BarChart3, Zap, CheckCircle, Star, Clock, Phone, Utensils, Heart, ShoppingBag, Car, Home } from 'lucide-react';
 import { Helmet } from 'react-helmet';
+import ChatvoltChatbox from '@/components/ChatvoltChatbox';
 
 const Servicos = () => {
   const scrollToContact = () => {
@@ -587,6 +588,8 @@ const Servicos = () => {
           </div>
         </section>
       </div>
+      
+      <ChatvoltChatbox />
     </>
   );
 };

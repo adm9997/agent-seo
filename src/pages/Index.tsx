@@ -14,7 +14,7 @@ import PerformanceMonitor from '../components/PerformanceMonitor';
 import CriticalCSS from '../components/CriticalCSS';
 import { preloadResource, prefetchResource, reportWebVitals } from '../utils/performance';
 import { getLCP, getFID, getCLS } from '../utils/webVitals';
-import WhatsAppButton from '../components/WhatsAppButton';
+import ChatvoltChatbox from '../components/ChatvoltChatbox';
 
 // Lazy loading para componentes não-críticos
 const ContactForm = lazy(() => import('../components/ContactForm'));
@@ -1058,8 +1058,8 @@ const Index = () => {
         </div>
       </footer>
 
-      {/* WhatsApp Button */}
-      <WhatsAppButton />
+      {/* Chatvolt AI Agent */}
+      <ChatvoltChatbox />
 
       {/* WhatsApp Modal */}
       <Suspense fallback={null}>

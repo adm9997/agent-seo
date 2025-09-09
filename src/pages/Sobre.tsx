@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, Award, Users, Globe, Target, TrendingUp, Clock, CheckCircle } from 'lucide-react';
 import { Helmet } from 'react-helmet';
+import ChatvoltChatbox from '@/components/ChatvoltChatbox';
 
 const Sobre = () => {
   return (
@@ -268,6 +269,8 @@ const Sobre = () => {
           </div>
         </section>
       </div>
+      
+      <ChatvoltChatbox />
     </>
   );
 };

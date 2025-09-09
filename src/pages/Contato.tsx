@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { MapPin, Phone, Mail, Clock, MessageCircle, ArrowRight } from 'lucide-react';
 import { Helmet } from 'react-helmet';
 import ContactForm from '../components/ContactForm';
+import ChatvoltChatbox from '@/components/ChatvoltChatbox';
 
 const Contato = () => {
   return (
@@ -310,6 +311,8 @@ const Contato = () => {
           </div>
         </section>
       </div>
+      
+      <ChatvoltChatbox />
     </>
   );
 };
