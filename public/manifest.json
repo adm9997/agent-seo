@@ -1,0 +1,21 @@
+{
+  "name": "IAC Marketing Digital",
+  "short_name": "IAC Marketing",
+  "description": "Agência de marketing digital - Sites profissionais em 24h",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#2563eb",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
