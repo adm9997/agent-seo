@@ -9,7 +9,7 @@ const FloatingChatButton = () => {
     if (isLoaded) return;
 
     // Remove any existing Chatvolt elements to prevent duplicates
-    const existingChatboxes = document.querySelectorAll('chatvolt-chatbox-standard');
+    const existingChatboxes = document.querySelectorAll('chatvolt-chatbox-bubble, chatvolt-chatbox-standard');
     existingChatboxes.forEach(el => el.remove());
 
     // Remove any existing scripts to prevent duplicates
@@ -23,17 +23,32 @@ const FloatingChatButton = () => {
     script.innerHTML = `
       import Chatbox from 'https://cdn.jsdelivr.net/npm/@chatvolt/embeds@latest/dist/chatbox/index.js';
 
-      Chatbox.initStandard({
-        agentId: 'cmfbvlbzj08urjuw786dlk3h6',
-        welcomeMessage: 'Olá! Eu sou o **Alex**, seu assistente virtual. Posso te ajudar a colocar seu site no ar em até 24h, criar um agente de IA para atendimento automático e gerar leads para o seu negócio. Como posso te ajudar hoje?'
-      });
+      async function initChat() {
+        const widget = await Chatbox.initBubble({
+          agentId: 'cmfbvlbzj08urjuw786dlk3h6',
+
+          // [opcional] criar contato automaticamente
+          contact: {
+            firstName: 'Visitante',
+          },
+
+          // [opcional] mensagem de boas-vindas personalizada
+          interface: {
+            initialMessages: [
+              'Olá! Eu sou o Alex, seu assistente virtual. 👋',
+              'Posso ajudar você a colocar seu site no ar em até 24h ou criar um agente de IA para gerar leads. Como posso te ajudar hoje?',
+            ],
+          },
+        });
+
+        // torna o widget acessível globalmente
+        window.chatvoltWidget = widget;
+      }
+
+      initChat();
     `;
     
     document.head.appendChild(script);
-
-    // Create the chatvolt-chatbox-standard element
-    const chatboxElement = document.createElement('chatvolt-chatbox-standard');
-    document.body.appendChild(chatboxElement);
 
     setIsLoaded(true);
   };
