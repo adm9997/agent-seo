@@ -173,7 +173,6 @@ html {
   animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-/* Animations and effects */
 @keyframes pulse {
   0%, 100% {
     opacity: 1;
@@ -183,6 +182,7 @@ html {
   }
 }
 
+/* WhatsApp button animations */
 @keyframes bounce {
   0%, 100% {
     transform: translateY(-25%);
