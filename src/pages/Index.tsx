@@ -1,5 +1,6 @@
 
 import React, { useState, lazy, Suspense, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -24,6 +25,7 @@ const Index = () => {
   const [showOfferBanner, setShowOfferBanner] = useState(true);
   const { handleWhatsAppRedirect, isModalOpen, closeModal, handleModalSubmit } = useFormSubmissionContext();
   const isMobile = useMediaQuery('(max-width: 768px)');
+  const navigate = useNavigate();
 
   // Register Service Worker and Performance optimizations
   useEffect(() => {
@@ -87,6 +89,35 @@ const Index = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
 
+  const handleNavigation = (path: string) => {
+    if (path.startsWith('#')) {
+      const element = document.getElementById(path.substring(1));
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      navigate(path);
+    }
+    setIsMobileMenuOpen(false);
+  };
+
+  // Close mobile menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = () => {
+      if (isMobileMenuOpen) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('touchstart', handleClickOutside);
+    document.addEventListener('click', handleClickOutside);
+
+    return () => {
+      document.removeEventListener('touchstart', handleClickOutside);
+      document.removeEventListener('click', handleClickOutside);
+    };
+  }, [isMobileMenuOpen]);
+
   return (
     <div className="min-h-screen bg-white overflow-x-hidden">
       <CriticalCSS />
@@ -109,11 +140,11 @@ const Index = () => {
             
             {/* Desktop Menu */}
             <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
-              <a href="#services" className="text-gray-700 hover:text-blue-600 transition-colors">Serviços</a>
-              <a href="/blog" className="text-gray-700 hover:text-blue-600 transition-colors">Blog</a>
-              <a href="#diferencial" className="text-gray-700 hover:text-blue-600 transition-colors">Diferencial</a>
-              <a href="#about" className="text-gray-700 hover:text-blue-600 transition-colors">Sobre</a>
-              <a href="#contact" className="text-gray-700 hover:text-blue-600 transition-colors">Contato</a>
+              <button onClick={() => handleNavigation('#services')} className="text-gray-700 hover:text-blue-600 transition-colors">Serviços</button>
+              <button onClick={() => handleNavigation('/blog')} className="text-gray-700 hover:text-blue-600 transition-colors">Blog</button>
+              <button onClick={() => handleNavigation('#diferencial')} className="text-gray-700 hover:text-blue-600 transition-colors">Diferencial</button>
+              <button onClick={() => handleNavigation('#about')} className="text-gray-700 hover:text-blue-600 transition-colors">Sobre</button>
+              <button onClick={() => handleNavigation('#contact')} className="text-gray-700 hover:text-blue-600 transition-colors">Contato</button>
               <Button onClick={scrollToContact} className="bg-blue-600 hover:bg-blue-700 text-sm lg:text-base">
                 Site no Ar Hoje
               </Button>
@@ -132,11 +163,11 @@ const Index = () => {
           {/* Mobile Menu */}
           {isMobileMenuOpen && (
             <div className="md:hidden bg-white border-t border-gray-100 py-4 space-y-4">
-              <a href="#services" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Serviços</a>
-              <a href="/blog" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Blog</a>
-              <a href="#diferencial" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Diferencial</a>
-              <a href="#about" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Sobre</a>
-              <a href="#contact" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Contato</a>
+              <button onClick={() => handleNavigation('#services')} className="block w-full text-left px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Serviços</button>
+              <button onClick={() => handleNavigation('/blog')} className="block w-full text-left px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Blog</button>
+              <button onClick={() => handleNavigation('#diferencial')} className="block w-full text-left px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Diferencial</button>
+              <button onClick={() => handleNavigation('#about')} className="block w-full text-left px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Sobre</button>
+              <button onClick={() => handleNavigation('#contact')} className="block w-full text-left px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Contato</button>
               <div className="px-4">
                 <Button onClick={scrollToContact} className="w-full bg-blue-600 hover:bg-blue-700">
                   Site no Ar Hoje
