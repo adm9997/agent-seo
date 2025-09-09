@@ -1,6 +1,7 @@
 const CACHE_NAME = 'iac-marketing-v1';
 const urlsToCache = [
   '/',
+  '/blog',
   '/servicos',
   '/sobre',
   '/contato',

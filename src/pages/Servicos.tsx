@@ -6,7 +6,7 @@ import { Helmet } from 'react-helmet';
 
 const Servicos = () => {
   const scrollToContact = () => {
-    window.open('https://wa.me/554797194857', '_blank');
+    window.open('https://wa.me/5547997194857?text=Olá%20gostaria%20de%20colocar%20meu%20site%20no%20ar%20com%20a%20IAC%20Marketing%20Digital', '_blank');
   };
 
   return (

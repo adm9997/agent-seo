@@ -47,7 +47,7 @@ _Enviado pelo formulário do site IAC Marketing_
   const handleWhatsAppRedirect = (callback?: () => void) => {
     if (isFormSubmitted) {
       // Se o formulário foi enviado, redireciona para o WhatsApp
-      const whatsappUrl = `https://wa.me/5547997194857`;
+      const whatsappUrl = `https://wa.me/5547997194857?text=Olá%20gostaria%20de%20colocar%20meu%20site%20no%20ar%20com%20a%20IAC%20Marketing%20Digital`;
       window.open(whatsappUrl, '_blank');
     } else {
       // Se não foi enviado, abre o modal

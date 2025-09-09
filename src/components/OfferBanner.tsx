@@ -22,7 +22,7 @@ const OfferBanner: React.FC<OfferBannerProps> = ({
 
   const handleCTAClick = () => {
     // Open WhatsApp directly
-    window.open('https://wa.me/554797194857', '_blank');
+    window.open('https://wa.me/5547997194857?text=Olá%20gostaria%20de%20colocar%20meu%20site%20no%20ar%20com%20a%20IAC%20Marketing%20Digital', '_blank');
   };
 
   return (
@@ -37,7 +37,7 @@ const OfferBanner: React.FC<OfferBannerProps> = ({
           {/* CTA Button */}
           <div className="flex items-center gap-3">
             <a
-              href="https://wa.me/554797194857"
+              href="https://wa.me/5547997194857?text=Olá%20gostaria%20de%20colocar%20meu%20site%20no%20ar%20com%20a%20IAC%20Marketing%20Digital"
               target="_blank"
               rel="noopener noreferrer"
               className="bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm md:text-base px-5 py-2.5 rounded transition-colors duration-300 no-underline inline-block"

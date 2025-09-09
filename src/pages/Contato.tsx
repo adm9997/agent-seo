@@ -89,7 +89,7 @@ const Contato = () => {
                             Atendimento rápido e direto. Receba sua proposta personalizada em minutos.
                           </p>
                           <a 
-                            href="https://wa.me/5547997194857" 
+                            href="https://wa.me/5547997194857?text=Olá%20gostaria%20de%20colocar%20meu%20site%20no%20ar%20com%20a%20IAC%20Marketing%20Digital" 
                             target="_blank" 
                             rel="noopener noreferrer"
                             className="inline-flex items-center text-green-600 hover:text-green-700 font-semibold"
@@ -302,7 +302,7 @@ const Contato = () => {
             <Button 
               size="lg" 
               className="bg-white text-blue-600 hover:bg-gray-100 font-bold px-8 py-4"
-              onClick={() => window.open('https://wa.me/5547997194857', '_blank')}
+              onClick={() => window.open('https://wa.me/5547997194857?text=Olá%20gostaria%20de%20colocar%20meu%20site%20no%20ar%20com%20a%20IAC%20Marketing%20Digital', '_blank')}
             >
               Falar no WhatsApp Agora
               <MessageCircle className="ml-2 w-5 h-5" />
