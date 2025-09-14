@@ -41,32 +41,32 @@ const Quiz = () => {
   const questions: Question[] = [
     {
       id: 1,
-      question: "Seu negócio possui um site profissional?",
+      question: "Seu negócio já tem site ou presença online?",
       options: [
-        { text: "Não, ainda não temos site", value: 0 },
-        { text: "Sim, mas está desatualizado", value: 1 },
-        { text: "Sim, temos um site básico", value: 2 },
-        { text: "Sim, temos um site moderno e otimizado", value: 3 }
+        { text: "Sim, temos site atualizado", value: 3 },
+        { text: "Sim, mas está desatualizado", value: 2 },
+        { text: "Apenas redes sociais", value: 1 },
+        { text: "Não temos nada", value: 0 }
       ]
     },
     {
       id: 2,
-      question: "Como está a presença da sua empresa nas redes sociais?",
+      question: "Você investe em anúncios pagos (Google, Facebook, Instagram)?",
       options: [
-        { text: "Não temos perfis nas redes sociais", value: 0 },
-        { text: "Temos perfis, mas pouco ativos", value: 1 },
-        { text: "Postamos regularmente, mas sem estratégia", value: 2 },
-        { text: "Temos estratégia definida e conteúdo planejado", value: 3 }
+        { text: "Sim, entre R$ 40 e R$ 80 por dia", value: 3 },
+        { text: "Sim, mas menos que R$ 40/dia", value: 2 },
+        { text: "Raramente", value: 1 },
+        { text: "Nunca investi", value: 0 }
       ]
     },
     {
       id: 3,
-      question: "Você investe em Google Ads ou Facebook Ads?",
+      question: "Você trabalha SEO (posicionamento orgânico no Google)?",
       options: [
-        { text: "Nunca investi em anúncios online", value: 0 },
-        { text: "Já testei, mas sem sucesso", value: 1 },
-        { text: "Invisto ocasionalmente", value: 2 },
-        { text: "Invisto regularmente com bons resultados", value: 3 }
+        { text: "Sim, com estratégia bem definida", value: 3 },
+        { text: "Sim, mas sem planejamento regular", value: 2 },
+        { text: "Tenho interesse mas não aplico", value: 1 },
+        { text: "Não sei o que é SEO", value: 0 }
       ]
     },
     {
@@ -158,6 +158,16 @@ const Quiz = () => {
         { text: "Entre R$ 500 e R$ 2.000/mês", value: 2 },
         { text: "Mais de R$ 2.000/mês", value: 3 }
       ]
+    },
+    {
+      id: 13,
+      question: "Como você monitora os resultados das suas ações de marketing?",
+      options: [
+        { text: "Tenho dashboards e relatórios detalhados", value: 3 },
+        { text: "Acompanho algumas métricas básicas", value: 2 },
+        { text: "Vejo apenas curtidas e comentários", value: 1 },
+        { text: "Não monitoro resultados", value: 0 }
+      ]
     }
   ];
 
@@ -184,7 +194,7 @@ const Quiz = () => {
     }
   };
 
-  const handleLeadSubmit = (e: React.FormEvent) => {
+  const handleLeadSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     if (!leadData.name || !leadData.email || !leadData.phone) {
@@ -192,14 +202,45 @@ const Quiz = () => {
       return;
     }
 
-    // Aqui você pode adicionar a lógica para enviar os dados para o CRM
-    console.log('Lead data:', leadData);
-    console.log('Answers:', answers);
+    const score = calculateScore();
+    const resultData = getResultData();
+    
+    // Dados para enviar ao webhook
+    const webhookData = {
+      name: leadData.name,
+      email: leadData.email,
+      phone: leadData.phone,
+      company: leadData.company || 'Não informado',
+      score: score,
+      level: resultData.title,
+      timestamp: new Date().toISOString(),
+      answers: answers,
+      source: 'Quiz Maturidade Digital - iacmarketing.digital'
+    };
+
+    try {
+      // Substitua pela URL do seu webhook do Google Sheets ou Make/Zapier
+      const WEBHOOK_URL = 'https://hooks.zapier.com/hooks/catch/YOUR_WEBHOOK_ID/';
+      
+      await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(webhookData),
+        mode: 'no-cors' // Para evitar problemas de CORS
+      });
+
+      console.log('Lead data sent to webhook:', webhookData);
+      toast.success('Dados enviados com sucesso!');
+    } catch (error) {
+      console.error('Erro ao enviar dados:', error);
+      // Mesmo com erro, mostramos o resultado para não bloquear o usuário
+      toast.success('Obrigado! Seu resultado está pronto!');
+    }
 
     setShowResult(true);
     setShowLeadCapture(false);
-    
-    toast.success('Obrigado! Seu resultado está pronto!');
   };
 
   const calculateScore = () => {
@@ -322,7 +363,20 @@ const Quiz = () => {
                 </p>
                 <Button
                   onClick={() => {
-                    const message = `Olá! Acabei de fazer o quiz de maturidade digital e meu resultado foi ${percentage}% (${resultData.title}). Gostaria de saber como vocês podem me ajudar a melhorar meus resultados digitais.`;
+                    const message = `🚀 *QUIZ MATURIDADE DIGITAL - IAC MARKETING*
+
+👤 *Nome:* ${leadData.name}
+📧 *Email:* ${leadData.email}
+📱 *WhatsApp:* ${leadData.phone}
+🏢 *Empresa:* ${leadData.company || 'Não informado'}
+
+📊 *RESULTADO DO QUIZ:*
+*Pontuação:* ${percentage}%
+*Nível:* ${resultData.title}
+
+*Gostaria de saber como vocês podem me ajudar a melhorar meus resultados digitais e implementar as estratégias recomendadas.*
+
+_Enviado pelo Quiz de Maturidade Digital_`;
                     window.open(`https://wa.me/5547997194857?text=${encodeURIComponent(message)}`, '_blank');
                   }}
                   className="bg-white text-blue-600 hover:bg-gray-100"
@@ -348,8 +402,13 @@ const Quiz = () => {
                   Antes de ver seu resultado:
                 </h2>
                 <p className="text-gray-600">
-                  Preencha os dados para receber seu diagnóstico completo e recomendações personalizadas.
+                  Preencha os dados para receber seu diagnóstico completo no WhatsApp e ser contactado por nossa equipe.
                 </p>
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                  <p className="text-sm text-blue-700">
+                    <strong>Garantia de privacidade:</strong> Seus dados serão utilizados apenas para envio do resultado e contato comercial. Não compartilhamos informações com terceiros.
+                  </p>
+                </div>
               </div>
 
               <form onSubmit={handleLeadSubmit} className="space-y-4">
