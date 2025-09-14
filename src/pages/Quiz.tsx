@@ -2,16 +2,15 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 
-interface OptimizedQuestionOption {
+interface QuizOption {
   text: string;
   value: number;
-  feedback: string;
 }
 
-interface OptimizedQuestion {
+interface QuizQuestion {
   id: number;
   question: string;
-  options: OptimizedQuestionOption[];
+  options: QuizOption[];
 }
 
 interface LeadData {
@@ -27,44 +26,73 @@ const Quiz = () => {
   const [answers, setAnswers] = useState<number[]>([]);
   const [showResult, setShowResult] = useState(false);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
-  const [showFeedback, setShowFeedback] = useState(false);
-  const [timer, setTimer] = useState(15);
   const [leadData, setLeadData] = useState<LeadData>({
     name: '',
     email: '',
     phone: '',
     company: ''
   });
+  const [showSuccess, setShowSuccess] = useState(false);
 
-  const questions: OptimizedQuestion[] = [
+  const questions: QuizQuestion[] = [
     {
       id: 1,
       question: "1. Seu negócio possui um site próprio?",
       options: [
-        { text: "❌ Não temos site", value: 0, feedback: "Considere criar seu primeiro site." },
-        { text: "🏗️ Estamos criando/reformulando", value: 1, feedback: "Ótimo, finalize com SEO e responsividade." },
-        { text: "✅ Temos um site básico", value: 2, feedback: "Invista em SEO e otimização de conteúdo." },
-        { text: "🚀 Site profissional e otimizado", value: 3, feedback: "Excelente, continue expandindo presença online." }
+        { text: "❌ Não temos site", value: 0 },
+        { text: "🏗️ Estamos criando/reformulando", value: 1 },
+        { text: "✅ Temos um site básico", value: 2 },
+        { text: "🚀 Site profissional e otimizado", value: 3 }
       ]
     },
     {
       id: 2,
-      question: "2. Qual seu conhecimento sobre SEO orgânico?",
+      question: "2. Seu site aparece no Google?",
       options: [
-        { text: "❌ Não sei o que é SEO", value: 0, feedback: "Aprenda o básico para melhorar visibilidade." },
-        { text: "📄 Conheço superficialmente", value: 1, feedback: "Comece aplicando em títulos, descrições e conteúdo." },
-        { text: "📈 Tenho SEO básico implementado", value: 2, feedback: "Otimize continuamente palavras-chave e performance." },
-        { text: "🚀 SEO avançado e monitorado", value: 3, feedback: "Excelente! Monitore rankings e backlinks." }
+        { text: "❌ Não aparece", value: 0 },
+        { text: "🤔 Às vezes, muito abaixo", value: 1 },
+        { text: "⭐ Aparece pelo nome exato", value: 2 },
+        { text: "🏆 Aparece em buscas relacionadas", value: 3 }
       ]
     },
     {
       id: 3,
-      question: "3. Orçamento de anúncios digitais mensal?",
+      question: "3. Presença nas redes sociais?",
       options: [
-        { text: "❌ Nenhum", value: 0, feedback: "Comece testando anúncios pequenos (R$40-80)." },
-        { text: "R$40-80", value: 1, feedback: "Perfeito para testar e aprender." },
-        { text: "R$100-500", value: 2, feedback: "Bom, foque em otimizar ROI e segmentação." },
-        { text: "Até R$10.000", value: 3, feedback: "Excelente! Analise ROI e escalabilidade." }
+        { text: "❌ Não temos perfis", value: 0 },
+        { text: "📱 Temos perfis, postamos raramente", value: 1 },
+        { text: "📈 Postamos regularmente 1-2 redes", value: 2 },
+        { text: "🚀 Estratégia ativa em múltiplas redes", value: 3 }
+      ]
+    },
+    {
+      id: 4,
+      question: "4. Captura de contatos?",
+      options: [
+        { text: "❌ Apenas telefone ou presencial", value: 0 },
+        { text: "📧 E-mail no site", value: 1 },
+        { text: "📋 Formulários/WhatsApp", value: 2 },
+        { text: "🎯 Landing pages, chatbots e automação", value: 3 }
+      ]
+    },
+    {
+      id: 5,
+      question: "5. Anúncios pagos?",
+      options: [
+        { text: "❌ Não fazemos", value: 0 },
+        { text: "🎯 Testamos esporadicamente (até R$10.000/mês)", value: 1 },
+        { text: "💰 Facebook/Instagram ou Google", value: 2 },
+        { text: "📊 Campanhas estruturadas com ROI", value: 3 }
+      ]
+    },
+    {
+      id: 6,
+      question: "6. SEO orgânico?",
+      options: [
+        { text: "❌ Não aplicamos SEO", value: 0 },
+        { text: "🤔 SEO básico, pouco conhecimento", value: 1 },
+        { text: "📈 SEO implementado em algumas páginas", value: 2 },
+        { text: "🚀 Estratégia SEO completa e otimizada", value: 3 }
       ]
     }
   ];
@@ -72,29 +100,8 @@ const Quiz = () => {
   const totalQuestions = questions.length;
   const progress = ((currentQuestion + 1) / totalQuestions) * 100;
 
-  useEffect(() => {
-    startTimer();
-    return () => {
-      if (timer > 0) {
-        clearInterval(timer);
-      }
-    };
-  }, [currentQuestion]);
-
-  const startTimer = () => {
-    let timeLeft = 15;
-    const interval = setInterval(() => {
-      timeLeft--;
-      setTimer(timeLeft);
-      if (timeLeft <= 0) {
-        clearInterval(interval);
-      }
-    }, 1000);
-  };
-
-  const selectOption = (value: number, feedback: string) => {
+  const selectOption = (value: number) => {
     setSelectedOption(value);
-    setShowFeedback(true);
     const newAnswers = [...answers];
     newAnswers[currentQuestion] = value;
     setAnswers(newAnswers);
@@ -103,9 +110,7 @@ const Quiz = () => {
   const nextQuestion = () => {
     if (currentQuestion < totalQuestions - 1) {
       setCurrentQuestion(currentQuestion + 1);
-      setSelectedOption(null);
-      setShowFeedback(false);
-      setTimer(15);
+      setSelectedOption(answers[currentQuestion + 1] || null);
     } else {
       setShowResult(true);
     }
@@ -115,91 +120,68 @@ const Quiz = () => {
     if (currentQuestion > 0) {
       setCurrentQuestion(currentQuestion - 1);
       setSelectedOption(answers[currentQuestion - 1] || null);
-      setShowFeedback(false);
-      setTimer(15);
     }
   };
 
   const calculateScore = () => {
-    return answers.reduce((sum, answer) => sum + (answer || 0), 0);
+    const total = answers.reduce((sum, answer) => sum + (answer || 0), 0);
+    return Math.round((total / (totalQuestions * 3)) * 100);
   };
 
-  const getResultData = (score: number) => {
-    if (score <= 5) {
+  const getResultData = (percentage: number) => {
+    if (percentage <= 25) {
       return {
         className: 'score-iniciante',
-        description: 'Iniciante: precisa começar no digital.'
+        description: 'Iniciante: Sua presença digital ainda é baixa.'
       };
-    } else if (score <= 10) {
+    } else if (percentage <= 50) {
       return {
         className: 'score-intermediario',
-        description: 'Intermediário: passos digitais iniciados.'
+        description: 'Intermediário: Está no caminho, mas precisa melhorar.'
       };
-    } else if (score <= 15) {
+    } else if (percentage <= 75) {
       return {
         className: 'score-avancado',
-        description: 'Avançado: presença digital consistente.'
+        description: 'Avançado: Bom nível digital, mas há oportunidades.'
       };
     } else {
       return {
         className: 'score-expert',
-        description: 'Expert: presença digital muito bem estruturada.'
+        description: 'Expert: Excelente maturidade digital!'
       };
     }
   };
 
   const handleLeadSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const score = calculateScore();
-    
-    // Show loading state
-    const submitButton = e.currentTarget.querySelector('button[type="submit"]') as HTMLButtonElement;
-    const originalText = submitButton.textContent;
-    submitButton.textContent = 'Enviando...';
-    submitButton.disabled = true;
+    const score = answers.reduce((sum, answer) => sum + (answer || 0), 0);
     
     try {
       await fetch("https://script.google.com/macros/s/AKfycbwNWLtZh0_U9uEiiQZ14KQNUDieN-kwWOaunQlVkLSmU_cvEdY6Ey3h2SPXAQK0nquA/exec", {
         method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "application/json"
+        },
         body: JSON.stringify({
           name: leadData.name,
           email: leadData.email,
           phone: leadData.phone,
           company: leadData.company || 'Não informado',
-          score: score,
-          timestamp: new Date().toISOString()
-        }),
-        headers: {
-          "Content-Type": "application/json"
-        }
+          score: score
+        })
       });
       
-      // Show success message
-      submitButton.textContent = '✅ Dados enviados com sucesso!';
-      submitButton.style.backgroundColor = '#10ac84';
-      
-      // Wait 2 seconds before continuing
-      setTimeout(() => {
-        console.log('Lead data sent successfully');
-      }, 2000);
-      
+      setShowSuccess(true);
     } catch (error) {
       console.error('Error sending lead data:', error);
-      submitButton.textContent = '❌ Erro ao enviar. Tente novamente.';
-      submitButton.style.backgroundColor = '#ff6b6b';
-      submitButton.disabled = false;
-      
-      setTimeout(() => {
-        submitButton.textContent = originalText;
-        submitButton.style.backgroundColor = '';
-        submitButton.disabled = false;
-      }, 3000);
+      setShowSuccess(true); // Show success anyway due to no-cors mode
     }
   };
 
   if (showResult) {
-    const score = calculateScore();
-    const resultData = getResultData(score);
+    const percentage = calculateScore();
+    const resultData = getResultData(percentage);
 
     return (
       <>
@@ -217,19 +199,273 @@ const Quiz = () => {
           justifyContent: 'center',
           padding: '20px'
         }}>
+          <div style={{
+            background: 'white',
+            borderRadius: '20px',
+            boxShadow: '0 20px 40px rgba(0,0,0,0.1)',
+            maxWidth: '700px',
+            width: '100%',
+            overflow: 'hidden'
+          }}>
+            <div style={{
+              background: 'linear-gradient(135deg, #2196F3 0%, #1976D2 100%)',
+              color: 'white',
+              padding: '40px 30px',
+              textAlign: 'center'
+            }}>
+              <button 
+                onClick={() => navigate('/')}
+                style={{
+                  background: 'rgba(255,255,255,0.2)',
+                  border: 'none',
+                  color: 'white',
+                  padding: '10px 20px',
+                  borderRadius: '20px',
+                  cursor: 'pointer',
+                  marginBottom: '20px'
+                }}
+              >
+                ← Voltar ao site
+              </button>
+              <h1 style={{ fontSize: '28px', marginBottom: '10px', fontWeight: '700' }}>
+                Quiz de Maturidade Digital
+              </h1>
+            </div>
+
+            <div style={{ padding: '40px 30px', textAlign: 'center' }} className="result show">
+              <div style={{ fontSize: '80px', marginBottom: '20px' }}>🎯</div>
+              <h2 style={{ fontSize: '28px', marginBottom: '15px', color: '#333' }}>Seu Resultado</h2>
+              <div 
+                className={`result-score ${resultData.className}`}
+                style={{
+                  fontSize: '48px',
+                  fontWeight: 'bold',
+                  margin: '20px 0',
+                  padding: '20px',
+                  borderRadius: '15px',
+                  display: 'inline-block'
+                }}
+              >
+                {percentage}%
+              </div>
+              <div style={{
+                fontSize: '18px',
+                color: '#666',
+                lineHeight: '1.6',
+                margin: '20px 0',
+                maxWidth: '500px',
+                marginLeft: 'auto',
+                marginRight: 'auto'
+              }}>
+                {resultData.description}
+              </div>
+
+              <div style={{
+                background: '#f8f9fa',
+                padding: '30px',
+                borderRadius: '15px',
+                marginTop: '30px'
+              }}>
+                <h3 style={{ color: '#333', marginBottom: '15px', fontSize: '22px' }}>
+                  Quer melhorar sua presença digital?
+                </h3>
+                <p style={{ color: '#666', marginBottom: '25px', fontSize: '16px' }}>
+                  Receba um diagnóstico personalizado e descubra as melhores estratégias para o seu negócio!
+                </p>
+                
+                {!showSuccess ? (
+                  <form onSubmit={handleLeadSubmit} style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '15px',
+                    maxWidth: '400px',
+                    margin: '0 auto'
+                  }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', textAlign: 'left' }}>
+                      <label style={{ marginBottom: '5px', color: '#333', fontWeight: '500' }}>
+                        Nome completo
+                      </label>
+                      <input
+                        type="text"
+                        value={leadData.name}
+                        onChange={(e) => setLeadData({ ...leadData, name: e.target.value })}
+                        required
+                        style={{
+                          padding: '12px 15px',
+                          border: '2px solid #e9ecef',
+                          borderRadius: '8px',
+                          fontSize: '16px',
+                          transition: 'border-color 0.3s'
+                        }}
+                        onFocus={(e) => e.target.style.borderColor = '#2196F3'}
+                        onBlur={(e) => e.target.style.borderColor = '#e9ecef'}
+                      />
+                    </div>
+
+                    <div style={{ display: 'flex', flexDirection: 'column', textAlign: 'left' }}>
+                      <label style={{ marginBottom: '5px', color: '#333', fontWeight: '500' }}>
+                        E-mail
+                      </label>
+                      <input
+                        type="email"
+                        value={leadData.email}
+                        onChange={(e) => setLeadData({ ...leadData, email: e.target.value })}
+                        required
+                        style={{
+                          padding: '12px 15px',
+                          border: '2px solid #e9ecef',
+                          borderRadius: '8px',
+                          fontSize: '16px',
+                          transition: 'border-color 0.3s'
+                        }}
+                        onFocus={(e) => e.target.style.borderColor = '#2196F3'}
+                        onBlur={(e) => e.target.style.borderColor = '#e9ecef'}
+                      />
+                    </div>
+
+                    <div style={{ display: 'flex', flexDirection: 'column', textAlign: 'left' }}>
+                      <label style={{ marginBottom: '5px', color: '#333', fontWeight: '500' }}>
+                        WhatsApp
+                      </label>
+                      <input
+                        type="tel"
+                        value={leadData.phone}
+                        onChange={(e) => setLeadData({ ...leadData, phone: e.target.value })}
+                        required
+                        style={{
+                          padding: '12px 15px',
+                          border: '2px solid #e9ecef',
+                          borderRadius: '8px',
+                          fontSize: '16px',
+                          transition: 'border-color 0.3s'
+                        }}
+                        onFocus={(e) => e.target.style.borderColor = '#2196F3'}
+                        onBlur={(e) => e.target.style.borderColor = '#e9ecef'}
+                      />
+                    </div>
+
+                    <div style={{ display: 'flex', flexDirection: 'column', textAlign: 'left' }}>
+                      <label style={{ marginBottom: '5px', color: '#333', fontWeight: '500' }}>
+                        Empresa
+                      </label>
+                      <input
+                        type="text"
+                        value={leadData.company}
+                        onChange={(e) => setLeadData({ ...leadData, company: e.target.value })}
+                        style={{
+                          padding: '12px 15px',
+                          border: '2px solid #e9ecef',
+                          borderRadius: '8px',
+                          fontSize: '16px',
+                          transition: 'border-color 0.3s'
+                        }}
+                        onFocus={(e) => e.target.style.borderColor = '#2196F3'}
+                        onBlur={(e) => e.target.style.borderColor = '#e9ecef'}
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      style={{
+                        padding: '15px 30px',
+                        border: 'none',
+                        borderRadius: '10px',
+                        fontSize: '16px',
+                        fontWeight: '600',
+                        cursor: 'pointer',
+                        background: 'linear-gradient(135deg, #2196F3, #1976D2)',
+                        color: 'white',
+                        textTransform: 'uppercase',
+                        letterSpacing: '1px',
+                        transition: 'all 0.3s ease'
+                      }}
+                      onMouseOver={(e) => {
+                        e.currentTarget.style.transform = 'translateY(-2px)';
+                        e.currentTarget.style.boxShadow = '0 8px 25px rgba(33,150,243,0.3)';
+                      }}
+                      onMouseOut={(e) => {
+                        e.currentTarget.style.transform = 'translateY(0)';
+                        e.currentTarget.style.boxShadow = 'none';
+                      }}
+                    >
+                      Receber Diagnóstico Grátis
+                    </button>
+                  </form>
+                ) : (
+                  <p style={{ color: 'green', marginTop: '15px', fontSize: '18px', fontWeight: '600' }}>
+                    Obrigado! Entraremos em contato em breve.
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <style>{`
+            .score-iniciante {
+              background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+              color: white;
+            }
+            .score-intermediario {
+              background: linear-gradient(135deg, #feca57, #ff9ff3);
+              color: white;
+            }
+            .score-avancado {
+              background: linear-gradient(135deg, #48dbfb, #0abde3);
+              color: white;
+            }
+            .score-expert {
+              background: linear-gradient(135deg, #1dd1a1, #10ac84);
+              color: white;
+            }
+            .result.show {
+              animation: fadeIn 0.8s ease;
+            }
+            @keyframes fadeIn {
+              from { opacity: 0; transform: translateY(20px); }
+              to { opacity: 1; transform: translateY(0); }
+            }
+          `}</style>
+        </div>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <Helmet>
+        <title>Quiz: Qual o Nível de Maturidade Digital do Seu Negócio?</title>
+        <meta name="description" content="Descubra em que nível está a presença digital do seu negócio com nosso quiz gratuito. Avalie seu site, SEO, anúncios e estratégias online." />
+        <meta name="keywords" content="maturidade digital, quiz digital, marketing digital, SEO, anúncios online, presença digital" />
+        <meta property="og:title" content="Quiz de Maturidade Digital - IAC Marketing" />
+        <meta property="og:description" content="Descubra em que nível está a presença digital do seu negócio com nosso quiz gratuito." />
+        <meta property="og:type" content="website" />
+        <link rel="canonical" href="https://iacmarketing.digital/quiz" />
+      </Helmet>
+      <div style={{ 
+        fontFamily: 'Inter, sans-serif',
+        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+        minHeight: '100vh',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '20px'
+      }}>
         <div style={{
           background: 'white',
           borderRadius: '20px',
           boxShadow: '0 20px 40px rgba(0,0,0,0.1)',
           maxWidth: '700px',
           width: '100%',
-          overflow: 'hidden'
+          overflow: 'hidden',
+          position: 'relative'
         }}>
           <div style={{
             background: 'linear-gradient(135deg, #2196F3 0%, #1976D2 100%)',
             color: 'white',
             padding: '40px 30px',
-            textAlign: 'center'
+            textAlign: 'center',
+            position: 'relative',
+            overflow: 'hidden'
           }}>
             <button 
               onClick={() => navigate('/')}
@@ -248,289 +484,67 @@ const Quiz = () => {
             <h1 style={{ fontSize: '28px', marginBottom: '10px', fontWeight: '700' }}>
               Quiz de Maturidade Digital
             </h1>
+            <p style={{ fontSize: '16px', opacity: '0.9' }}>
+              Descubra em que nível está a presença digital do seu negócio
+            </p>
           </div>
 
-          <div style={{ padding: '40px 30px', textAlign: 'center' }}>
-            <div 
-              className={`result-score ${resultData.className}`}
-              style={{
-                fontSize: '48px',
-                fontWeight: 'bold',
-                margin: '20px 0',
-                padding: '20px',
-                borderRadius: '15px',
-                display: 'inline-block'
-              }}
-            >
-              {score} pontos
+          <div style={{
+            background: '#f8f9fa',
+            padding: '20px 30px',
+            borderBottom: '1px solid #e9ecef'
+          }}>
+            <div style={{
+              width: '100%',
+              height: '8px',
+              background: '#e9ecef',
+              borderRadius: '20px',
+              overflow: 'hidden',
+              marginBottom: '10px'
+            }}>
+              <div style={{
+                height: '100%',
+                background: 'linear-gradient(90deg, #4CAF50, #45a049)',
+                borderRadius: '20px',
+                transition: 'width 0.5s ease',
+                width: `${progress}%`
+              }} />
             </div>
             <div style={{
-              fontSize: '18px',
+              fontSize: '14px',
               color: '#666',
-              lineHeight: '1.6',
-              margin: '20px 0',
-              maxWidth: '500px',
-              marginLeft: 'auto',
-              marginRight: 'auto'
+              textAlign: 'center'
             }}>
-              {resultData.description}
+              Pergunta {currentQuestion + 1} de {totalQuestions}
             </div>
+          </div>
 
-            <div style={{
-              background: '#f8f9fa',
-              padding: '30px',
-              borderRadius: '15px',
-              marginTop: '30px'
-            }}>
-              <h3 style={{ color: '#333', marginBottom: '15px', fontSize: '22px' }}>
-                Receba diagnóstico completo!
-              </h3>
-              <p style={{ color: '#666', marginBottom: '25px', fontSize: '16px' }}>
-                Aprenda a melhorar SEO, anúncios e geração de leads no seu negócio.
-              </p>
-              
-              <form onSubmit={handleLeadSubmit} style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '15px',
-                maxWidth: '400px',
-                margin: '0 auto'
+          <div style={{ padding: '40px 30px' }}>
+            <div className="question active" style={{ animation: 'fadeIn 0.5s ease' }}>
+              <h2 style={{
+                fontSize: '24px',
+                marginBottom: '25px',
+                color: '#333',
+                fontWeight: '600',
+                lineHeight: '1.3'
               }}>
-                <div style={{ display: 'flex', flexDirection: 'column', textAlign: 'left' }}>
-                  <label style={{ marginBottom: '5px', color: '#333', fontWeight: '500' }}>
-                    Nome completo
-                  </label>
-                  <input
-                    type="text"
-                    value={leadData.name}
-                    onChange={(e) => setLeadData({ ...leadData, name: e.target.value })}
-                    required
+                {questions[currentQuestion].question}
+              </h2>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
+                {questions[currentQuestion].options.map((option, index) => (
+                  <div
+                    key={index}
+                    onClick={() => selectOption(option.value)}
                     style={{
-                      padding: '12px 15px',
-                      border: '2px solid #e9ecef',
-                      borderRadius: '8px',
-                      fontSize: '16px'
-                    }}
-                  />
-                </div>
-
-                <div style={{ display: 'flex', flexDirection: 'column', textAlign: 'left' }}>
-                  <label style={{ marginBottom: '5px', color: '#333', fontWeight: '500' }}>
-                    E-mail
-                  </label>
-                  <input
-                    type="email"
-                    value={leadData.email}
-                    onChange={(e) => setLeadData({ ...leadData, email: e.target.value })}
-                    required
-                    style={{
-                      padding: '12px 15px',
-                      border: '2px solid #e9ecef',
-                      borderRadius: '8px',
-                      fontSize: '16px'
-                    }}
-                  />
-                </div>
-
-                <div style={{ display: 'flex', flexDirection: 'column', textAlign: 'left' }}>
-                  <label style={{ marginBottom: '5px', color: '#333', fontWeight: '500' }}>
-                    WhatsApp
-                  </label>
-                  <input
-                    type="tel"
-                    value={leadData.phone}
-                    onChange={(e) => setLeadData({ ...leadData, phone: e.target.value })}
-                    required
-                    style={{
-                      padding: '12px 15px',
-                      border: '2px solid #e9ecef',
-                      borderRadius: '8px',
-                      fontSize: '16px'
-                    }}
-                  />
-                </div>
-
-                <div style={{ display: 'flex', flexDirection: 'column', textAlign: 'left' }}>
-                  <label style={{ marginBottom: '5px', color: '#333', fontWeight: '500' }}>
-                    Empresa
-                  </label>
-                  <input
-                    type="text"
-                    value={leadData.company}
-                    onChange={(e) => setLeadData({ ...leadData, company: e.target.value })}
-                    style={{
-                      padding: '12px 15px',
-                      border: '2px solid #e9ecef',
-                      borderRadius: '8px',
-                      fontSize: '16px'
-                    }}
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  style={{
-                    padding: '15px 30px',
-                    border: 'none',
-                    borderRadius: '10px',
-                    fontSize: '16px',
-                    fontWeight: '600',
-                    cursor: 'pointer',
-                    background: 'linear-gradient(135deg, #2196F3, #1976D2)',
-                    color: 'white',
-                    textTransform: 'uppercase',
-                    letterSpacing: '1px'
-                  }}
-                >
-                  Receber Diagnóstico Grátis
-                </button>
-              </form>
-            </div>
-          </div>
-        </div>
-
-        <style>{`
-          .score-iniciante {
-            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
-            color: white;
-          }
-          .score-intermediario {
-            background: linear-gradient(135deg, #feca57, #ff9ff3);
-            color: white;
-          }
-          .score-avancado {
-            background: linear-gradient(135deg, #48dbfb, #0abde3);
-            color: white;
-          }
-          .score-expert {
-            background: linear-gradient(135deg, #1dd1a1, #10ac84);
-            color: white;
-          }
-        `}</style>
-      </div>
-      </>
-    );
-  }
-
-  return (
-    <>
-      <Helmet>
-        <title>Quiz de Maturidade Digital - IAC Marketing</title>
-        <meta name="description" content="Descubra em que nível está a presença digital do seu negócio com nosso quiz gratuito. Avalie seu site, SEO, anúncios e estratégias online." />
-        <meta name="keywords" content="maturidade digital, quiz digital, marketing digital, SEO, anúncios online, presença digital" />
-        <meta property="og:title" content="Quiz de Maturidade Digital - IAC Marketing" />
-        <meta property="og:description" content="Descubra em que nível está a presença digital do seu negócio com nosso quiz gratuito." />
-        <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://iacmarketing.digital/quiz" />
-      </Helmet>
-      <div style={{ 
-        fontFamily: 'Inter, sans-serif',
-        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '20px'
-      }}>
-      <div style={{
-        background: 'white',
-        borderRadius: '20px',
-        boxShadow: '0 20px 40px rgba(0,0,0,0.1)',
-        maxWidth: '700px',
-        width: '100%',
-        overflow: 'hidden'
-      }}>
-        {/* Header */}
-        <div style={{
-          background: 'linear-gradient(135deg, #2196F3 0%, #1976D2 100%)',
-          color: 'white',
-          padding: '40px 30px',
-          textAlign: 'center'
-        }}>
-          <button 
-            onClick={() => navigate('/')}
-            style={{
-              background: 'rgba(255,255,255,0.2)',
-              border: 'none',
-              color: 'white',
-              padding: '10px 20px',
-              borderRadius: '20px',
-              cursor: 'pointer',
-              marginBottom: '20px'
-            }}
-          >
-            ← Voltar ao site
-          </button>
-          <h1 style={{ fontSize: '28px', marginBottom: '10px', fontWeight: '700' }}>
-            Quiz de Maturidade Digital
-          </h1>
-          <p style={{ fontSize: '16px', opacity: '0.9' }}>
-            Descubra em que nível está a presença digital do seu negócio
-          </p>
-        </div>
-
-        {/* Progress */}
-        <div style={{
-          background: '#f8f9fa',
-          padding: '20px 30px',
-          borderBottom: '1px solid #e9ecef',
-          position: 'relative'
-        }}>
-          <div style={{
-            width: '100%',
-            height: '8px',
-            background: '#e9ecef',
-            borderRadius: '20px',
-            overflow: 'hidden',
-            marginBottom: '10px'
-          }}>
-            <div style={{
-              height: '100%',
-              background: 'linear-gradient(90deg, #4CAF50, #45a049)',
-              borderRadius: '20px',
-              transition: 'width 0.5s ease',
-              width: `${progress}%`
-            }} />
-          </div>
-          <div style={{
-            fontSize: '14px',
-            color: '#666',
-            textAlign: 'center'
-          }}>
-            Pergunta {currentQuestion + 1} de {totalQuestions}
-          </div>
-        </div>
-
-        {/* Content */}
-        <div style={{ padding: '40px 30px' }}>
-          <div style={{ animation: 'fadeIn 0.5s ease' }}>
-            <h2 style={{
-              fontSize: '24px',
-              marginBottom: '25px',
-              color: '#333',
-              fontWeight: '600',
-              lineHeight: '1.3'
-            }}>
-              {questions[currentQuestion].question}
-            </h2>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-              {questions[currentQuestion].options.map((option, index) => (
-                <div key={index}>
-                  <button
-                    onClick={() => selectOption(option.value, option.feedback)}
-                    style={{
-                      width: '100%',
                       background: selectedOption === option.value ? '#e3f2fd' : '#f8f9fa',
                       border: selectedOption === option.value ? '2px solid #2196F3' : '2px solid #e9ecef',
                       borderRadius: '12px',
                       padding: '20px',
                       cursor: 'pointer',
                       transition: 'all 0.3s ease',
-                      textAlign: 'left',
-                      fontSize: '16px',
-                      color: '#333',
-                      fontWeight: '500'
+                      position: 'relative',
+                      overflow: 'hidden'
                     }}
                     onMouseOver={(e) => {
                       if (selectedOption !== option.value) {
@@ -547,70 +561,88 @@ const Quiz = () => {
                       }
                     }}
                   >
-                    {option.text}
-                  </button>
-                  {showFeedback && selectedOption === option.value && (
                     <div style={{
-                      fontSize: '14px',
-                      marginTop: '5px',
-                      color: '#2196F3',
-                      paddingLeft: '20px'
+                      fontSize: '16px',
+                      color: '#333',
+                      fontWeight: '500',
+                      position: 'relative',
+                      zIndex: 1
                     }}>
-                      {option.feedback}
+                      {option.text}
                     </div>
-                  )}
-                </div>
-              ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              marginTop: '40px',
+              gap: '15px'
+            }}>
+              <button
+                onClick={prevQuestion}
+                style={{
+                  padding: '15px 30px',
+                  border: 'none',
+                  borderRadius: '10px',
+                  fontSize: '16px',
+                  fontWeight: '600',
+                  cursor: 'pointer',
+                  background: '#6c757d',
+                  color: 'white',
+                  minWidth: '120px',
+                  display: currentQuestion === 0 ? 'none' : 'inline-block',
+                  transition: 'all 0.3s ease'
+                }}
+                onMouseOver={(e) => {
+                  e.currentTarget.style.background = '#545b62';
+                  e.currentTarget.style.transform = 'translateY(-2px)';
+                }}
+                onMouseOut={(e) => {
+                  e.currentTarget.style.background = '#6c757d';
+                  e.currentTarget.style.transform = 'translateY(0)';
+                }}
+              >
+                Anterior
+              </button>
+
+              <button
+                onClick={nextQuestion}
+                disabled={selectedOption === null}
+                style={{
+                  padding: '15px 30px',
+                  border: 'none',
+                  borderRadius: '10px',
+                  fontSize: '16px',
+                  fontWeight: '600',
+                  cursor: selectedOption === null ? 'not-allowed' : 'pointer',
+                  background: selectedOption === null ? 'rgba(33, 150, 243, 0.6)' : 'linear-gradient(135deg, #2196F3, #1976D2)',
+                  color: 'white',
+                  flex: '1',
+                  textTransform: 'uppercase',
+                  letterSpacing: '1px',
+                  transition: 'all 0.3s ease',
+                  opacity: selectedOption === null ? 0.6 : 1
+                }}
+                onMouseOver={(e) => {
+                  if (selectedOption !== null) {
+                    e.currentTarget.style.transform = 'translateY(-2px)';
+                    e.currentTarget.style.boxShadow = '0 8px 25px rgba(33,150,243,0.3)';
+                  }
+                }}
+                onMouseOut={(e) => {
+                  if (selectedOption !== null) {
+                    e.currentTarget.style.transform = 'translateY(0)';
+                    e.currentTarget.style.boxShadow = 'none';
+                  }
+                }}
+              >
+                {currentQuestion === totalQuestions - 1 ? 'Finalizar' : 'Próxima'}
+              </button>
             </div>
           </div>
-
-          <div style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            marginTop: '40px',
-            gap: '15px'
-          }}>
-            <button
-              onClick={prevQuestion}
-              disabled={currentQuestion === 0}
-              style={{
-                padding: '15px 30px',
-                border: 'none',
-                borderRadius: '10px',
-                fontSize: '16px',
-                fontWeight: '600',
-                cursor: currentQuestion === 0 ? 'not-allowed' : 'pointer',
-                background: '#6c757d',
-                color: 'white',
-                minWidth: '120px',
-                opacity: currentQuestion === 0 ? '0.5' : '1',
-                display: currentQuestion === 0 ? 'none' : 'block'
-              }}
-            >
-              Anterior
-            </button>
-
-            <button
-              onClick={nextQuestion}
-              disabled={selectedOption === null}
-              style={{
-                padding: '15px 30px',
-                border: 'none',
-                borderRadius: '10px',
-                fontSize: '16px',
-                fontWeight: '600',
-                cursor: selectedOption === null ? 'not-allowed' : 'pointer',
-                background: selectedOption === null ? 'rgba(33, 150, 243, 0.6)' : 'linear-gradient(135deg, #2196F3, #1976D2)',
-                color: 'white',
-                flex: '1',
-                textTransform: 'uppercase',
-                letterSpacing: '1px'
-              }}
-            >
-              {timer > 0 ? `Próxima (${timer}s)` : 'Próxima'}
-            </button>
-          </div>
-        </div>
         </div>
 
         <style>{`
@@ -625,6 +657,7 @@ const Quiz = () => {
             .quiz-header h1 { font-size: 24px; }
             .quiz-content { padding: 30px 20px; }
             .question h2 { font-size: 20px; }
+            .quiz-buttons { flex-direction: column; }
           }
         `}</style>
       </div>
