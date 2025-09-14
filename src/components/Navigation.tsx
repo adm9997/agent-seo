@@ -48,9 +48,6 @@ const Navigation = () => {
             <Link to="/blog" className={`transition-colors ${location.pathname === '/blog' ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600'}`}>
               Blog
             </Link>
-            <Link to="/quiz" className={`transition-colors ${location.pathname === '/quiz' ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600'}`}>
-              Quiz de Maturidade Digital
-            </Link>
             <button onClick={() => scrollToSection('about')} className="text-gray-700 hover:text-blue-600 transition-colors">
               Sobre
             </button>
@@ -93,13 +90,6 @@ const Navigation = () => {
               className={`block px-4 py-2 transition-colors hover:bg-gray-50 ${location.pathname === '/blog' ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600'}`}
             >
               Blog
-            </Link>
-            <Link 
-              to="/quiz" 
-              onClick={() => setIsMobileMenuOpen(false)} 
-              className={`block px-4 py-2 transition-colors hover:bg-gray-50 ${location.pathname === '/quiz' ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600'}`}
-            >
-              Quiz de Maturidade Digital
             </Link>
             <button 
               onClick={() => scrollToSection('services')} 
