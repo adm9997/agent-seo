@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Helmet } from 'react-helmet';
 
 interface OptimizedQuestionOption {
   text: string;
@@ -151,6 +152,12 @@ const Quiz = () => {
     e.preventDefault();
     const score = calculateScore();
     
+    // Show loading state
+    const submitButton = e.currentTarget.querySelector('button[type="submit"]') as HTMLButtonElement;
+    const originalText = submitButton.textContent;
+    submitButton.textContent = 'Enviando...';
+    submitButton.disabled = true;
+    
     try {
       await fetch("https://script.google.com/macros/s/AKfycbwNWLtZh0_U9uEiiQZ14KQNUDieN-kwWOaunQlVkLSmU_cvEdY6Ey3h2SPXAQK0nquA/exec", {
         method: "POST",
@@ -159,15 +166,34 @@ const Quiz = () => {
           email: leadData.email,
           phone: leadData.phone,
           company: leadData.company || 'Não informado',
-          score: score
+          score: score,
+          timestamp: new Date().toISOString()
         }),
         headers: {
           "Content-Type": "application/json"
         }
       });
-      console.log('Lead data sent successfully');
+      
+      // Show success message
+      submitButton.textContent = '✅ Dados enviados com sucesso!';
+      submitButton.style.backgroundColor = '#10ac84';
+      
+      // Wait 2 seconds before continuing
+      setTimeout(() => {
+        console.log('Lead data sent successfully');
+      }, 2000);
+      
     } catch (error) {
       console.error('Error sending lead data:', error);
+      submitButton.textContent = '❌ Erro ao enviar. Tente novamente.';
+      submitButton.style.backgroundColor = '#ff6b6b';
+      submitButton.disabled = false;
+      
+      setTimeout(() => {
+        submitButton.textContent = originalText;
+        submitButton.style.backgroundColor = '';
+        submitButton.disabled = false;
+      }, 3000);
     }
   };
 
@@ -176,15 +202,21 @@ const Quiz = () => {
     const resultData = getResultData(score);
 
     return (
-      <div style={{ 
-        fontFamily: 'Inter, sans-serif',
-        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '20px'
-      }}>
+      <>
+        <Helmet>
+          <title>Resultado do Quiz de Maturidade Digital - IAC Marketing</title>
+          <meta name="description" content="Descubra seu nível de maturidade digital e receba diagnóstico personalizado para melhorar a presença online do seu negócio." />
+          <meta name="robots" content="noindex, nofollow" />
+        </Helmet>
+        <div style={{ 
+          fontFamily: 'Inter, sans-serif',
+          background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+          minHeight: '100vh',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '20px'
+        }}>
         <div style={{
           background: 'white',
           borderRadius: '20px',
@@ -376,19 +408,30 @@ const Quiz = () => {
           }
         `}</style>
       </div>
+      </>
     );
   }
 
   return (
-    <div style={{ 
-      fontFamily: 'Inter, sans-serif',
-      background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-      minHeight: '100vh',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      padding: '20px'
-    }}>
+    <>
+      <Helmet>
+        <title>Quiz de Maturidade Digital - IAC Marketing</title>
+        <meta name="description" content="Descubra em que nível está a presença digital do seu negócio com nosso quiz gratuito. Avalie seu site, SEO, anúncios e estratégias online." />
+        <meta name="keywords" content="maturidade digital, quiz digital, marketing digital, SEO, anúncios online, presença digital" />
+        <meta property="og:title" content="Quiz de Maturidade Digital - IAC Marketing" />
+        <meta property="og:description" content="Descubra em que nível está a presença digital do seu negócio com nosso quiz gratuito." />
+        <meta property="og:type" content="website" />
+        <link rel="canonical" href="https://iacmarketing.digital/quiz" />
+      </Helmet>
+      <div style={{ 
+        fontFamily: 'Inter, sans-serif',
+        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+        minHeight: '100vh',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '20px'
+      }}>
       <div style={{
         background: 'white',
         borderRadius: '20px',
@@ -568,23 +611,24 @@ const Quiz = () => {
             </button>
           </div>
         </div>
-      </div>
+        </div>
 
-      <style>{`
-        @keyframes fadeIn {
-          from { opacity: 0; transform: translateY(20px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        
-        @media(max-width: 768px) {
-          .quiz-container { margin: 10px; }
-          .quiz-header { padding: 30px 20px; }
-          .quiz-header h1 { font-size: 24px; }
-          .quiz-content { padding: 30px 20px; }
-          .question h2 { font-size: 20px; }
-        }
-      `}</style>
-    </div>
+        <style>{`
+          @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+          
+          @media(max-width: 768px) {
+            .quiz-container { margin: 10px; }
+            .quiz-header { padding: 30px 20px; }
+            .quiz-header h1 { font-size: 24px; }
+            .quiz-content { padding: 30px 20px; }
+            .question h2 { font-size: 20px; }
+          }
+        `}</style>
+      </div>
+    </>
   );
 };
 
