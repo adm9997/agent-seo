@@ -45,6 +45,9 @@ const Navigation = () => {
             <button onClick={() => scrollToSection('services')} className="text-gray-700 hover:text-blue-600 transition-colors">
               Serviços
             </button>
+            <Link to="/agente-ia" className={`transition-colors ${location.pathname === '/agente-ia' ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600'}`}>
+              Agente IA
+            </Link>
             <Link to="/blog" className={`transition-colors ${location.pathname === '/blog' ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600'}`}>
               Blog
             </Link>
@@ -86,6 +89,13 @@ const Navigation = () => {
               className={`block px-4 py-2 transition-colors hover:bg-gray-50 ${location.pathname === '/' ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600'}`}
             >
               Início
+            </Link>
+            <Link 
+              to="/agente-ia" 
+              onClick={() => setIsMobileMenuOpen(false)} 
+              className={`block px-4 py-2 transition-colors hover:bg-gray-50 ${location.pathname === '/agente-ia' ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600'}`}
+            >
+              Agente IA
             </Link>
             <Link 
               to="/blog" 
