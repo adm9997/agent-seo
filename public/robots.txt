@@ -3,16 +3,5 @@ Allow: /
 Disallow: /admin/
 Disallow: /_next/
 Disallow: /api/
-Disallow: /agente-ia$
-
-# Allow specific pages
-Allow: /blog
-Allow: /servicos
-Allow: /sobre
-Allow: /contato
-Allow: /quiz
-
-# Crawl delay
-Crawl-delay: 1
 
 Sitemap: https://iacmarketing.digital/sitemap.xml

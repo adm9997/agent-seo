@@ -1,7 +1,6 @@
 
 import React, { useState, lazy, Suspense, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -91,36 +90,6 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-white overflow-x-hidden">
-      {/* SEO Meta Tags */}
-      <Helmet>
-        <title>Agente IA WhatsApp - Economize no mínimo R$ 30.396/ano | IAC Marketing</title>
-        <meta name="description" content="A IAC Marketing implementa seu Agente IA em 72 horas. Economia mínima de R$ 30.396/ano. Solução pronta para usar." />
-        <link rel="canonical" href="https://iacmarketing.digital/" />
-        
-        {/* Keywords */}
-        <meta name="keywords" content="agente ia, agente ia whatsapp, ia para atendimento, ia para vendas, economia com inteligência artificial, automação de whatsapp, funcionário digital ia, marketing digital, pequenas empresas" />
-        
-        {/* Open Graph Tags */}
-        <meta property="og:title" content="Agente IA WhatsApp - Economize no mínimo R$ 30.396/ano | IAC Marketing" />
-        <meta property="og:description" content="A IAC Marketing implementa seu Agente IA em 72 horas. Economia mínima de R$ 30.396/ano. Solução pronta para usar." />
-        <meta property="og:url" content="https://iacmarketing.digital/" />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
-        
-        {/* Twitter Card Tags */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Agente IA WhatsApp - Economize no mínimo R$ 30.396/ano | IAC Marketing" />
-        <meta name="twitter:description" content="A IAC Marketing implementa seu Agente IA em 72 horas. Economia mínima de R$ 30.396/ano. Solução pronta para usar." />
-        <meta name="twitter:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
-        
-        {/* Additional SEO Tags */}
-        <meta name="robots" content="index, follow" />
-        <meta name="author" content="IAC Marketing" />
-        <meta name="language" content="pt-BR" />
-        <meta name="geo.region" content="BR-SP" />
-        <meta name="geo.placename" content="São Paulo" />
-      </Helmet>
-      
       <CriticalCSS />
       <PerformanceMonitor />
       
@@ -195,38 +164,21 @@ const Index = () => {
                   </div>
                 </div>
                 <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight px-2 lg:px-0">
-                  <a href="#agente-ia-whatsapp" className="text-blue-600 hover:text-blue-700">Agente IA WhatsApp</a> - Economia com Inteligência Artificial para Pequenas Empresas
-                  <span className="text-blue-600 block mt-2">
-                    <a href="#funcionario-digital-ia" className="hover:text-blue-700">Funcionário Digital IA</a> | 
-                    <a href="#automacao-whatsapp" className="hover:text-blue-700">Automação de WhatsApp</a> | 
-                    <a href="#ia-atendimento" className="hover:text-blue-700">IA para Atendimento</a> | 
-                    <a href="#ia-vendas" className="hover:text-blue-700">IA para Vendas</a>
-                  </span>
+                  Marketing Digital para Pequenas Empresas em São Paulo
+                  <span className="text-blue-600 block mt-2">Sites em 24h | SEO | Google Ads | Gestão de Redes Sociais</span>
                 </h1>
                 <p className="text-lg sm:text-xl text-gray-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 px-4 lg:px-0">
-                  <strong>
-                    <a href="#agente-ia-cotacao" className="text-blue-600 hover:text-blue-700">Agente IA para atendimento e vendas</a> que trabalha 24 horas por dia, 
-                    <a href="#economia-inteligencia-artificial" className="text-blue-600 hover:text-blue-700">economizando no mínimo R$ 30.396 por ano</a>.
-                  </strong> 
-                  Nosso <a href="#funcionario-digital-ia" className="text-blue-600 hover:text-blue-700">funcionário digital IA</a> implementa 
-                  <a href="#automacao-whatsapp" className="text-blue-600 hover:text-blue-700">automação completa de WhatsApp</a> em 72 horas. 
-                  Especialistas em <a href="#ia-para-vendas" className="text-blue-600 hover:text-blue-700">IA para vendas</a> e 
-                  <a href="#ia-atendimento-automatico" className="text-blue-600 hover:text-blue-700">IA para atendimento automático</a> para 
-                  restaurantes, petshops, delivery, clínicas e pequenas empresas. <strong className="text-blue-600">
-                  Transformamos cada lead em cliente com nosso Agente IA WhatsApp</strong>.
+                  <strong>Especialistas em marketing digital para restaurantes, petshops, delivery, clínicas, consultórios e lojas de bairro.</strong> 
+                  Criamos sites profissionais em 24 horas que aumentam suas vendas e fortalecem sua identidade digital. Nossa agência em São Paulo 
+                  oferece soluções completas de SEO local, Google Ads segmentado e gestão de redes sociais que geram <strong className="text-blue-600">
+                  resultados reais para pequenas e médias empresas</strong>. Com mais de 200 projetos realizados, desenvolvemos estratégias 
+                  personalizadas que transformam sua presença online e conquistam mais clientes na sua região.
                 </p>
               </div>
               
-              <div className="flex flex-col gap-4 justify-center lg:justify-start px-4 lg:px-0" id="agente-ia-cotacao">
-                <Button 
-                  onClick={() => {
-                    const message = encodeURIComponent(`Olá! Vi sobre o Agente IA da IAC Marketing. Meu nome é [NOME], da empresa [EMPRESA]. Gostaria de receber uma cotação personalizada!`);
-                    window.open(`https://wa.me/5547997194857?text=${message}`, '_blank');
-                  }} 
-                  size="lg" 
-                  className="bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white px-8 py-4 rounded-lg group w-full sm:w-auto"
-                >
-                  Quero Meu Agente IA Hoje - Economizar R$ 30.396/ano
+              <div className="flex flex-col gap-4 justify-center lg:justify-start px-4 lg:px-0">
+                <Button onClick={scrollToContact} size="lg" className="bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white px-8 py-4 rounded-lg group w-full sm:w-auto">
+                  Quero Meu Site Hoje
                   <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </div>
@@ -288,32 +240,27 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Diferencial Section - Agente IA */}
+      {/* Diferencial Section */}
       <section id="diferencial" className="section-padding bg-white">
-        <div className="container-responsive" id="funcionario-digital-ia">
+        <div className="container-responsive">
           <div className="text-center mb-12 sm:mb-16">
             <h2 className="text-responsive-lg font-bold text-gray-900 mb-4">
-              <a href="#agente-ia-whatsapp" className="text-blue-600 hover:text-blue-700">Agente IA WhatsApp</a> - Seu 
-              <span className="text-blue-600">Funcionário Digital IA</span> que Nunca Para
+              Sites Profissionais em 24h para <span className="text-blue-600">Pequenas Empresas</span>
             </h2>
             <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
-              <a href="#automacao-whatsapp" className="text-blue-600 hover:text-blue-700">Automação completa de WhatsApp</a> com 
-              <a href="#ia-para-vendas" className="text-blue-600 hover:text-blue-700">IA para vendas</a> e 
-              <a href="#ia-atendimento" className="text-blue-600 hover:text-blue-700">IA para atendimento</a>. 
-              <strong>Economia mínima de R$ 30.396 por ano</strong> para restaurantes, petshops, delivery, clínicas e pequenas empresas.
+              Metodologia exclusiva para restaurantes, petshops, delivery, clínicas e lojas locais. Coloque seu site no ar hoje mesmo!
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-12 sm:mb-16" id="automacao-whatsapp">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-12 sm:mb-16">
             <Card className="text-center hover:shadow-xl transition-shadow">
               <CardContent className="p-6 sm:p-8">
                 <div className="bg-blue-100 w-12 sm:w-16 h-12 sm:h-16 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
                   <Clock className="w-6 sm:w-8 h-6 sm:h-8 text-blue-600" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4" id="ia-atendimento">1. IA para Atendimento 24h</h3>
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4">1. Briefing Rápido</h3>
                 <p className="text-gray-600 text-sm sm:text-base">
-                  Nosso <a href="#agente-ia-whatsapp" className="text-blue-600 hover:text-blue-700">Agente IA WhatsApp</a> atende 
-                  seus clientes 24 horas por dia via <a href="#automacao-whatsapp" className="text-blue-600 hover:text-blue-700">automação de WhatsApp</a>
+                  Coletamos todas as informações necessárias em uma conversa de 30 minutos via WhatsApp
                 </p>
               </CardContent>
             </Card>
@@ -323,10 +270,10 @@ const Index = () => {
                 <div className="bg-green-100 w-12 sm:w-16 h-12 sm:h-16 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
                   <Zap className="w-6 sm:w-8 h-6 sm:h-8 text-green-600" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4" id="ia-vendas">2. IA para Vendas Automatizada</h3>
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4">2. Desenvolvimento Express</h3>
                 <p className="text-gray-600 text-sm sm:text-base">
-                  <a href="#funcionario-digital-ia" className="text-blue-600 hover:text-blue-700">Funcionário digital IA</a> que qualifica leads, 
-                  gera propostas e fecha vendas automaticamente com <a href="#economia-inteligencia-artificial" className="text-blue-600 hover:text-blue-700">economia garantida</a>
+                  Contamos com um time ágil e experiente que aplica processos otimizados para entregar seu site completo em até 24 horas.
+                  Tudo é personalizado de acordo com a identidade da sua marca, com foco em performance e praticidade.
                 </p>
               </CardContent>
             </Card>
@@ -336,33 +283,25 @@ const Index = () => {
                 <div className="bg-yellow-100 w-12 sm:w-16 h-12 sm:h-16 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
                   <CheckCircle className="w-6 sm:w-8 h-6 sm:h-8 text-yellow-600" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4" id="economia-inteligencia-artificial">3. Economia de R$ 30.396/ano</h3>
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4">3. Site no Ar</h3>
                 <p className="text-gray-600 text-sm sm:text-base">
-                  <a href="#agente-ia-cotacao" className="text-blue-600 hover:text-blue-700">Seu Agente IA</a> substitui funcionários 
-                  e gera economia mínima garantida de R$ 30.396 por ano!
+                  Aprovação final e publicação imediata. Seu site profissional está online e funcionando!
                 </p>
               </CardContent>
             </Card>
           </div>
 
-          {/* CTA Agente IA */}
+          {/* Fixed Oferta Limitada section for mobile centering */}
           <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-2xl p-6 sm:p-8 text-center text-white" id="agente-ia-whatsapp">
-              <h3 className="text-xl sm:text-2xl font-bold mb-4">🤖 Agente IA WhatsApp - Economize R$ 30.396/ano</h3>
+            <div className="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-2xl p-6 sm:p-8 text-center text-white">
+              <h3 className="text-xl sm:text-2xl font-bold mb-4">🚀 Garantia de Entrega em 1 Dia</h3>
               <p className="text-base sm:text-lg mb-6 max-w-2xl mx-auto leading-relaxed">
-                Implementamos seu <strong>funcionário digital IA</strong> em 72 horas. Automação completa de WhatsApp 
-                com IA para atendimento e vendas 24 horas por dia!
+                Se não entregarmos seu site no prazo prometido, você não paga nada. 
+                Essa é nossa garantia de compromisso com você!
               </p>
               <div className="flex justify-center">
-                <Button 
-                  onClick={() => {
-                    const message = encodeURIComponent(`Olá! Vi sobre o Agente IA da IAC Marketing. Meu nome é [NOME], da empresa [EMPRESA]. Gostaria de receber uma cotação personalizada!`);
-                    window.open(`https://wa.me/5547997194857?text=${message}`, '_blank');
-                  }} 
-                  size="lg" 
-                  className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-6 py-3 sm:px-8 sm:py-4"
-                >
-                  Quero Meu Agente IA Hoje
+                <Button onClick={scrollToContact} size="lg" className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-6 py-3 sm:px-8 sm:py-4">
+                  Quero Garantir Meu Site Hoje
                 </Button>
               </div>
             </div>
