@@ -10,7 +10,6 @@ import { ArrowRight, Clock, CheckCircle, Zap, TrendingUp, Globe, Star, MapPin, U
 import { useFormSubmissionContext } from '../contexts/FormSubmissionContext';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import LazySection from '../components/LazySection';
-import OfferBanner from '../components/OfferBanner';
 import PerformanceMonitor from '../components/PerformanceMonitor';
 import CriticalCSS from '../components/CriticalCSS';
 import { preloadResource, prefetchResource, reportWebVitals } from '../utils/performance';
@@ -23,7 +22,6 @@ const WhatsAppModal = lazy(() => import('../components/WhatsAppModal'));
 
 const Index = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [showOfferBanner, setShowOfferBanner] = useState(true);
   const { handleWhatsAppRedirect, isModalOpen, closeModal, handleModalSubmit } = useFormSubmissionContext();
   const isMobile = useMediaQuery('(max-width: 768px)');
 
@@ -124,14 +122,8 @@ const Index = () => {
       <CriticalCSS />
       <PerformanceMonitor />
       
-      {/* Offer Banner */}
-      <OfferBanner 
-        isVisible={showOfferBanner} 
-        onClose={() => setShowOfferBanner(false)} 
-      />
-      
-      {/* Navigation - Adjusted for offer banner */}
-      <nav className={`fixed w-full bg-white/95 backdrop-blur-md z-50 border-b border-gray-100 transition-all duration-300 ${showOfferBanner ? 'top-12 sm:top-16' : 'top-0'}`}>
+      {/* Navigation */}
+      <nav className="fixed w-full bg-white/95 backdrop-blur-md z-50 border-b border-gray-100 top-0 transition-all duration-300">
         <div className="container-responsive">
           <div className="flex justify-between items-center h-14 sm:h-16">
             <div className="flex items-center space-x-3">
@@ -179,8 +171,8 @@ const Index = () => {
         </div>
       </nav>
 
-      {/* Hero Section - Adjusted for offer banner */}
-      <section className={`pb-12 sm:pb-16 lg:pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 via-white to-gray-50 transition-all duration-300 ${showOfferBanner ? 'pt-28 sm:pt-36' : 'pt-16 sm:pt-20'}`}>
+      {/* Hero Section */}
+      <section className="pt-20 pb-12 sm:pb-16 lg:pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 via-white to-gray-50">
         <div className="container-responsive">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             {/* Mobile: Text content comes first with better spacing */}
