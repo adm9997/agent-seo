@@ -172,9 +172,9 @@ const Index = () => {
       </nav>
 
       {/* Hero Section */}
-      <section className="pt-20 pb-12 sm:pb-16 lg:pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 via-white to-gray-50">
-        <div className="container-responsive">
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+      <section className="pt-16 pb-12 sm:pt-20 sm:pb-16 lg:pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 via-white to-gray-50">
+        <div className="w-full max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             {/* Mobile: Text content comes first with better spacing */}
             <div className="space-y-6 lg:space-y-8 text-center lg:text-left order-1 lg:order-1">
               <div className="space-y-6">
@@ -186,18 +186,18 @@ const Index = () => {
                     ✓ Garantido
                   </div>
                 </div>
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight px-2 lg:px-0">
+                <h1 className="text-responsive-xl font-bold text-gray-900 leading-tight px-2 lg:px-0">
                   <a href="#agente-ia-whatsapp" className="text-blue-600 hover:text-blue-700">Agente IA WhatsApp</a> - Economia com Inteligência Artificial para Pequenas Empresas
-                  <span className="text-blue-600 block mt-2">
+                  <span className="text-blue-600 block mt-2 text-responsive-md">
                     <a href="#funcionario-digital-ia" className="hover:text-blue-700">Funcionário Digital IA</a> | 
                     <a href="#automacao-whatsapp" className="hover:text-blue-700">Automação de WhatsApp</a> | 
                     <a href="#ia-atendimento" className="hover:text-blue-700">IA para Atendimento</a> | 
                     <a href="#ia-vendas" className="hover:text-blue-700">IA para Vendas</a>
                   </span>
                 </h1>
-                <p className="text-lg sm:text-xl text-gray-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 px-4 lg:px-0">
+                <p className="text-responsive-md text-gray-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 px-4 lg:px-0">
                   <strong>
-                    <a href="#agente-ia-cotacao" className="text-blue-600 hover:text-blue-700">Agente IA para atendimento e vendas</a> que trabalha 24 horas por dia, 
+                    <a href="#agente-ia-cotacao" className="text-blue-600 hover:text-blue-700">Agente IA para atendimento e vendas</a> que trabalha 24 horas por dia,
                     <a href="#economia-inteligencia-artificial" className="text-blue-600 hover:text-blue-700">economizando no mínimo R$ 30.396 por ano</a>.
                   </strong> 
                   Nosso <a href="#funcionario-digital-ia" className="text-blue-600 hover:text-blue-700">funcionário digital IA</a> implementa 

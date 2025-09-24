@@ -262,14 +262,22 @@ const Quiz = () => {
 
               <div style={{
                 background: '#f8f9fa',
-                padding: '30px',
+                padding: 'clamp(1.25rem, 4vw, 1.875rem)',
                 borderRadius: '15px',
-                marginTop: '30px'
+                marginTop: '1.875rem'
               }}>
-                <h3 style={{ color: '#333', marginBottom: '15px', fontSize: '22px' }}>
+                <h3 style={{ 
+                  color: '#333', 
+                  marginBottom: '1rem', 
+                  fontSize: 'clamp(1.25rem, 4vw, 1.375rem)' 
+                }}>
                   Quer melhorar sua presença digital?
                 </h3>
-                <p style={{ color: '#666', marginBottom: '25px', fontSize: '16px' }}>
+                <p style={{ 
+                  color: '#666', 
+                  marginBottom: '1.5rem', 
+                  fontSize: 'clamp(0.875rem, 3vw, 1rem)' 
+                }}>
                   Receba um diagnóstico personalizado e descubra as melhores estratégias para o seu negócio!
                 </p>
                 
@@ -277,12 +285,13 @@ const Quiz = () => {
                   <form onSubmit={handleLeadSubmit} style={{
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: '15px',
-                    maxWidth: '400px',
+                    gap: '1rem',
+                    maxWidth: '100%',
+                    width: '100%',
                     margin: '0 auto'
                   }}>
                     <div style={{ display: 'flex', flexDirection: 'column', textAlign: 'left' }}>
-                      <label style={{ marginBottom: '5px', color: '#333', fontWeight: '500' }}>
+                      <label style={{ marginBottom: '0.375rem', color: '#333', fontWeight: '500' }}>
                         Nome completo
                       </label>
                       <input
@@ -291,11 +300,13 @@ const Quiz = () => {
                         onChange={(e) => setLeadData({ ...leadData, name: e.target.value })}
                         required
                         style={{
-                          padding: '12px 15px',
+                          padding: '0.75rem 1rem',
                           border: '2px solid #e9ecef',
                           borderRadius: '8px',
-                          fontSize: '16px',
-                          transition: 'border-color 0.3s'
+                          fontSize: '1rem',
+                          transition: 'border-color 0.3s',
+                          width: '100%',
+                          boxSizing: 'border-box'
                         }}
                         onFocus={(e) => e.target.style.borderColor = '#2196F3'}
                         onBlur={(e) => e.target.style.borderColor = '#e9ecef'}
