@@ -8,8 +8,8 @@ const Sobre = () => {
   return (
     <>
       <Helmet>
-        <title>Sobre IAC Marketing | Agência Digital São Paulo</title>
-        <meta name="description" content="Conheça a IAC Marketing: agência de marketing digital com expertise em 4 países, +200 sites criados e metodologia exclusiva de entrega em 24h." />
+        <title>Sobre a IAC Marketing | Quem Somos e Nossa Missão</title>
+        <meta name="description" content="Saiba mais sobre a IAC Marketing: especialistas em automação de atendimento, criação de sites e marketing digital para pequenas empresas." />
         <meta name="keywords" content="iac marketing, agência marketing digital são paulo, sobre iac marketing, marketing digital" />
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content="Sobre IAC Marketing | Agência Digital São Paulo" />
@@ -45,7 +45,7 @@ const Sobre = () => {
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16">
               <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                Sobre a IAC Marketing - Agência Digital SP
+                Sobre a IAC Marketing
               </h1>
               <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
                 Somos uma agência de marketing digital especializada em transformar a presença online de empresas através 
@@ -61,7 +61,7 @@ const Sobre = () => {
         {/* Nossa História */}
         <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
           <div className="max-w-7xl mx-auto">
-            <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">Nossa História</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">Nossa Missão</h2>
             
             <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
               <div>
@@ -137,7 +137,7 @@ const Sobre = () => {
         {/* Equipe Especializada */}
         <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
           <div className="max-w-7xl mx-auto">
-            <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">Equipe Especializada</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">Nosso Time</h2>
             
             <div className="text-center mb-12">
               <p className="text-lg text-gray-600 max-w-4xl mx-auto leading-relaxed">
@@ -207,7 +207,7 @@ const Sobre = () => {
         {/* Missão e Valores */}
         <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
           <div className="max-w-7xl mx-auto">
-            <h2 className="text-3xl font-bold text-gray-900 mb-12 text-center">Missão e Valores</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-12 text-center">Por que Confiar em Nós</h2>
             
             <div className="grid lg:grid-cols-3 gap-8">
               <Card className="hover:shadow-xl transition-shadow">

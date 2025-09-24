@@ -100,8 +100,8 @@ const Blog = () => {
   return (
     <>
       <Helmet>
-        <title>Blog Marketing Digital 2025 | Estratégias para Pequenas Empresas | IAC</title>
-        <meta name="description" content="Blog especializado em marketing digital para restaurantes, petshops, delivery, clínicas e pequenas empresas em 2025. SEO local, Google Ads, redes sociais e estratégias que geram resultados reais." />
+        <title>Blog IAC Marketing | Dicas de Automação e Marketing Local</title>
+        <meta name="description" content="Conteúdos sobre automação de atendimento, marketing digital e inteligência artificial para pequenas empresas. Confira nossos artigos e guias completos." />
         <meta name="keywords" content="blog marketing digital 2025, SEO local pequenas empresas, Google Ads restaurantes, marketing petshops, marketing clínicas, delivery próprio, identidade digital 2025" />
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content="Blog Marketing Digital 2025 para Pequenas Empresas | IAC" />
@@ -169,7 +169,7 @@ const Blog = () => {
                 ⚡ CONTEÚDO ATUALIZADO 2025
               </Badge>
               <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-                Marketing Digital para <span className="text-blue-600">Pequenas Empresas</span> em 2025
+                Blog da IAC Marketing
               </h1>
               <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed mb-8">
                 <strong>Estratégias práticas e comprovadas para restaurantes, petshops, delivery, clínicas, 
@@ -202,9 +202,9 @@ const Blog = () => {
           <div className="max-w-7xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div>
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-                  Por Que Este Blog Existe?
-                </h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+                Últimos Artigos
+              </h2>
                 <p className="text-lg text-gray-600 mb-6 leading-relaxed">
                   Em 2025, <strong>78% das pequenas empresas</strong> ainda lutam para ter uma presença digital eficaz. 
                   Criamos este blog para mudar essa realidade, oferecendo estratégias práticas e atualizadas 
@@ -214,14 +214,14 @@ const Blog = () => {
                   <div className="flex items-start space-x-3">
                     <CheckCircle className="w-6 h-6 text-green-600 mt-1" />
                     <div>
-                      <h3 className="font-bold text-gray-900">Conteúdo Atualizado 2025</h3>
+                      <h3 className="font-bold text-gray-900">Automação no WhatsApp</h3>
                       <p className="text-gray-600">Estratégias que funcionam no cenário atual do marketing digital</p>
                     </div>
                   </div>
                   <div className="flex items-start space-x-3">
                     <Target className="w-6 h-6 text-blue-600 mt-1" />
                     <div>
-                      <h3 className="font-bold text-gray-900">Foco em Resultados</h3>
+                      <h3 className="font-bold text-gray-900">Marketing Digital para PMEs</h3>
                       <p className="text-gray-600">Técnicas comprovadas que geraram R$ 2.3M em vendas para nossos clientes</p>
                     </div>
                   </div>
@@ -261,7 +261,7 @@ const Blog = () => {
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16">
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-                Nossos Serviços <span className="text-blue-600">Especializados 2025</span>
+                Nossos Serviços Especializados 2025
               </h2>
               <p className="text-lg text-gray-600 max-w-3xl mx-auto mb-8">
                 Soluções completas de marketing digital para pequenas empresas que querem crescer em 2025

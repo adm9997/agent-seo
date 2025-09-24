@@ -91,16 +91,16 @@ const Index = () => {
     <div className="min-h-screen bg-white overflow-x-hidden">
       {/* SEO Meta Tags */}
       <Helmet>
-        <title>Agente IA WhatsApp - Economize no mínimo R$ 30.396/ano | IAC Marketing</title>
-        <meta name="description" content="A IAC Marketing implementa seu Agente IA em 72 horas. Economia mínima de R$ 30.396/ano. Solução pronta para usar." />
+        <title>Agente IA WhatsApp | Automação de Atendimento e Vendas – IAC Marketing</title>
+        <meta name="description" content="Automatize o atendimento da sua empresa via WhatsApp com Inteligência Artificial. Gere leads, aumente vendas e economize até R$30.000/ano. Peça uma demonstração gratuita." />
         <link rel="canonical" href="https://iacmarketing.digital/" />
         
         {/* Keywords */}
-        <meta name="keywords" content="agente ia, agente ia whatsapp, ia para atendimento, ia para vendas, economia com inteligência artificial, automação de whatsapp, funcionário digital ia, marketing digital, pequenas empresas" />
+        <meta name="keywords" content="agente ia whatsapp, automação whatsapp, ia para atendimento, ia para vendas, economia com inteligência artificial, funcionário digital ia, marketing digital, pequenas empresas" />
         
         {/* Open Graph Tags */}
-        <meta property="og:title" content="Agente IA WhatsApp - Economize no mínimo R$ 30.396/ano | IAC Marketing" />
-        <meta property="og:description" content="A IAC Marketing implementa seu Agente IA em 72 horas. Economia mínima de R$ 30.396/ano. Solução pronta para usar." />
+        <meta property="og:title" content="Agente IA WhatsApp | Automação de Atendimento e Vendas – IAC Marketing" />
+        <meta property="og:description" content="Automatize o atendimento da sua empresa via WhatsApp com Inteligência Artificial. Gere leads, aumente vendas e economize até R$30.000/ano." />
         <meta property="og:url" content="https://iacmarketing.digital/" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
@@ -302,7 +302,7 @@ const Index = () => {
                 <div className="bg-blue-100 w-12 sm:w-16 h-12 sm:h-16 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
                   <Clock className="w-6 sm:w-8 h-6 sm:h-8 text-blue-600" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4" id="ia-atendimento">1. IA para Atendimento 24h</h3>
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4">Gestão de Anúncios</h3>
                 <p className="text-gray-600 text-sm sm:text-base">
                   Nosso <a href="#agente-ia-whatsapp" className="text-blue-600 hover:text-blue-700">Agente IA WhatsApp</a> atende 
                   seus clientes 24 horas por dia via <a href="#automacao-whatsapp" className="text-blue-600 hover:text-blue-700">automação de WhatsApp</a>

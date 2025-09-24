@@ -45,7 +45,7 @@ const Contato = () => {
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16">
               <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                Entre em Contato - IAC Marketing Digital
+                Fale Conosco
               </h1>
               <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
                 Estamos prontos para transformar sua presença digital! Entre em contato conosco através dos 
@@ -61,13 +61,13 @@ const Contato = () => {
         {/* Fale com Nossa Equipe */}
         <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
           <div className="max-w-7xl mx-auto">
-            <h2 className="text-3xl font-bold text-gray-900 mb-12 text-center">Fale com Nossa Equipe</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-12 text-center">Solicite uma Demonstração Gratuita</h2>
             
             <div className="grid lg:grid-cols-2 gap-12 mb-16">
               {/* Contact Information */}
               <div className="space-y-8">
                 <div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-6">Canais de Atendimento</h3>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-6">Preencha o Formulário</h3>
                   <p className="text-lg text-gray-600 mb-8 leading-relaxed">
                     Escolha o canal que for mais conveniente para você. Nossa equipe está sempre disponível 
                     para oferecer o melhor atendimento e desenvolver soluções personalizadas para seu negócio. 
@@ -170,7 +170,7 @@ const Contato = () => {
 
               {/* Contact Form */}
               <div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-6">Solicite sua Proposta</h3>
+                <h3 className="text-2xl font-bold text-gray-900 mb-6">Ou Fale Direto pelo WhatsApp</h3>
                 <p className="text-lg text-gray-600 mb-8">
                   Preencha o formulário abaixo e receba uma proposta personalizada para seu projeto. 
                   Nossa equipe analisará suas necessidades e entrará em contato com a melhor solução.

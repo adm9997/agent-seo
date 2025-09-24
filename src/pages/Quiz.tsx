@@ -444,9 +444,9 @@ const Quiz = () => {
   return (
     <>
       <Helmet>
-        <title>Quiz: Qual o Nível de Maturidade Digital do Seu Negócio?</title>
-        <meta name="description" content="Descubra em que nível está a presença digital do seu negócio com nosso quiz gratuito. Avalie seu site, SEO, anúncios e estratégias online." />
-        <meta name="keywords" content="maturidade digital, quiz digital, marketing digital, SEO, anúncios online, presença digital" />
+        <title>Quiz de Diagnóstico | Descubra Como Automatizar Seu Negócio</title>
+        <meta name="description" content="Responda ao quiz gratuito e descubra como a automação de atendimento e marketing pode ajudar sua empresa a vender mais." />
+        <meta name="keywords" content="quiz diagnóstico marketing, automação negócio, quiz marketing digital, diagnóstico empresa, potencial automação" />
         <meta property="og:title" content="Quiz de Maturidade Digital - IAC Marketing" />
         <meta property="og:description" content="Descubra em que nível está a presença digital do seu negócio com nosso quiz gratuito." />
         <meta property="og:type" content="website" />
@@ -493,10 +493,10 @@ const Quiz = () => {
               ← Voltar ao site
             </button>
             <h1 style={{ fontSize: '28px', marginBottom: '10px', fontWeight: '700' }}>
-              Quiz de Maturidade Digital
+              Descubra o Potencial de Automação da Sua Empresa
             </h1>
             <p style={{ fontSize: '16px', opacity: '0.9' }}>
-              Descubra em que nível está a presença digital do seu negócio
+              Responda ao Quiz em Menos de 2 Minutos
             </p>
           </div>
 

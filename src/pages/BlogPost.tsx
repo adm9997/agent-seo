@@ -47,8 +47,8 @@ const BlogPost = () => {
   return (
     <>
       <Helmet>
-        <title>{post.seoTitle || post.title} | IAC Marketing Digital</title>
-        <meta name="description" content={post.seoDescription || post.excerpt} />
+        <title>{post.seoTitle || post.title} – Blog IAC Marketing</title>
+        <meta name="description" content={`${post.seoDescription || post.excerpt} Leia o artigo completo no blog da IAC Marketing e aprenda a melhorar seu negócio.`} />
         <meta name="keywords" content={post.tags.join(', ')} />
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={post.title} />

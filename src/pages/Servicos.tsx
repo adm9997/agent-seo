@@ -12,9 +12,9 @@ const Servicos = () => {
   return (
     <>
       <Helmet>
-        <title>Marketing Digital para Restaurantes, Petshops e Pequenas Empresas | IAC</title>
-        <meta name="description" content="Especialistas em marketing digital para pequenas empresas: sites em 24h, SEO local, Google Ads para restaurantes, petshops, delivery, clínicas e lojas." />
-        <meta name="keywords" content="marketing digital restaurantes, SEO petshops, Google Ads delivery, sites clínicas, marketing digital pequenas empresas, SEO local são paulo" />
+        <title>Serviços de Marketing Digital e Automação – IAC Marketing</title>
+        <meta name="description" content="Conheça nossos serviços: criação de sites em 1 dia, agentes IA para WhatsApp e marketing digital para empresas locais. Soluções rápidas e eficazes." />
+        <meta name="keywords" content="serviços marketing digital, agente ia whatsapp, sites em 1 dia, marketing empresas locais, automação atendimento, seo local" />
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content="Marketing Digital para Restaurantes, Petshops e Pequenas Empresas | IAC" />
         <meta property="og:description" content="Especialistas em marketing digital para pequenas empresas: sites em 24h, SEO local, Google Ads para restaurantes, petshops, delivery, clínicas e lojas." />
@@ -50,7 +50,7 @@ const Servicos = () => {
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16">
               <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                Marketing Digital para Pequenas Empresas Locais
+                Nossos Serviços de Marketing e Automação
               </h1>
               <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
                 Especialistas em marketing digital para <strong>restaurantes, petshops, delivery, clínicas, consultórios e lojas de bairro</strong>. 
@@ -66,7 +66,7 @@ const Servicos = () => {
         <section id="sites-24h" className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Sites Profissionais em 24h para Empresas Locais</h2>
+              <h2 className="text-3xl font-bold text-gray-900 mb-6">Criação de Sites em 1 Dia</h2>
               <p className="text-lg text-gray-600 max-w-4xl mx-auto leading-relaxed">
                 Coloque seu negócio online hoje mesmo! Nossos sites profissionais são desenvolvidos especificamente para pequenas empresas 
                 que precisam de resultados rápidos e eficazes.
@@ -145,7 +145,7 @@ const Servicos = () => {
               <div className="flex justify-center mb-4">
                 <Utensils className="w-16 h-16 text-orange-500" />
               </div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Marketing Digital para Restaurantes e Delivery</h2>
+              <h2 className="text-3xl font-bold text-gray-900 mb-6">Marketing Digital para Empresas Locais</h2>
               <p className="text-lg text-gray-600 max-w-4xl mx-auto leading-relaxed">
                 Aumente o movimento do seu restaurante, pizzaria, lanchonete ou delivery com estratégias de marketing digital 
                 focadas no setor alimentício.
