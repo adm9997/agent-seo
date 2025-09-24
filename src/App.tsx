@@ -13,6 +13,7 @@ import Sobre from "./pages/Sobre";
 import Contato from "./pages/Contato";
 import ImageGenerator from "./pages/ImageGenerator";
 import Quiz from "./pages/Quiz";
+import AgenteIA from "./pages/AgenteIA";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -33,8 +34,7 @@ const App = () => (
             <Route path="/sobre" element={<Sobre />} />
             <Route path="/contato" element={<Contato />} />
             <Route path="/quiz" element={<Quiz />} />
-            {/* Redirecionamento 301 de /agente-ia para página principal */}
-            <Route path="/agente-ia" element={<Navigate to="/" replace />} />
+            <Route path="/agente-ia" element={<AgenteIA />} />
             <Route path="/admin/image-generator" element={<ImageGenerator />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
