@@ -133,67 +133,64 @@
       }
     </script>
 
-    <!-- Ultra-Critical CSS inline - Mobile Performance Focused -->
+    <!-- Critical CSS inline - Mobile optimized -->
     <style>
-      /* Critical above-the-fold styles - Mobile first - Minified */
-      *{box-sizing:border-box;margin:0;padding:0}html,body{overflow-x:hidden;font-family:system-ui,-apple-system,sans-serif}
+      /* Critical above-the-fold styles - Mobile first */
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; overflow-x: hidden; }
       
-      /* Hero section critical styles */
-      .hero-gradient{background:linear-gradient(135deg,#dbeafe,#fff,#f9fafb);min-height:100vh;contain:layout style paint;will-change:transform}
-      
-      /* Button critical styles */
-      .btn-primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);transition:transform 0.15s ease;min-height:44px;padding:12px 24px;font-size:16px;border:0;border-radius:8px;cursor:pointer;color:#fff;font-weight:600;contain:layout style;will-change:transform}
-      .btn-primary:hover{background:linear-gradient(135deg,#1d4ed8,#1e3a8a);transform:translateY(-1px)}
-      
-      /* Navigation critical */
-      nav{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);contain:layout style}
-      
-      /* Mobile-first critical styles */
-      @media (max-width:768px){
-        body{font-size:16px;line-height:1.5}
-        .hero-gradient{min-height:60vh}
-        .btn-primary{width:100%;margin-bottom:1rem}
-        h1{font-size:1.75rem;line-height:1.2;margin-bottom:1rem;contain:layout}
-        h2{font-size:1.5rem;line-height:1.3;margin-bottom:0.75rem;contain:layout}
-        img{max-width:100%;height:auto;display:block}
+      .hero-gradient { 
+        background: linear-gradient(135deg, #dbeafe, #ffffff, #f9fafb);
+        min-height: 100vh;
+        will-change: transform;
       }
       
-      /* Performance optimizations */
-      .animate-pulse{animation:pulse 2s ease-in-out infinite}
-      @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
-      
-      /* Prevent CLS */
-      img[width][height]{aspect-ratio:attr(width)/attr(height)}
-      img{contain:layout;max-width:100%;height:auto}
-      
-      /* Font optimization */
-      body{font-display:swap;text-rendering:optimizeSpeed;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-      
-      /* Container system */
-      .container-responsive{width:100%;max-width:1280px;margin:0 auto;padding:0 1rem}
-      .section-padding{padding:3rem 0}
-      @media (min-width:640px){.section-padding{padding:4rem 0}}
-      @media (min-width:1024px){.section-padding{padding:5rem 0}}
-      
-      /* Text responsive system */
-      .text-responsive-xl{font-size:1.875rem;line-height:1.2}
-      .text-responsive-lg{font-size:1.5rem;line-height:1.3}
-      .text-responsive-md{font-size:1.125rem;line-height:1.4}
-      @media (min-width:640px){
-        .text-responsive-xl{font-size:2.25rem}
-        .text-responsive-lg{font-size:1.875rem}
-        .text-responsive-md{font-size:1.25rem}
-      }
-      @media (min-width:1024px){
-        .text-responsive-xl{font-size:3rem}
-        .text-responsive-lg{font-size:2.25rem}
-        .text-responsive-md{font-size:1.5rem}
+      .btn-primary { 
+        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        transition: all 0.2s ease;
+        min-height: 44px;
+        padding: 12px 24px;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        color: white;
+        font-weight: 600;
+        will-change: transform;
       }
       
-      /* Loading states */
-      .loading-placeholder{background:#f3f4f6;border-radius:0.5rem;overflow:hidden;position:relative}
-      .loading-placeholder::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);animation:loading 1.5s infinite}
-      @keyframes loading{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+      .btn-primary:hover { 
+        background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+        transform: translateY(-1px);
+      }
+      
+      /* Mobile-specific critical styles */
+      @media (max-width: 768px) {
+        body { font-size: 16px; line-height: 1.5; }
+        .hero-gradient { min-height: 60vh; }
+        .btn-primary { width: 100%; margin-bottom: 1rem; }
+        h1 { font-size: 1.75rem; line-height: 1.2; margin-bottom: 1rem; }
+        h2 { font-size: 1.5rem; line-height: 1.3; margin-bottom: 0.75rem; }
+        img { max-width: 100%; height: auto; display: block; }
+      }
+      
+      /* Loading and performance optimizations */
+      .animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+      }
+      
+      /* Prevent layout shift */
+      img[width][height] { aspect-ratio: attr(width) / attr(height); }
+      
+      /* Font rendering optimization */
+      body {
+        font-display: swap;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
     </style>
   </head>
 
