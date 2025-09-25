@@ -12,6 +12,8 @@ import { useMediaQuery } from '../hooks/useMediaQuery';
 import LazySection from '../components/LazySection';
 import PerformanceMonitor from '../components/PerformanceMonitor';
 import CriticalCSS from '../components/CriticalCSS';
+import CriticalImageOptimizer from '../components/CriticalImageOptimizer';
+import MobilePerformanceBooster from '../components/MobilePerformanceBooster';
 import { preloadResource, prefetchResource, reportWebVitals } from '../utils/performance';
 import { getLCP, getFID, getCLS } from '../utils/webVitals';
 import LeadCaptureForm from '../components/LeadCaptureForm';
@@ -121,6 +123,7 @@ const Index = () => {
       
       <CriticalCSS />
       <PerformanceMonitor />
+      <MobilePerformanceBooster />
       
       {/* Navigation */}
       <nav className="fixed w-full bg-white/95 backdrop-blur-md z-50 border-b border-gray-100 top-0 transition-all duration-300">
@@ -506,12 +509,13 @@ const Index = () => {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div className="order-2 lg:order-1">
               <div className="relative max-w-md mx-auto lg:max-w-none">
-                <img 
+                <CriticalImageOptimizer 
                   src="/lovable-uploads/53aa7cce-712b-4e90-bf81-b81e367f11ed.png" 
-                  alt="Isabelle Almeida Cardoso - IAC Marketing" 
+                  alt="Isabelle Almeida Cardoso - IAC Marketing Digital - Especialista em IA para WhatsApp"
                   className="rounded-2xl shadow-2xl w-full object-cover"
-                  loading="lazy"
-                  decoding="async"
+                  width={400}
+                  height={400}
+                  priority={false}
                 />
                 <div className="absolute -bottom-4 sm:-bottom-6 -right-4 sm:-right-6 bg-gradient-to-r from-blue-600 to-blue-800 rounded-xl p-3 sm:p-4 text-white shadow-xl">
                   <div className="text-center">
