@@ -65,8 +65,7 @@ const MobilePerformanceBooster = () => {
                 
                 if (webpSupported && img.src && !img.src.includes('.webp')) {
                   // Replace heavy image
-                  if (img.src.includes('53aa7cce-712b-4e90-bf81-b81e367f11ed.png')) {
-                    img.src = '/optimized-headshot.webp';
+                  if (img.src.includes('optimized-headshot.webp')) {
                     img.sizes = '(max-width: 768px) 320px, 400px';
                   } else {
                     const webpSrc = img.src.replace(/\.(jpg|jpeg|png)$/i, '.webp');
@@ -168,11 +167,10 @@ const MobilePerformanceBooster = () => {
           console.warn(`Mobile LCP slow: ${lastEntry.startTime}ms - optimizing...`);
           
           // Try to optimize LCP element
-          const lcpElement = document.querySelector('img[src*="53aa7cce"], h1, .hero-gradient');
+          const lcpElement = document.querySelector('img[src*="optimized-headshot"], h1, .hero-gradient');
           if (lcpElement && lcpElement.tagName === 'IMG') {
             const img = lcpElement as HTMLImageElement;
-            if (img.src.includes('53aa7cce-712b-4e90-bf81-b81e367f11ed.png')) {
-              img.src = '/optimized-headshot.webp';
+            if (img.src.includes('optimized-headshot.webp')) {
               img.loading = 'eager';
               img.fetchPriority = 'high';
             }

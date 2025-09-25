@@ -58,7 +58,7 @@ const CriticalImageOptimizer: React.FC<CriticalImageOptimizerProps> = ({
 
   // Generate WebP/AVIF sources
   const generateOptimizedSrc = (originalSrc: string, format: 'webp' | 'avif' = 'webp') => {
-    if (originalSrc.includes('53aa7cce-712b-4e90-bf81-b81e367f11ed.png')) {
+    if (originalSrc.includes('optimized-headshot.webp')) {
       return '/optimized-headshot.webp';
     }
     return originalSrc.replace(/\.(jpg|jpeg|png)$/i, `.${format}`);
@@ -129,7 +129,7 @@ const CriticalImageOptimizer: React.FC<CriticalImageOptimizerProps> = ({
       {/* Fallback to optimized original */}
       <img
         ref={imgRef}
-        src={src.includes('53aa7cce-712b-4e90-bf81-b81e367f11ed.png') ? '/optimized-headshot.webp' : src}
+        src={src.includes('optimized-headshot.webp') ? '/optimized-headshot.webp' : src}
         alt={alt}
         className={`${className} transition-opacity duration-300 ${
           isLoading ? 'opacity-0' : 'opacity-100'
