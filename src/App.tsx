@@ -5,7 +5,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { FormSubmissionProvider } from "@/contexts/FormSubmissionContext";
 import FloatingChatButton from "@/components/FloatingChatButton";
-import PerformanceOptimizer from "@/components/PerformanceOptimizer";
 import Index from "./pages/Index";
 import Servicos from "./pages/Servicos";
 import Blog from "./pages/Blog";
@@ -23,7 +22,6 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <FormSubmissionProvider>
-        <PerformanceOptimizer />
         <Toaster />
         <Sonner />
         <FloatingChatButton />
