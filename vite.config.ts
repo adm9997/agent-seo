@@ -20,7 +20,7 @@ export default defineConfig(({ mode }) => ({
     },
   },
   build: {
-    // Desktop and mobile optimized build
+    // Ultra mobile-optimized build
     target: 'es2020',
     minify: 'terser',
     terserOptions: {
@@ -48,19 +48,16 @@ export default defineConfig(({ mode }) => ({
     rollupOptions: {
       output: {
         manualChunks: (id) => {
-          // Desktop-optimized chunks for performance
+          // Critical chunks for performance
           if (id.includes('node_modules')) {
             if (id.includes('react')) return 'react-vendor';
             if (id.includes('router')) return 'router';
             if (id.includes('@radix-ui')) return 'ui';
             if (id.includes('lucide')) return 'icons';
-            if (id.includes('helmet')) return 'seo';
             return 'vendor';
           }
           if (id.includes('pages/')) return 'pages';
           if (id.includes('components/ui/')) return 'ui-components';
-          if (id.includes('MobilePerformanceOptimizer') || id.includes('MobilePerformanceBooster')) return 'mobile-perf';
-          if (id.includes('DesktopPerformanceOptimizer')) return 'desktop-perf';
         },
         assetFileNames: (assetInfo) => {
           const info = assetInfo.name?.split('.') || [];
@@ -77,8 +74,8 @@ export default defineConfig(({ mode }) => ({
         entryFileNames: 'assets/js/[name]-[hash].js',
       },
     },
-    // Desktop-optimized chunk size (larger chunks OK for desktop)
-    chunkSizeWarningLimit: 1000,
+    // Aggressive chunk size optimization for mobile
+    chunkSizeWarningLimit: 500,
     sourcemap: false,
     // Enable CSS code splitting
     cssCodeSplit: true,

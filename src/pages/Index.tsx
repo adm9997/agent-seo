@@ -14,7 +14,6 @@ import PerformanceMonitor from '../components/PerformanceMonitor';
 import CriticalCSS from '../components/CriticalCSS';
 import CriticalImageOptimizer from '../components/CriticalImageOptimizer';
 import MobilePerformanceBooster from '../components/MobilePerformanceBooster';
-import DesktopPerformanceOptimizer from '../components/DesktopPerformanceOptimizer';
 import { preloadResource, prefetchResource, reportWebVitals } from '../utils/performance';
 import { getLCP, getFID, getCLS } from '../utils/webVitals';
 import LeadCaptureForm from '../components/LeadCaptureForm';
@@ -41,9 +40,9 @@ const Index = () => {
         });
     }
 
-    // Preload critical resources - fix missing image
+    // Preload critical resources
     preloadResource('/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png', 'image');
-    preloadResource('/optimized-headshot.webp', 'image'); // Fixed missing image
+    preloadResource('/lovable-uploads/53aa7cce-712b-4e90-bf81-b81e367f11ed.png', 'image');
 
     // Prefetch likely next pages
     prefetchResource('/servicos');
@@ -125,7 +124,6 @@ const Index = () => {
       <CriticalCSS />
       <PerformanceMonitor />
       <MobilePerformanceBooster />
-      <DesktopPerformanceOptimizer />
       
       {/* Navigation */}
       <nav className="fixed w-full bg-white/95 backdrop-blur-md z-50 border-b border-gray-100 top-0 transition-all duration-300">
@@ -512,7 +510,7 @@ const Index = () => {
             <div className="order-2 lg:order-1">
               <div className="relative max-w-md mx-auto lg:max-w-none">
                 <CriticalImageOptimizer 
-                  src="/optimized-headshot.webp" 
+                  src="/lovable-uploads/53aa7cce-712b-4e90-bf81-b81e367f11ed.png" 
                   alt="Isabelle Almeida Cardoso - IAC Marketing Digital - Especialista em IA para WhatsApp"
                   className="rounded-2xl shadow-2xl w-full object-cover"
                   width={400}
