@@ -273,7 +273,7 @@ const Index = () => {
           <div className="text-center mb-12 sm:mb-16">
             <h2 className="text-responsive-lg font-bold text-gray-900 mb-4">
               <a href="#agente-ia-whatsapp" className="text-blue-600 hover:text-blue-700">Agente IA WhatsApp</a> - Seu 
-              <span className="text-blue-600">Funcionário Digital IA</span> que Nunca Para
+              <span className="text-blue-600"> Funcionário Digital IA</span> que Nunca Para
             </h2>
             <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
               <a href="#automacao-whatsapp" className="text-blue-600 hover:text-blue-700">Automação completa de WhatsApp</a> com 
