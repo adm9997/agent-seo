@@ -277,7 +277,7 @@ const Index = () => {
             </h2>
             <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
               <a href="#automacao-whatsapp" className="text-blue-600 hover:text-blue-700">Automação completa de WhatsApp</a> com 
-              <a href="#ia-para-vendas" className="text-blue-600 hover:text-blue-700">IA para vendas</a> e 
+              <a href="#ia-para-vendas" className="text-blue-600 hover:text-blue-700"> IA para vendas</a> e 
               <a href="#ia-atendimento" className="text-blue-600 hover:text-blue-700">IA para atendimento</a>. 
               <strong>Economia mínima de R$ 30.396 por ano</strong> para restaurantes, petshops, delivery, clínicas e pequenas empresas.
             </p>
