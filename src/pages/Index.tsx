@@ -194,8 +194,7 @@ const Index = () => {
                   Nosso <a href="#funcionario-digital-ia" className="text-blue-600 hover:text-blue-700">funcionário digital IA</a> implementa 
                   <a href="#automacao-whatsapp" className="text-blue-600 hover:text-blue-700"> automação completa de WhatsApp</a> em 72 horas. 
                   Especialistas em <a href="#ia-para-vendas" className="text-blue-600 hover:text-blue-700">IA para vendas</a> e 
-                  <a href="#ia-atendimento-automatico" className="text-blue-600 hover:text-blue-700"> 
-IA para atendimento automático</a> para 
+                  <a href="#ia-atendimento-automatico" className="text-blue-600 hover:text-blue-700"> IA para atendimento automático</a> para 
                   restaurantes, petshops, delivery, clínicas e pequenas empresas. <strong className="text-blue-600">
                   Transformamos cada lead em cliente com nosso Agente IA WhatsApp</strong>.
                 </p>
