@@ -221,7 +221,7 @@ IA para atendimento automático</a> para
                   <div className="text-sm text-gray-500">Sites Criados</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-2xl font-bold text-blue-600">4</div>
+                  <div className="text-2xl font-bold text-blue-600">11</div>
                   <div className="text-sm text-gray-500">Países</div>
                 </div>
               </div>
