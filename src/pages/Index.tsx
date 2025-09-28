@@ -186,7 +186,18 @@ const Index = () => {
                     <a href="#ia-vendas" className="hover:text-blue-700">IA para Vendas</a>
                   </span>
                 </h1>
-                
+                <p className="text-responsive-md text-gray-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 px-4 lg:px-0">
+                  <strong>
+                    <a href="#agente-ia-cotacao" className="text-blue-600 hover:text-blue-700">Agente IA para atendimento e vendas</a> que trabalha 24 horas por dia,
+                    <a href="#economia-inteligencia-artificial" className="text-blue-600 hover:text-blue-700"> economizando no mínimo R$ 30.396 por ano </a>.
+                  </strong> 
+                  Nosso <a href="#funcionario-digital-ia" className="text-blue-600 hover:text-blue-700">funcionário digital IA</a> implementa 
+                  <a href="#automacao-whatsapp" className="text-blue-600 hover:text-blue-700"> automação completa de WhatsApp</a> em 72 horas. 
+                  Especialistas em <a href="#ia-para-vendas" className="text-blue-600 hover:text-blue-700">IA para vendas</a> e 
+                  <a href="#ia-atendimento-automatico" className="text-blue-600 hover:text-blue-700"> IA para atendimento automático</a> para 
+                  restaurantes, petshops, delivery, clínicas e pequenas empresas. <strong className="text-blue-600">
+                  Transformamos cada lead em cliente com nosso Agente IA WhatsApp</strong>.
+                </p>
               </div>
               
               <div className="flex flex-col gap-4 justify-center lg:justify-start px-4 lg:px-0" id="agente-ia-cotacao">
