@@ -1,4 +1,3 @@
-
 import React, { useState, lazy, Suspense, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
@@ -19,23 +18,25 @@ import LeadCaptureForm from '../components/LeadCaptureForm';
 // Lazy loading para componentes não-críticos
 const ContactForm = lazy(() => import('../components/ContactForm'));
 const WhatsAppModal = lazy(() => import('../components/WhatsAppModal'));
-
 const Index = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { handleWhatsAppRedirect, isModalOpen, closeModal, handleModalSubmit } = useFormSubmissionContext();
+  const {
+    handleWhatsAppRedirect,
+    isModalOpen,
+    closeModal,
+    handleModalSubmit
+  } = useFormSubmissionContext();
   const isMobile = useMediaQuery('(max-width: 768px)');
 
   // Register Service Worker and Performance optimizations
   useEffect(() => {
     // Service Worker registration
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js')
-        .then((registration) => {
-          console.log('SW registered: ', registration);
-        })
-        .catch((registrationError) => {
-          console.log('SW registration failed: ', registrationError);
-        });
+      navigator.serviceWorker.register('/sw.js').then(registration => {
+        console.log('SW registered: ', registration);
+      }).catch(registrationError => {
+        console.log('SW registration failed: ', registrationError);
+      });
     }
 
     // Preload critical resources
@@ -47,19 +48,17 @@ const Index = () => {
     prefetchResource('/contato');
 
     // Report Web Vitals with custom handlers
-    getLCP((metric) => {
+    getLCP(metric => {
       if (metric.value > 2500) {
         console.warn(`Slow LCP detected: ${metric.value}ms`);
       }
     });
-
-    getFID((metric) => {
+    getFID(metric => {
       if (metric.value > 100) {
         console.warn(`Slow FID detected: ${metric.value}ms`);
       }
     });
-
-    getCLS((metric) => {
+    getCLS(metric => {
       if (metric.value > 0.1) {
         console.warn(`High CLS detected: ${metric.value}`);
       }
@@ -72,23 +71,21 @@ const Index = () => {
       });
     }
   }, []);
-
   const scrollToContact = () => {
     handleWhatsAppRedirect(() => {
       const contactSection = document.getElementById('contact');
       if (contactSection) {
-        contactSection.scrollIntoView({ behavior: 'smooth' });
+        contactSection.scrollIntoView({
+          behavior: 'smooth'
+        });
       }
     });
     setIsMobileMenuOpen(false);
   };
-
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
-
-  return (
-    <div className="min-h-screen bg-white overflow-x-hidden">
+  return <div className="min-h-screen bg-white overflow-x-hidden">
       {/* SEO Meta Tags */}
       <Helmet>
         <title>Agente IA WhatsApp | Automação de Atendimento e Vendas – IAC Marketing</title>
@@ -144,18 +141,13 @@ const Index = () => {
             </div>
 
             {/* Mobile Menu Button */}
-            <button
-              onClick={toggleMobileMenu}
-              className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
-              aria-label="Toggle menu"
-            >
+            <button onClick={toggleMobileMenu} className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors" aria-label="Toggle menu">
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
 
           {/* Mobile Menu */}
-          {isMobileMenuOpen && (
-            <div className="md:hidden bg-white border-t border-gray-100 py-4 space-y-4">
+          {isMobileMenuOpen && <div className="md:hidden bg-white border-t border-gray-100 py-4 space-y-4">
               <a href="#services" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Serviços</a>
               <Link to="/blog" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Blog</Link>
               <a href="#diferencial" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Diferencial</a>
@@ -166,8 +158,7 @@ const Index = () => {
                   Site no Ar Hoje
                 </Button>
               </div>
-            </div>
-          )}
+            </div>}
         </div>
       </nav>
 
@@ -198,7 +189,7 @@ const Index = () => {
                 <p className="text-responsive-md text-gray-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 px-4 lg:px-0">
                   <strong>
                     <a href="#agente-ia-cotacao" className="text-blue-600 hover:text-blue-700">Agente IA para atendimento e vendas</a> que trabalha 24 horas por dia,
-                    <a href="#economia-inteligencia-artificial" className="text-blue-600 hover:text-blue-700">economizando no mínimo R$ 30.396 por ano</a>.
+                    <a href="#economia-inteligencia-artificial" className="text-blue-600 hover:text-blue-700">  economizando no mínimo R$ 30.396 por ano</a>.
                   </strong> 
                   Nosso <a href="#funcionario-digital-ia" className="text-blue-600 hover:text-blue-700">funcionário digital IA</a> implementa 
                   <a href="#automacao-whatsapp" className="text-blue-600 hover:text-blue-700">automação completa de WhatsApp</a> em 72 horas. 
@@ -210,14 +201,10 @@ const Index = () => {
               </div>
               
               <div className="flex flex-col gap-4 justify-center lg:justify-start px-4 lg:px-0" id="agente-ia-cotacao">
-                <Button 
-                  onClick={() => {
-                    const message = encodeURIComponent(`Olá! Vi sobre o Agente IA da IAC Marketing. Meu nome é [NOME], da empresa [EMPRESA]. Gostaria de receber uma cotação personalizada!`);
-                    window.open(`https://wa.me/5547997194857?text=${message}`, '_blank');
-                  }} 
-                  size="lg" 
-                  className="bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white px-8 py-4 rounded-lg group w-full sm:w-auto"
-                >
+                <Button onClick={() => {
+                const message = encodeURIComponent(`Olá! Vi sobre o Agente IA da IAC Marketing. Meu nome é [NOME], da empresa [EMPRESA]. Gostaria de receber uma cotação personalizada!`);
+                window.open(`https://wa.me/5547997194857?text=${message}`, '_blank');
+              }} size="lg" className="bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white px-8 py-4 rounded-lg group w-full sm:w-auto">
                   Quero Meu Agente IA Hoje - Economizar R$ 30.396/ano
                   <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
@@ -346,14 +333,10 @@ const Index = () => {
                 com IA para atendimento e vendas 24 horas por dia!
               </p>
               <div className="flex justify-center">
-                <Button 
-                  onClick={() => {
-                    const message = encodeURIComponent(`Olá! Vi sobre o Agente IA da IAC Marketing. Meu nome é [NOME], da empresa [EMPRESA]. Gostaria de receber uma cotação personalizada!`);
-                    window.open(`https://wa.me/5547997194857?text=${message}`, '_blank');
-                  }} 
-                  size="lg" 
-                  className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-6 py-3 sm:px-8 sm:py-4"
-                >
+                <Button onClick={() => {
+                const message = encodeURIComponent(`Olá! Vi sobre o Agente IA da IAC Marketing. Meu nome é [NOME], da empresa [EMPRESA]. Gostaria de receber uma cotação personalizada!`);
+                window.open(`https://wa.me/5547997194857?text=${message}`, '_blank');
+              }} size="lg" className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-6 py-3 sm:px-8 sm:py-4">
                   Quero Meu Agente IA Hoje
                 </Button>
               </div>
@@ -363,8 +346,7 @@ const Index = () => {
       </section>
 
       {/* Services Section - Lazy Load for Mobile */}
-      {!isMobile ? (
-        <section id="services" className="section-padding bg-gray-50">
+      {!isMobile ? <section id="services" className="section-padding bg-gray-50">
           <div className="container-responsive">
             <div className="text-center mb-12 sm:mb-16">
               <h2 className="text-responsive-lg font-bold text-gray-900 mb-4">
@@ -449,9 +431,7 @@ const Index = () => {
               </Card>
             </div>
           </div>
-        </section>
-      ) : (
-        <LazySection rootMargin="100px">
+        </section> : <LazySection rootMargin="100px">
           <section id="services" className="section-padding bg-gray-50">
             <div className="container-responsive">
               <div className="text-center mb-12">
@@ -496,8 +476,7 @@ const Index = () => {
               </div>
             </div>
           </section>
-        </LazySection>
-      )}
+        </LazySection>}
 
       {/* About Section - Lazy Load */}
       <LazySection rootMargin="50px">
@@ -506,13 +485,7 @@ const Index = () => {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div className="order-2 lg:order-1">
               <div className="relative max-w-md mx-auto lg:max-w-none">
-                <img 
-                  src="/lovable-uploads/53aa7cce-712b-4e90-bf81-b81e367f11ed.png" 
-                  alt="Isabelle Almeida Cardoso - IAC Marketing" 
-                  className="rounded-2xl shadow-2xl w-full object-cover"
-                  loading="lazy"
-                  decoding="async"
-                />
+                <img src="/lovable-uploads/53aa7cce-712b-4e90-bf81-b81e367f11ed.png" alt="Isabelle Almeida Cardoso - IAC Marketing" className="rounded-2xl shadow-2xl w-full object-cover" loading="lazy" decoding="async" />
                 <div className="absolute -bottom-4 sm:-bottom-6 -right-4 sm:-right-6 bg-gradient-to-r from-blue-600 to-blue-800 rounded-xl p-3 sm:p-4 text-white shadow-xl">
                   <div className="text-center">
                     <div className="text-xl sm:text-2xl font-bold">200+</div>
@@ -606,9 +579,7 @@ const Index = () => {
             <Card className="border-0 shadow-lg">
               <CardContent className="p-6 sm:p-8">
                 <div className="flex items-center mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 sm:w-5 h-4 sm:h-5 text-yellow-400 fill-current" />
-                  ))}
+                  {[...Array(5)].map((_, i) => <Star key={i} className="w-4 sm:w-5 h-4 sm:h-5 text-yellow-400 fill-current" />)}
                 </div>
                 <p className="text-gray-700 mb-6 italic text-sm sm:text-base">
                   "Não acreditei quando a Isabelle disse que entregaria meu site em 1 dia. 
@@ -629,9 +600,7 @@ const Index = () => {
             <Card className="border-0 shadow-lg">
               <CardContent className="p-6 sm:p-8">
                 <div className="flex items-center mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 sm:w-5 h-4 sm:h-5 text-yellow-400 fill-current" />
-                  ))}
+                  {[...Array(5)].map((_, i) => <Star key={i} className="w-4 sm:w-5 h-4 sm:h-5 text-yellow-400 fill-current" />)}
                 </div>
                 <p className="text-gray-700 mb-6 italic text-sm sm:text-base">
                   "Impressionante! Fechei o serviço de manhã e à noite meu site estava no ar. 
@@ -652,9 +621,7 @@ const Index = () => {
             <Card className="border-0 shadow-lg">
               <CardContent className="p-6 sm:p-8">
                 <div className="flex items-center mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 sm:w-5 h-4 sm:h-5 text-yellow-400 fill-current" />
-                  ))}
+                  {[...Array(5)].map((_, i) => <Star key={i} className="w-4 sm:w-5 h-4 sm:h-5 text-yellow-400 fill-current" />)}
                 </div>
                 <p className="text-gray-700 mb-6 italic text-sm sm:text-base">
                   "A velocidade de entrega da IAC é incrível! Site lindo, funcional e 
@@ -675,9 +642,7 @@ const Index = () => {
             <Card className="border-0 shadow-lg">
               <CardContent className="p-6 sm:p-8">
                 <div className="flex items-center mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 sm:w-5 h-4 sm:h-5 text-yellow-400 fill-current" />
-                  ))}
+                  {[...Array(5)].map((_, i) => <Star key={i} className="w-4 sm:w-5 h-4 sm:h-5 text-yellow-400 fill-current" />)}
                 </div>
                 <p className="text-gray-700 mb-6 italic text-sm sm:text-base">
                   "A IAC transformou completamente nossa presença digital! O trabalho de criação de conteúdo e produção de mídia superou nossas expectativas. Material de alta qualidade, entregue no prazo e com muito profissionalismo. Recomendo sem hesitar!"
@@ -769,11 +734,7 @@ const Index = () => {
                   </ul>
                   {/* Fixed mobile alignment for this button */}
                   <div className="flex justify-center">
-                    <Button 
-                      onClick={scrollToContact} 
-                      size="lg" 
-                      className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-6 py-3 sm:px-8 sm:py-4 w-full sm:w-auto"
-                    >
+                    <Button onClick={scrollToContact} size="lg" className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-6 py-3 sm:px-8 sm:py-4 w-full sm:w-auto">
                       Quero meu site hoje – Vamos conversar!
                     </Button>
                   </div>
@@ -886,13 +847,7 @@ const Index = () => {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             <div className="sm:col-span-2 text-center sm:text-left">
               <div className="flex items-center justify-center sm:justify-start space-x-3 mb-6">
-                <img 
-                  src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" 
-                  alt="IAC Marketing" 
-                  className="w-8 sm:w-10 h-8 sm:h-10"
-                  loading="lazy"
-                  decoding="async"
-                />
+                <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="w-8 sm:w-10 h-8 sm:h-10" loading="lazy" decoding="async" />
                 <span className="text-lg sm:text-xl font-bold">IAC Marketing</span>
               </div>
               <p className="text-gray-400 mb-6 max-w-md mx-auto sm:mx-0 text-sm sm:text-base">
@@ -916,12 +871,7 @@ const Index = () => {
               
               {/* Instagram Button */}
               <div className="flex justify-center sm:justify-start">
-                <a 
-                  href="https://www.instagram.com/isa.almeidaac?igsh=MWlkNGd4cXEzN3gzbQ%3D%3D&utm_source=qr"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-3 sm:px-4 py-2 sm:py-3 rounded-lg flex items-center space-x-2 sm:space-x-3 transition-all duration-300 hover:shadow-lg text-sm sm:text-base"
-                >
+                <a href="https://www.instagram.com/isa.almeidaac?igsh=MWlkNGd4cXEzN3gzbQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-3 sm:px-4 py-2 sm:py-3 rounded-lg flex items-center space-x-2 sm:space-x-3 transition-all duration-300 hover:shadow-lg text-sm sm:text-base">
                   <Instagram className="w-4 sm:w-5 h-4 sm:h-5" />
                   <span className="font-semibold">@isa.almeidaac</span>
                 </a>
@@ -966,14 +916,8 @@ const Index = () => {
 
       {/* WhatsApp Modal */}
       <Suspense fallback={null}>
-        <WhatsAppModal 
-          isOpen={isModalOpen}
-          onClose={closeModal}
-          onSubmit={handleModalSubmit}
-        />
+        <WhatsAppModal isOpen={isModalOpen} onClose={closeModal} onSubmit={handleModalSubmit} />
       </Suspense>
-    </div>
-  );
+    </div>;
 };
-
 export default Index;
