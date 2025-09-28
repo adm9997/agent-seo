@@ -189,7 +189,8 @@ const Index = () => {
                 <p className="text-responsive-md text-gray-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 px-4 lg:px-0">
                   <strong>
                     <a href="#agente-ia-cotacao" className="text-blue-600 hover:text-blue-700">Agente IA para atendimento e vendas</a> que trabalha 24 horas por dia,
-                    <a href="#economia-inteligencia-artificial" className="text-blue-600 hover:text-blue-700">  economizando no mínimo R$ 30.396 por ano</a>.
+                    <a href="#economia-inteligencia-artificial" className="text-blue-600 hover:text-blue-700">                  
+ economizando no mínimo R$ 30.396 por ano </a>.
                   </strong> 
                   Nosso <a href="#funcionario-digital-ia" className="text-blue-600 hover:text-blue-700">funcionário digital IA</a> implementa 
                   <a href="#automacao-whatsapp" className="text-blue-600 hover:text-blue-700"> automação completa de WhatsApp</a> em 72 horas. 
