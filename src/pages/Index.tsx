@@ -181,7 +181,7 @@ const Index = () => {
                   <a href="#agente-ia-whatsapp" className="text-blue-600 hover:text-blue-700">Agente IA WhatsApp</a> - Economia com Inteligência Artificial para Pequenas Empresas
                   <span className="text-blue-600 block mt-2 text-responsive-md">
                     <a href="#funcionario-digital-ia" className="hover:text-blue-700">Funcionário Digital IA</a> | 
-                    <a href="#automacao-whatsapp" className="hover:text-blue-700">Automação de WhatsApp</a> | 
+                     | 
                     <a href="#ia-atendimento" className="hover:text-blue-700">IA para Atendimento</a> | 
                     <a href="#ia-vendas" className="hover:text-blue-700">IA para Vendas</a>
                   </span>
