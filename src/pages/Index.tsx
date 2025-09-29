@@ -14,6 +14,7 @@ import CriticalCSS from '../components/CriticalCSS';
 import { preloadResource, prefetchResource, reportWebVitals } from '../utils/performance';
 import { getLCP, getFID, getCLS } from '../utils/webVitals';
 import LeadCaptureForm from '../components/LeadCaptureForm';
+import EbookButton from '../components/EbookButton';
 
 // Lazy loading para componentes não-críticos
 const ContactForm = lazy(() => import('../components/ContactForm'));
@@ -189,13 +190,13 @@ const Index = () => {
                 
               </div>
               
-              <div className="flex flex-col gap-4 justify-center lg:justify-start px-4 lg:px-0" id="agente-ia-cotacao">
+              <div className="flex flex-col gap-4 justify-center lg:justify-start px-2 lg:px-0" id="agente-ia-cotacao">
                 <Button onClick={() => {
                 const message = encodeURIComponent(`Olá! Vi sobre o Agente IA da IAC Marketing. Meu nome é [NOME], da empresa [EMPRESA]. Gostaria de receber uma cotação personalizada!`);
                 window.open(`https://wa.me/5547997194857?text=${message}`, '_blank');
-              }} size="lg" className="bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white px-8 py-4 rounded-lg group w-full sm:w-auto">
-                  Quero Meu Agente IA Hoje - Economizar R$ 30.396/ano
-                  <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              }} size="lg" className="bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white px-4 sm:px-8 py-4 rounded-lg group w-full sm:w-auto min-h-[44px] text-center">
+                  <span className="text-sm sm:text-base">Quero Meu Agente IA Hoje - Economizar R$ 30.396/ano</span>
+                  <ArrowRight className="ml-2 w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform flex-shrink-0" />
                 </Button>
               </div>
 
@@ -252,6 +253,23 @@ const Index = () => {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Fixed eBook Button Section */}
+      <section className="py-8 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-orange-50 to-orange-100 border-t border-orange-200">
+        <div className="container-responsive">
+          <div className="text-center">
+            <div className="flex justify-center">
+              <EbookButton 
+                size="lg" 
+                className="px-6 py-4 text-lg font-bold shadow-lg hover:shadow-xl"
+              />
+            </div>
+            <p className="text-sm text-orange-700 mt-2 font-medium">
+              ⚡ Download instantâneo após preenchimento
+            </p>
           </div>
         </div>
       </section>
@@ -325,8 +343,8 @@ const Index = () => {
                 <Button onClick={() => {
                 const message = encodeURIComponent(`Olá! Vi sobre o Agente IA da IAC Marketing. Meu nome é [NOME], da empresa [EMPRESA]. Gostaria de receber uma cotação personalizada!`);
                 window.open(`https://wa.me/5547997194857?text=${message}`, '_blank');
-              }} size="lg" className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-6 py-3 sm:px-8 sm:py-4">
-                  Quero Meu Agente IA Hoje
+              }} size="lg" className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-4 py-3 sm:px-8 sm:py-4 w-full sm:w-auto min-h-[44px] text-center">
+                  <span className="text-sm sm:text-base">Quero Meu Agente IA Hoje</span>
                 </Button>
               </div>
             </div>
@@ -723,8 +741,8 @@ const Index = () => {
                   </ul>
                   {/* Fixed mobile alignment for this button */}
                   <div className="flex justify-center">
-                    <Button onClick={scrollToContact} size="lg" className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-6 py-3 sm:px-8 sm:py-4 w-full sm:w-auto">
-                      Quero meu site hoje – Vamos conversar!
+                    <Button onClick={scrollToContact} size="lg" className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-4 py-3 sm:px-8 sm:py-4 w-full sm:w-auto min-h-[44px] text-center">
+                      <span className="text-sm sm:text-base">Quero meu site hoje – Vamos conversar!</span>
                     </Button>
                   </div>
                 </div>

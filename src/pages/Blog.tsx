@@ -15,6 +15,7 @@ import deliveryImage from '@/assets/delivery-pizza-2025.jpg';
 import restauranteImage from '@/assets/restaurante-chef-2025.jpg';
 import petshopImage from '@/assets/petshop-animais-2025.jpg';
 import empresariosImage from '@/assets/empresarios-marketing-2025.jpg';
+import EbookButton from '@/components/EbookButton';
 
 const Blog = () => {
   const navigate = useNavigate();
@@ -178,14 +179,15 @@ const Blog = () => {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-                <Button onClick={scrollToContact} size="lg" className="bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white px-8 py-4">
-                  Quero Colocar Meu Site no Ar em 24h!
-                  <ArrowRight className="ml-2 w-5 h-5" />
+                <Button onClick={scrollToContact} size="lg" className="bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white px-4 sm:px-8 py-4 min-h-[44px] w-full sm:w-auto">
+                  <span className="text-sm sm:text-base">Quero Colocar Meu Site no Ar em 24h!</span>
+                  <ArrowRight className="ml-2 w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
                 </Button>
-                <Button onClick={scrollToContact} size="lg" variant="outline" className="px-8 py-4">
-                  Baixe Nosso Ebook Exclusivo
-                  <ExternalLink className="ml-2 w-5 h-5" />
-                </Button>
+                <EbookButton 
+                  size="lg" 
+                  variant="outline" 
+                  className="px-4 sm:px-8 py-4 min-h-[44px] text-center w-full sm:w-auto"
+                />
               </div>
             </div>
             
