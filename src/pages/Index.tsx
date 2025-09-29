@@ -178,10 +178,12 @@ const Index = () => {
                     ✓ Garantido
                   </div>
                 </div>
-                <h1 className="text-responsive-xl font-bold text-gray-900 leading-tight px-2 lg:px-0">
-                  Agente de IA para Pequenas Empresas
-                  <span className="text-blue-600 block mt-2 text-responsive-md">
-                    Atendimento, Reuniões e Vendas Automatizadas 24/7
+                <h1 className="font-bold text-gray-900 leading-tight px-2 lg:px-0">
+                  <span className="block text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl mb-3 sm:mb-4">
+                    Marketing Digital em São Paulo, SEO | Google Ads
+                  </span>
+                  <span className="text-blue-600 block text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl">
+                    Sites em 24h | SEO | Google Ads
                   </span>
                 </h1>
                 
