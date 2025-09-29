@@ -179,7 +179,7 @@ const Index = () => {
                   </div>
                 </div>
                 <h1 className="text-responsive-xl font-bold text-gray-900 leading-tight px-2 lg:px-0">
-                  Agente de IA - Economia com Inteligência Artificial
+                  Agente de IA para Pequenas Empresas
                   <span className="text-blue-600 block mt-2 text-responsive-md">
                     Atendimento, Reuniões e Vendas Automatizadas 24/7
                   </span>
@@ -195,7 +195,11 @@ const Index = () => {
                   Quero Meu Agente IA Hoje
                   <ArrowRight className="ml-2 w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
-                <EbookButton size="lg" buttonText="📥 Download Imediato" className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base" />
+                <EbookButton 
+                  size="lg" 
+                  buttonText="📥 Download Imediato"
+                  className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base" 
+                />
               </div>
 
               <div className="flex items-center justify-center lg:justify-start space-x-8 pt-6">
@@ -323,7 +327,9 @@ const Index = () => {
                 <Button onClick={() => {
                 const message = encodeURIComponent(`Olá! Vi sobre o Agente IA da IAC Marketing. Meu nome é [NOME], da empresa [EMPRESA]. Gostaria de receber uma cotação personalizada!`);
                 window.open(`https://wa.me/5547997194857?text=${message}`, '_blank');
-              }} size="lg" className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-4 py-3 sm:px-6 sm:py-3 lg:px-8 lg:py-4 w-full sm:w-auto text-sm sm:text-base">Quero Meu Agente IA  </Button>
+              }} size="lg" className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-4 py-3 sm:px-6 sm:py-3 lg:px-8 lg:py-4 w-full sm:w-auto text-sm sm:text-base">
+                  Quero Meu Agente IA Hoje
+                </Button>
               </div>
             </div>
           </div>
@@ -555,7 +561,9 @@ const Index = () => {
             <h2 className="text-responsive-lg font-bold text-gray-900 mb-4 px-2 sm:px-0">
               Resultados Comprovados por <span className="text-blue-600">Clientes Reais</span>
             </h2>
-            <p className="text-base sm:text-lg lg:text-xl text-gray-600 px-2 sm:px-0">Depoimentos reais sobre a entrega em 24h</p>
+            <p className="text-base sm:text-lg lg:text-xl text-gray-600 px-2 sm:px-0">
+              Depoimentos reais sobre a entrega em 1 dia
+            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
