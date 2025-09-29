@@ -178,13 +178,9 @@ const Index = () => {
                   </div>
                 </div>
                 <h1 className="text-responsive-xl font-bold text-gray-900 leading-tight px-2 lg:px-0">
-                  <a href="#agente-ia-whatsapp" className="text-blue-600 hover:text-blue-700">Agente IA - Economia com Inteligência Artificial para Pequenas Empresas
-Funcionário Digital IA | |IA para Atendimento |IA para Vendas</a> - Economia com Inteligência Artificial para Pequenas Empresas
+                  Agente de IA para Pequenas Empresas
                   <span className="text-blue-600 block mt-2 text-responsive-md">
-                    <a href="#funcionario-digital-ia" className="hover:text-blue-700">Funcionário Digital IA</a> | 
-                     | 
-                    <a href="#ia-atendimento" className="hover:text-blue-700">IA para Atendimento</a> | 
-                    <a href="#ia-vendas" className="hover:text-blue-700">IA para Vendas</a>
+                    Atendimento, Reuniões e Vendas Automatizadas 24/7
                   </span>
                 </h1>
                 
@@ -262,8 +258,7 @@ Funcionário Digital IA | |IA para Atendimento |IA para Vendas</a> - Economia co
         <div className="container-responsive" id="funcionario-digital-ia">
           <div className="text-center mb-12 sm:mb-16">
             <h2 className="text-responsive-lg font-bold text-gray-900 mb-4">
-              <a href="#agente-ia-whatsapp" className="text-blue-600 hover:text-blue-700">Seu Funcionário Digital IA que Nunca Para</a> - Seu 
-              <span className="text-blue-600"> Funcionário Digital IA</span> que Nunca Para
+              <span className="text-blue-600">Integração com WhatsApp, Instagram e Chatbot no Site</span>
             </h2>
             <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
               <a href="#automacao-whatsapp" className="text-blue-600 hover:text-blue-700">Automação completa de WhatsApp</a> com 
@@ -279,9 +274,7 @@ Funcionário Digital IA | |IA para Atendimento |IA para Vendas</a> - Economia co
                 <div className="bg-blue-100 w-12 sm:w-16 h-12 sm:h-16 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
                   <Clock className="w-6 sm:w-8 h-6 sm:h-8 text-blue-600" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4">Agente IA - Seu
-Funcionário Di
-gital IA que Nunca Para</h3>
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4">Atendimento Imediato e Humanizado 24/7</h3>
                 <p className="text-gray-600 text-sm sm:text-base">
                   Nosso <a href="#agente-ia-whatsapp" className="text-blue-600 hover:text-blue-700">Agente IA WhatsApp</a> atende 
                   seus clientes 24 horas por dia via <a href="#automacao-whatsapp" className="text-blue-600 hover:text-blue-700">automação de WhatsApp</a>
@@ -294,7 +287,7 @@ gital IA que Nunca Para</h3>
                 <div className="bg-green-100 w-12 sm:w-16 h-12 sm:h-16 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
                   <Zap className="w-6 sm:w-8 h-6 sm:h-8 text-green-600" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4" id="ia-vendas">2. IA para Vendas Automatizada</h3>
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4" id="ia-vendas">Marcação de Reuniões Automática</h3>
                 <p className="text-gray-600 text-sm sm:text-base">
                   <a href="#funcionario-digital-ia" className="text-blue-600 hover:text-blue-700">Funcionário digital IA</a> que qualifica leads, 
                   gera propostas e fecha vendas automaticamente com <a href="#economia-inteligencia-artificial" className="text-blue-600 hover:text-blue-700">economia garantida</a>
@@ -307,7 +300,7 @@ gital IA que Nunca Para</h3>
                 <div className="bg-yellow-100 w-12 sm:w-16 h-12 sm:h-16 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
                   <CheckCircle className="w-6 sm:w-8 h-6 sm:h-8 text-yellow-600" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4" id="economia-inteligencia-artificial">3. Economia de R$ 30.396/ano</h3>
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4" id="economia-inteligencia-artificial">Mais Conversões, Menos Custos</h3>
                 <p className="text-gray-600 text-sm sm:text-base">
                   <a href="#agente-ia-cotacao" className="text-blue-600 hover:text-blue-700">Seu Agente IA</a> substitui funcionários 
                   e gera economia mínima garantida de R$ 30.396 por ano!
@@ -319,7 +312,7 @@ gital IA que Nunca Para</h3>
           {/* CTA Agente IA */}
           <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-2xl p-6 sm:p-8 text-center text-white" id="agente-ia-whatsapp">
-              <h3 className="text-xl sm:text-2xl font-bold mb-4">🤖 Agente IA WhatsApp - Economize R$ 30.396/ano</h3>
+              <h3 className="text-xl sm:text-2xl font-bold mb-4">🤖 Seu Agente Digital: Responde, Agenda e Vende</h3>
               <p className="text-base sm:text-lg mb-6 max-w-2xl mx-auto leading-relaxed">
                 Implementamos seu <strong>funcionário digital IA</strong> em 72 horas. Automação completa de WhatsApp 
                 com IA para atendimento e vendas 24 horas por dia!
@@ -342,7 +335,7 @@ gital IA que Nunca Para</h3>
           <div className="container-responsive">
             <div className="text-center mb-12 sm:mb-16">
               <h2 className="text-responsive-lg font-bold text-gray-900 mb-4">
-                Marketing Digital para <span className="text-blue-600">Empresas Locais</span>
+                Soluções Completas de <span className="text-blue-600">Marketing Digital</span>
               </h2>
               <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
                 SEO local, Google Ads e redes sociais para restaurantes, petshops, delivery, clínicas e pequenas empresas
@@ -490,7 +483,7 @@ gital IA que Nunca Para</h3>
             <div className="space-y-6 order-1 lg:order-2 text-center lg:text-left">
               <div>
                 <h2 className="text-responsive-lg font-bold text-gray-900 mb-4">
-                  Sobre <span className="text-blue-600">IAC Marketing</span>
+                  Expertise <span className="text-blue-600">Internacional em IA</span>
                 </h2>
                 <p className="text-lg sm:text-xl text-gray-600 leading-relaxed mb-6">
                   "Desenvolvi uma metodologia única que permite entregar sites profissionais em apenas 1 dia, 
@@ -560,7 +553,7 @@ gital IA que Nunca Para</h3>
         <div className="container-responsive">
           <div className="text-center mb-12 sm:mb-16">
             <h2 className="text-responsive-lg font-bold text-gray-900 mb-4">
-              O que Nossos <span className="text-blue-600">Clientes</span> Dizem
+              Resultados Comprovados por <span className="text-blue-600">Clientes Reais</span>
             </h2>
             <p className="text-lg sm:text-xl text-gray-600">
               Depoimentos reais sobre a entrega em 1 dia
@@ -660,7 +653,7 @@ gital IA que Nunca Para</h3>
           {/* Fixed header section for perfect mobile centering */}
           <div className="text-center mb-12 sm:mb-16 px-4 lg:px-0">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight max-w-4xl mx-auto">
-              Seu Site <span className="text-blue-600">Profissional Hoje</span>
+              Configuração Completa em <span className="text-blue-600">24 Horas</span>
             </h2>
             <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
               Preencha o formulário e tenha seu site no ar ainda hoje. 
@@ -673,7 +666,7 @@ gital IA que Nunca Para</h3>
             {/* Fixed "Vamos Começar Agora" section for mobile centering */}
             <div className="space-y-6 sm:space-y-8 order-2 lg:order-1">
               <div className="text-center lg:text-left px-4 lg:px-0">
-                <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-8 lg:mb-6">Vamos Começar Agora</h3>
+                <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-8 lg:mb-6">Fácil de Usar, Mesmo para Iniciantes</h3>
                 
                 <div className="space-y-6 sm:space-y-8 max-w-md mx-auto lg:max-w-none">
                   <div className="flex flex-col items-center lg:items-start space-y-4 lg:flex-row lg:space-y-0 lg:space-x-4">
@@ -750,7 +743,7 @@ gital IA que Nunca Para</h3>
         <div className="container-responsive">
           <div className="text-center mb-12 sm:mb-16">
             <h2 className="text-responsive-lg font-bold text-gray-900 mb-4">
-              Perguntas <span className="text-blue-600">Frequentes</span>
+              Relatórios de Performance em <span className="text-blue-600">Tempo Real</span>
             </h2>
             <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
               Tire suas dúvidas sobre nossos serviços de marketing digital e criação de sites
