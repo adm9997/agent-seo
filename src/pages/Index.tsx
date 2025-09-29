@@ -180,9 +180,9 @@ const Index = () => {
                 </div>
                 
                 <h1 className="font-bold text-gray-900 leading-tight px-2 sm:px-4 lg:px-0">
-                  <span className="block text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl mb-3 sm:mb-4 md:mb-5">
-                    Marketing Digital em São Paulo, SEO | Google Ads
-                  </span>
+                  <span className="block text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl mb-3 sm:mb-4 md:mb-5">Marketing Digital 
+em 
+  São Paulo, SEO | Google Ads</span>
                   <span className="text-blue-600 block text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl">
                     Sites em 24h | SEO | Google Ads
                   </span>
@@ -191,22 +191,14 @@ const Index = () => {
               </div>
               
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start px-2 sm:px-4 lg:px-0" id="agente-ia-cotacao">
-                <Button 
-                  onClick={() => {
-                    const message = encodeURIComponent(`Olá! Vi sobre o Agente IA da IAC Marketing. Meu nome é [NOME], da empresa [EMPRESA]. Gostaria de receber uma cotação personalizada!`);
-                    window.open(`https://wa.me/5547997194857?text=${message}`, '_blank');
-                  }} 
-                  size="lg" 
-                  className="bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white px-6 sm:px-8 py-4 sm:py-5 rounded-lg group w-full sm:w-auto text-sm sm:text-base"
-                >
+                <Button onClick={() => {
+                const message = encodeURIComponent(`Olá! Vi sobre o Agente IA da IAC Marketing. Meu nome é [NOME], da empresa [EMPRESA]. Gostaria de receber uma cotação personalizada!`);
+                window.open(`https://wa.me/5547997194857?text=${message}`, '_blank');
+              }} size="lg" className="bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white px-6 sm:px-8 py-4 sm:py-5 rounded-lg group w-full sm:w-auto text-sm sm:text-base">
                   Quero Meu Agente IA Hoje
                   <ArrowRight className="ml-2 w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
-                <EbookButton 
-                  size="lg" 
-                  buttonText="📥 Download Imediato"
-                  className="w-full sm:w-auto px-6 sm:px-8 py-4 sm:py-5 text-sm sm:text-base" 
-                />
+                <EbookButton size="lg" buttonText="📥 Download Imediato" className="w-full sm:w-auto px-6 sm:px-8 py-4 sm:py-5 text-sm sm:text-base" />
               </div>
 
               <div className="flex items-center justify-center lg:justify-start space-x-6 sm:space-x-8 md:space-x-12 pt-4 sm:pt-6">
@@ -331,14 +323,10 @@ const Index = () => {
                 com IA para atendimento e vendas 24 horas por dia!
               </p>
               <div className="flex justify-center px-2 sm:px-0">
-                <Button 
-                  onClick={() => {
-                    const message = encodeURIComponent(`Olá! Vi sobre o Agente IA da IAC Marketing. Meu nome é [NOME], da empresa [EMPRESA]. Gostaria de receber uma cotação personalizada!`);
-                    window.open(`https://wa.me/5547997194857?text=${message}`, '_blank');
-                  }} 
-                  size="lg" 
-                  className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-6 sm:px-8 py-4 sm:py-5 w-full sm:w-auto text-sm sm:text-base"
-                >
+                <Button onClick={() => {
+                const message = encodeURIComponent(`Olá! Vi sobre o Agente IA da IAC Marketing. Meu nome é [NOME], da empresa [EMPRESA]. Gostaria de receber uma cotação personalizada!`);
+                window.open(`https://wa.me/5547997194857?text=${message}`, '_blank');
+              }} size="lg" className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-6 sm:px-8 py-4 sm:py-5 w-full sm:w-auto text-sm sm:text-base">
                   Quero Meu Agente IA Hoje
                 </Button>
               </div>
@@ -781,12 +769,7 @@ const Index = () => {
               </div>
               
               <div className="flex justify-center sm:justify-start">
-                <a 
-                  href="https://www.instagram.com/isa.almeidaac?igsh=MWlkNGd4cXEzN3gzbQ%3D%3D&utm_source=qr" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-4 sm:px-5 py-3 sm:py-4 rounded-lg flex items-center space-x-2 sm:space-x-3 transition-all duration-300 hover:shadow-lg text-sm sm:text-base"
-                >
+                <a href="https://www.instagram.com/isa.almeidaac?igsh=MWlkNGd4cXEzN3gzbQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-4 sm:px-5 py-3 sm:py-4 rounded-lg flex items-center space-x-2 sm:space-x-3 transition-all duration-300 hover:shadow-lg text-sm sm:text-base">
                   <Instagram className="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" />
                   <span className="font-semibold">@isa.almeidaac</span>
                 </a>
