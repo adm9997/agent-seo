@@ -262,7 +262,8 @@ Funcionário Digital IA | |IA para Atendimento |IA para Vendas</a> - Economia co
         <div className="container-responsive" id="funcionario-digital-ia">
           <div className="text-center mb-12 sm:mb-16">
             <h2 className="text-responsive-lg font-bold text-gray-900 mb-4">
-              <a href="#agente-ia-whatsapp" className="text-blue-600 hover:text-blue-700">Agente IA WhatsApp</a> - Seu 
+              <a href="#agente-ia-whatsapp" className="text-blue-600 hover:text-blue-700">Agente IA WhatsApp -  
+Seu Funcionário Digital IA que Nunca Para</a> - Seu 
               <span className="text-blue-600"> Funcionário Digital IA</span> que Nunca Para
             </h2>
             <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
