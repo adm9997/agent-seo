@@ -180,9 +180,7 @@ const Index = () => {
                 </div>
                 
                 <h1 className="font-bold text-gray-900 leading-tight px-2 sm:px-4 lg:px-0">
-                  <span className="block text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl mb-3 sm:mb-4 md:mb-5">Marketing Digital 
-em 
-  São Paulo, SEO | Google Ads</span>
+                  <span className="block text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl mb-3 sm:mb-4 md:mb-5">Marketing Digital em São Paulo<br />SEO | Google Ads</span>
                   <span className="text-blue-600 block text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl">
                     Sites em 24h | SEO | Google Ads
                   </span>
