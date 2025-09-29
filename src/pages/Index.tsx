@@ -179,7 +179,7 @@ const Index = () => {
                   </div>
                 </div>
                 <h1 className="text-responsive-xl font-bold text-gray-900 leading-tight px-2 lg:px-0">
-                  Agente de IA
+                  Agente de IA - Economia com Inteligência Artificial
                   <span className="text-blue-600 block mt-2 text-responsive-md">
                     Atendimento, Reuniões e Vendas Automatizadas 24/7
                   </span>
