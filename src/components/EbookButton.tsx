@@ -17,12 +17,14 @@ interface EbookButtonProps {
   className?: string;
   variant?: "default" | "outline" | "secondary" | "ghost" | "link" | "destructive";
   size?: "default" | "sm" | "lg" | "icon";
+  buttonText?: string;
 }
 
 const EbookButton: React.FC<EbookButtonProps> = ({ 
   className = "", 
   variant = "default",
-  size = "default" 
+  size = "default",
+  buttonText = "📚 Baixe Seu E-book Grátis"
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -105,7 +107,7 @@ const EbookButton: React.FC<EbookButtonProps> = ({
           size={size} 
           className={`bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white border-0 transition-all duration-200 hover:scale-105 ${className}`}
         >
-          📚 Baixe Seu E-book Grátis
+          {buttonText}
           <Download className="ml-2 w-4 h-4" />
         </Button>
       </DialogTrigger>

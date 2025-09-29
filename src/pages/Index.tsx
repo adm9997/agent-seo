@@ -14,6 +14,7 @@ import CriticalCSS from '../components/CriticalCSS';
 import { preloadResource, prefetchResource, reportWebVitals } from '../utils/performance';
 import { getLCP, getFID, getCLS } from '../utils/webVitals';
 import LeadCaptureForm from '../components/LeadCaptureForm';
+import EbookButton from '../components/EbookButton';
 
 // Lazy loading para componentes não-críticos
 const ContactForm = lazy(() => import('../components/ContactForm'));
@@ -186,14 +187,19 @@ const Index = () => {
                 
               </div>
               
-              <div className="flex flex-col gap-4 justify-center lg:justify-start px-4 lg:px-0" id="agente-ia-cotacao">
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start px-4 lg:px-0" id="agente-ia-cotacao">
                 <Button onClick={() => {
                 const message = encodeURIComponent(`Olá! Vi sobre o Agente IA da IAC Marketing. Meu nome é [NOME], da empresa [EMPRESA]. Gostaria de receber uma cotação personalizada!`);
                 window.open(`https://wa.me/5547997194857?text=${message}`, '_blank');
-              }} size="lg" className="bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white px-8 py-4 rounded-lg group w-full sm:w-auto">
-                  Quero Meu Agente IA Hoje - Economizar R$ 30.396/ano
-                  <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              }} size="lg" className="bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-lg group w-full sm:w-auto text-sm sm:text-base">
+                  Quero Meu Agente IA Hoje
+                  <ArrowRight className="ml-2 w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
+                <EbookButton 
+                  size="lg" 
+                  buttonText="📥 Download Imediato"
+                  className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base" 
+                />
               </div>
 
               <div className="flex items-center justify-center lg:justify-start space-x-8 pt-6">
@@ -256,11 +262,11 @@ const Index = () => {
       {/* Diferencial Section - Agente IA */}
       <section id="diferencial" className="section-padding bg-white">
         <div className="container-responsive" id="funcionario-digital-ia">
-          <div className="text-center mb-12 sm:mb-16">
-            <h2 className="text-responsive-lg font-bold text-gray-900 mb-4">
-              <span className="text-blue-600">Integração com WhatsApp, Instagram e Chatbot no Site</span>
+          <div className="text-center mb-12 sm:mb-16 px-4 lg:px-0">
+            <h2 className="text-responsive-lg font-bold text-gray-900 mb-4 px-2 sm:px-0">
+              <span className="text-blue-600">Integração com WhatsApp, Instagram e Chatbot</span>
             </h2>
-            <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-base sm:text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed px-2 sm:px-0">
               <a href="#automacao-whatsapp" className="text-blue-600 hover:text-blue-700">Automação completa de WhatsApp</a> com 
               <a href="#ia-para-vendas" className="text-blue-600 hover:text-blue-700"> IA para vendas</a> e 
               <a href="#ia-atendimento" className="text-blue-600 hover:text-blue-700"> IA para atendimento</a>. 
@@ -312,16 +318,16 @@ const Index = () => {
           {/* CTA Agente IA */}
           <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-2xl p-6 sm:p-8 text-center text-white" id="agente-ia-whatsapp">
-              <h3 className="text-xl sm:text-2xl font-bold mb-4">🤖 Seu Agente Digital: Responde, Agenda e Vende</h3>
-              <p className="text-base sm:text-lg mb-6 max-w-2xl mx-auto leading-relaxed">
+              <h3 className="text-lg sm:text-xl lg:text-2xl font-bold mb-4 px-2 sm:px-0">🤖 Seu Agente Digital: Responde, Agenda e Vende</h3>
+              <p className="text-sm sm:text-base lg:text-lg mb-6 max-w-2xl mx-auto leading-relaxed px-2 sm:px-0">
                 Implementamos seu <strong>funcionário digital IA</strong> em 72 horas. Automação completa de WhatsApp 
                 com IA para atendimento e vendas 24 horas por dia!
               </p>
-              <div className="flex justify-center">
+              <div className="flex justify-center px-2 sm:px-0">
                 <Button onClick={() => {
                 const message = encodeURIComponent(`Olá! Vi sobre o Agente IA da IAC Marketing. Meu nome é [NOME], da empresa [EMPRESA]. Gostaria de receber uma cotação personalizada!`);
                 window.open(`https://wa.me/5547997194857?text=${message}`, '_blank');
-              }} size="lg" className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-6 py-3 sm:px-8 sm:py-4">
+              }} size="lg" className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-4 py-3 sm:px-6 sm:py-3 lg:px-8 lg:py-4 w-full sm:w-auto text-sm sm:text-base">
                   Quero Meu Agente IA Hoje
                 </Button>
               </div>
@@ -333,11 +339,11 @@ const Index = () => {
       {/* Services Section - Lazy Load for Mobile */}
       {!isMobile ? <section id="services" className="section-padding bg-gray-50">
           <div className="container-responsive">
-            <div className="text-center mb-12 sm:mb-16">
-              <h2 className="text-responsive-lg font-bold text-gray-900 mb-4">
+            <div className="text-center mb-12 sm:mb-16 px-4 lg:px-0">
+              <h2 className="text-responsive-lg font-bold text-gray-900 mb-4 px-2 sm:px-0">
                 Soluções Completas de <span className="text-blue-600">Marketing Digital</span>
               </h2>
-              <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
+              <p className="text-base sm:text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto px-2 sm:px-0">
                 SEO local, Google Ads e redes sociais para restaurantes, petshops, delivery, clínicas e pequenas empresas
               </p>
             </div>
@@ -480,12 +486,12 @@ const Index = () => {
               </div>
             </div>
 
-            <div className="space-y-6 order-1 lg:order-2 text-center lg:text-left">
+            <div className="space-y-6 order-1 lg:order-2 text-center lg:text-left px-4 lg:px-0">
               <div>
-                <h2 className="text-responsive-lg font-bold text-gray-900 mb-4">
+                <h2 className="text-responsive-lg font-bold text-gray-900 mb-4 px-2 sm:px-0">
                   Expertise <span className="text-blue-600">Internacional em IA</span>
                 </h2>
-                <p className="text-lg sm:text-xl text-gray-600 leading-relaxed mb-6">
+                <p className="text-base sm:text-lg lg:text-xl text-gray-600 leading-relaxed mb-6 px-2 sm:px-0">
                   "Desenvolvi uma metodologia única que permite entregar sites profissionais em apenas 1 dia, 
                   sem comprometer a qualidade ou funcionalidade."
                 </p>
@@ -551,11 +557,11 @@ const Index = () => {
       <LazySection rootMargin="50px">
         <section className="section-padding bg-gray-50">
         <div className="container-responsive">
-          <div className="text-center mb-12 sm:mb-16">
-            <h2 className="text-responsive-lg font-bold text-gray-900 mb-4">
+          <div className="text-center mb-12 sm:mb-16 px-4 lg:px-0">
+            <h2 className="text-responsive-lg font-bold text-gray-900 mb-4 px-2 sm:px-0">
               Resultados Comprovados por <span className="text-blue-600">Clientes Reais</span>
             </h2>
-            <p className="text-lg sm:text-xl text-gray-600">
+            <p className="text-base sm:text-lg lg:text-xl text-gray-600 px-2 sm:px-0">
               Depoimentos reais sobre a entrega em 1 dia
             </p>
           </div>
@@ -652,10 +658,10 @@ const Index = () => {
         <div className="container-responsive">
           {/* Fixed header section for perfect mobile centering */}
           <div className="text-center mb-12 sm:mb-16 px-4 lg:px-0">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight max-w-4xl mx-auto">
+            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-gray-900 mb-6 leading-tight max-w-4xl mx-auto px-2 sm:px-0">
               Configuração Completa em <span className="text-blue-600">24 Horas</span>
             </h2>
-            <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed px-2 sm:px-0">
               Preencha o formulário e tenha seu site no ar ainda hoje. 
               <strong className="text-blue-600"> Garantia de entrega em 24 horas!</strong>
             </p>
@@ -666,7 +672,7 @@ const Index = () => {
             {/* Fixed "Vamos Começar Agora" section for mobile centering */}
             <div className="space-y-6 sm:space-y-8 order-2 lg:order-1">
               <div className="text-center lg:text-left px-4 lg:px-0">
-                <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-8 lg:mb-6">Fácil de Usar, Mesmo para Iniciantes</h3>
+                <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900 mb-8 lg:mb-6">Fácil de Usar, Mesmo para Iniciantes</h3>
                 
                 <div className="space-y-6 sm:space-y-8 max-w-md mx-auto lg:max-w-none">
                   <div className="flex flex-col items-center lg:items-start space-y-4 lg:flex-row lg:space-y-0 lg:space-x-4">
@@ -708,20 +714,20 @@ const Index = () => {
               {/* Fixed Oferta Limitada section moved here */}
               <div className="w-full max-w-lg mx-auto lg:max-w-none">
                 <div className="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-2xl p-6 sm:p-8 text-white text-center">
-                  <h4 className="text-lg sm:text-xl font-bold mb-4">🚀 Oferta Limitada – Hoje</h4>
-                  <p className="text-base sm:text-lg mb-4 leading-relaxed">
+                  <h4 className="text-base sm:text-lg lg:text-xl font-bold mb-4">🚀 Oferta Limitada – Hoje</h4>
+                  <p className="text-sm sm:text-base lg:text-lg mb-4 leading-relaxed">
                     Site profissional entregue em até 24h
                   </p>
-                  <ul className="space-y-2 text-sm sm:text-base mb-6">
+                  <ul className="space-y-2 text-xs sm:text-sm lg:text-base mb-6">
                     <li>✓ Design responsivo personalizado</li>
                     <li>✓ Otimização para conversão</li>
                     <li>✓ SEO básico incluído</li>
                     <li>✓ Entrega garantida em 24h</li>
                   </ul>
                   {/* Fixed mobile alignment for this button */}
-                  <div className="flex justify-center">
-                    <Button onClick={scrollToContact} size="lg" className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-6 py-3 sm:px-8 sm:py-4 w-full sm:w-auto">
-                      Quero meu site hoje – Vamos conversar!
+                  <div className="flex justify-center px-2 sm:px-0">
+                    <Button onClick={scrollToContact} size="lg" className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-4 py-3 sm:px-6 sm:py-3 lg:px-8 lg:py-4 w-full sm:w-auto text-sm sm:text-base">
+                      Quero meu site hoje
                     </Button>
                   </div>
                 </div>
@@ -741,20 +747,20 @@ const Index = () => {
       <LazySection rootMargin="100px">
         <section className="section-padding bg-gradient-to-br from-gray-50 to-white">
         <div className="container-responsive">
-          <div className="text-center mb-12 sm:mb-16">
-            <h2 className="text-responsive-lg font-bold text-gray-900 mb-4">
+          <div className="text-center mb-12 sm:mb-16 px-4 lg:px-0">
+            <h2 className="text-responsive-lg font-bold text-gray-900 mb-4 px-2 sm:px-0">
               Relatórios de Performance em <span className="text-blue-600">Tempo Real</span>
             </h2>
-            <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-base sm:text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto px-2 sm:px-0">
               Tire suas dúvidas sobre nossos serviços de marketing digital e criação de sites
             </p>
           </div>
 
-          <div className="max-w-4xl mx-auto space-y-6">
+          <div className="max-w-4xl mx-auto space-y-6 px-4 lg:px-0">
             <Card className="hover:shadow-xl transition-shadow">
-              <CardContent className="p-6 sm:p-8">
-                <h3 className="text-lg font-bold text-gray-900 mb-4">Como é possível entregar um site em 24 horas?</h3>
-                <p className="text-gray-600 leading-relaxed">
+              <CardContent className="p-4 sm:p-6 lg:p-8">
+                <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-3 sm:mb-4">Como é possível entregar um site em 24 horas?</h3>
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
                   Desenvolvemos uma metodologia exclusiva que combina templates otimizados, processo ágil de desenvolvimento 
                   e equipe especializada. Cada site é personalizado conforme a identidade da sua marca, mas utilizamos 
                   estruturas pré-otimizadas que aceleram o desenvolvimento sem comprometer a qualidade. Nosso time trabalha 
@@ -764,9 +770,9 @@ const Index = () => {
             </Card>
 
             <Card className="hover:shadow-xl transition-shadow">
-              <CardContent className="p-6 sm:p-8">
-                <h3 className="text-lg font-bold text-gray-900 mb-4">O site fica realmente pronto para uso em 1 dia?</h3>
-                <p className="text-gray-600 leading-relaxed">
+              <CardContent className="p-4 sm:p-6 lg:p-8">
+                <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-3 sm:mb-4">O site fica realmente pronto para uso em 1 dia?</h3>
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
                   Sim! Em 24 horas seu site estará completamente funcional, com design responsivo, conteúdo inserido, 
                   otimização básica de SEO e pronto para receber visitantes. Incluímos formulários de contato, 
                   integração com WhatsApp e todas as funcionalidades essenciais para seu negócio começar a converter 
@@ -776,9 +782,9 @@ const Index = () => {
             </Card>
 
             <Card className="hover:shadow-xl transition-shadow">
-              <CardContent className="p-6 sm:p-8">
-                <h3 className="text-lg font-bold text-gray-900 mb-4">Quais são os resultados que posso esperar?</h3>
-                <p className="text-gray-600 leading-relaxed">
+              <CardContent className="p-4 sm:p-6 lg:p-8">
+                <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-3 sm:mb-4">Quais são os resultados que posso esperar?</h3>
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
                   Nossos clientes relatam aumentos significativos em leads qualificados, com alguns casos chegando a 300% 
                   de aumento no tráfego e conversões. Cada projeto é otimizado para conversão desde o primeiro dia, 
                   com design estratégico, calls-to-action eficazes e integração completa com ferramentas de marketing digital. 
@@ -788,9 +794,9 @@ const Index = () => {
             </Card>
 
             <Card className="hover:shadow-xl transition-shadow">
-              <CardContent className="p-6 sm:p-8">
-                <h3 className="text-lg font-bold text-gray-900 mb-4">Vocês atendem empresas de todos os tamanhos?</h3>
-                <p className="text-gray-600 leading-relaxed">
+              <CardContent className="p-4 sm:p-6 lg:p-8">
+                <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-3 sm:mb-4">Vocês atendem empresas de todos os tamanhos?</h3>
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
                   Absolutamente! Atendemos desde pequenos empreendedores individuais até grandes empresas multinacionais. 
                   Nossa experiência internacional em 4 países nos permite adaptar estratégias para diferentes mercados 
                   e portes de negócio. Cada projeto recebe atenção personalizada, independente do tamanho da empresa, 
@@ -800,9 +806,9 @@ const Index = () => {
             </Card>
 
             <Card className="hover:shadow-xl transition-shadow">
-              <CardContent className="p-6 sm:p-8">
-                <h3 className="text-lg font-bold text-gray-900 mb-4">Como funciona o processo de criação do site?</h3>
-                <p className="text-gray-600 leading-relaxed">
+              <CardContent className="p-4 sm:p-6 lg:p-8">
+                <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-3 sm:mb-4">Como funciona o processo de criação do site?</h3>
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
                   O processo é simples e ágil: (1) Briefing inicial via WhatsApp onde coletamos suas necessidades e 
                   referências em 30 minutos; (2) Nossa equipe desenvolve o site utilizando nossa metodologia exclusiva; 
                   (3) Revisão e aprovação final; (4) Site publicado e funcionando. Durante todo o processo, você recebe 
@@ -812,9 +818,9 @@ const Index = () => {
             </Card>
 
             <Card className="hover:shadow-xl transition-shadow">
-              <CardContent className="p-6 sm:p-8">
-                <h3 className="text-lg font-bold text-gray-900 mb-4">Que tipo de suporte oferecem após a entrega?</h3>
-                <p className="text-gray-600 leading-relaxed">
+              <CardContent className="p-4 sm:p-6 lg:p-8">
+                <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-3 sm:mb-4">Que tipo de suporte oferecem após a entrega?</h3>
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
                   Oferecemos suporte técnico completo via WhatsApp, incluindo ajustes de conteúdo, otimizações de 
                   performance e orientações sobre marketing digital. Também disponibilizamos consultoria contínua 
                   para maximizar os resultados do seu site. Nosso compromisso vai além da entrega: queremos que 
