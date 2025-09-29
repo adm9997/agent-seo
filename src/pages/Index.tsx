@@ -555,9 +555,7 @@ const Index = () => {
             <h2 className="text-responsive-lg font-bold text-gray-900 mb-4 px-2 sm:px-0">
               Resultados Comprovados por <span className="text-blue-600">Clientes Reais</span>
             </h2>
-            <p className="text-base sm:text-lg lg:text-xl text-gray-600 px-2 sm:px-0">
-              Depoimentos reais sobre a entrega em 1 dia
-            </p>
+            <p className="text-base sm:text-lg lg:text-xl text-gray-600 px-2 sm:px-0">Depoimentos reais sobre a entrega em 24h</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
