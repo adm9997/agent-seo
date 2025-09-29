@@ -14,7 +14,6 @@ import CriticalCSS from '../components/CriticalCSS';
 import { preloadResource, prefetchResource, reportWebVitals } from '../utils/performance';
 import { getLCP, getFID, getCLS } from '../utils/webVitals';
 import LeadCaptureForm from '../components/LeadCaptureForm';
-import EbookButton from '../components/EbookButton';
 
 // Lazy loading para componentes não-críticos
 const ContactForm = lazy(() => import('../components/ContactForm'));
@@ -179,7 +178,8 @@ const Index = () => {
                   </div>
                 </div>
                 <h1 className="text-responsive-xl font-bold text-gray-900 leading-tight px-2 lg:px-0">
-                  <a href="#agente-ia-whatsapp" className="text-blue-600 hover:text-blue-700">Agente IA WhatsApp</a> - Economia com Inteligência Artificial para Pequenas Empresas
+                  <a href="#agente-ia-whatsapp" className="text-blue-600 hover:text-blue-700">Agente IA - Economia com Inteligência Artificial para Pequenas Empresas
+Funcionário Digital IA | |IA para Atendimento |IA para Vendas</a> - Economia com Inteligência Artificial para Pequenas Empresas
                   <span className="text-blue-600 block mt-2 text-responsive-md">
                     <a href="#funcionario-digital-ia" className="hover:text-blue-700">Funcionário Digital IA</a> | 
                      | 
@@ -190,13 +190,13 @@ const Index = () => {
                 
               </div>
               
-              <div className="flex flex-col gap-4 justify-center lg:justify-start px-2 lg:px-0" id="agente-ia-cotacao">
+              <div className="flex flex-col gap-4 justify-center lg:justify-start px-4 lg:px-0" id="agente-ia-cotacao">
                 <Button onClick={() => {
                 const message = encodeURIComponent(`Olá! Vi sobre o Agente IA da IAC Marketing. Meu nome é [NOME], da empresa [EMPRESA]. Gostaria de receber uma cotação personalizada!`);
                 window.open(`https://wa.me/5547997194857?text=${message}`, '_blank');
-              }} size="lg" className="bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white px-4 sm:px-8 py-4 rounded-lg group w-full sm:w-auto min-h-[44px] text-center">
-                  <span className="text-sm sm:text-base">Quero Meu Agente IA Hoje - Economizar R$ 30.396/ano</span>
-                  <ArrowRight className="ml-2 w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform flex-shrink-0" />
+              }} size="lg" className="bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white px-8 py-4 rounded-lg group w-full sm:w-auto">
+                  Quero Meu Agente IA Hoje - Economizar R$ 30.396/ano
+                  <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </div>
 
@@ -257,23 +257,6 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Fixed eBook Button Section */}
-      <section className="py-8 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-orange-50 to-orange-100 border-t border-orange-200">
-        <div className="container-responsive">
-          <div className="text-center">
-            <div className="flex justify-center">
-              <EbookButton 
-                size="lg" 
-                className="px-6 py-4 text-lg font-bold shadow-lg hover:shadow-xl"
-              />
-            </div>
-            <p className="text-sm text-orange-700 mt-2 font-medium">
-              ⚡ Download instantâneo após preenchimento
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* Diferencial Section - Agente IA */}
       <section id="diferencial" className="section-padding bg-white">
         <div className="container-responsive" id="funcionario-digital-ia">
@@ -296,7 +279,9 @@ const Index = () => {
                 <div className="bg-blue-100 w-12 sm:w-16 h-12 sm:h-16 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
                   <Clock className="w-6 sm:w-8 h-6 sm:h-8 text-blue-600" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4">Gestão de Anúncios</h3>
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4">Agente IA - Seu
+Funcionário Di
+gital IA que Nunca Para</h3>
                 <p className="text-gray-600 text-sm sm:text-base">
                   Nosso <a href="#agente-ia-whatsapp" className="text-blue-600 hover:text-blue-700">Agente IA WhatsApp</a> atende 
                   seus clientes 24 horas por dia via <a href="#automacao-whatsapp" className="text-blue-600 hover:text-blue-700">automação de WhatsApp</a>
@@ -343,8 +328,8 @@ const Index = () => {
                 <Button onClick={() => {
                 const message = encodeURIComponent(`Olá! Vi sobre o Agente IA da IAC Marketing. Meu nome é [NOME], da empresa [EMPRESA]. Gostaria de receber uma cotação personalizada!`);
                 window.open(`https://wa.me/5547997194857?text=${message}`, '_blank');
-              }} size="lg" className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-4 py-3 sm:px-8 sm:py-4 w-full sm:w-auto min-h-[44px] text-center">
-                  <span className="text-sm sm:text-base">Quero Meu Agente IA Hoje</span>
+              }} size="lg" className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-6 py-3 sm:px-8 sm:py-4">
+                  Quero Meu Agente IA Hoje
                 </Button>
               </div>
             </div>
@@ -697,7 +682,8 @@ const Index = () => {
                     </div>
                     <div className="text-center lg:text-left">
                       <div className="font-semibold text-gray-900 text-base">Entrega Garantida</div>
-                      <div className="text-gray-600 text-base">Seu site no ar em 24 horas</div>
+                      <div className="text-gray-600 text-base"> 
+ Garantia de entrega em 24 horas!</div>
                     </div>
                   </div>
                   
@@ -741,8 +727,8 @@ const Index = () => {
                   </ul>
                   {/* Fixed mobile alignment for this button */}
                   <div className="flex justify-center">
-                    <Button onClick={scrollToContact} size="lg" className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-4 py-3 sm:px-8 sm:py-4 w-full sm:w-auto min-h-[44px] text-center">
-                      <span className="text-sm sm:text-base">Quero meu site hoje – Vamos conversar!</span>
+                    <Button onClick={scrollToContact} size="lg" className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-6 py-3 sm:px-8 sm:py-4 w-full sm:w-auto">
+                      Quero meu site hoje – Vamos conversar!
                     </Button>
                   </div>
                 </div>
