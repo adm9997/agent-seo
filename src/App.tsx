@@ -6,7 +6,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { FormSubmissionProvider } from "@/contexts/FormSubmissionContext";
 import FloatingChatButton from "@/components/FloatingChatButton";
 import MobilePerformanceOptimizer from "@/components/MobilePerformanceOptimizer";
-import PopupEbook from "@/components/PopupEbook";
+
 import Index from "./pages/Index";
 import Servicos from "./pages/Servicos";
 import Blog from "./pages/Blog";
@@ -28,7 +28,7 @@ const App = () => (
         <Toaster />
         <Sonner />
         <FloatingChatButton />
-        <PopupEbook />
+        
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index />} />
