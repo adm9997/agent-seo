@@ -89,8 +89,8 @@ const Index = () => {
   return <div className="min-h-screen bg-white overflow-x-hidden">
       {/* SEO Meta Tags */}
       <Helmet>
-        <title>Agente IA WhatsApp | Automação de Atendimento e Vendas – IAC Marketing</title>
-        <meta name="description" content="Automatize o atendimento da sua empresa via WhatsApp com Inteligência Artificial. Gere leads, aumente vendas e economize até R$30.000/ano. Peça uma demonstração gratuita." />
+        <title>Sites em 24h + SEO + Google Ads | IA C Marketing</title>
+        <meta name="description" content="Criamos seu site profissional em 24 horas com SEO otimizado e gestão de Google Ads. Metodologia exclusiva que já entregou 200+ sites em 11 países." />
         <link rel="canonical" href="https://iacmarketing.digital/" />
         
         {/* Keywords */}

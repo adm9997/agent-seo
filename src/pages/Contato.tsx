@@ -9,8 +9,8 @@ const Contato = () => {
   return (
     <>
       <Helmet>
-        <title>Contato IAC Marketing | Fale Conosco Agora</title>
-        <meta name="description" content="Entre em contato com a IAC Marketing Digital. Atendimento via WhatsApp, telefone e email. Solicite sua proposta personalizada de marketing digital." />
+        <title>Fale Conosco | Orçamento Sites e Marketing Digital</title>
+        <meta name="description" content="Entre em contato para criar seu site em 24h, otimizar SEO ou configurar Google Ads. Resposta em até 2 horas úteis." />
         <meta name="keywords" content="contato iac marketing, falar com iac marketing, whatsapp marketing digital, proposta marketing digital" />
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content="Contato IAC Marketing | Fale Conosco Agora" />

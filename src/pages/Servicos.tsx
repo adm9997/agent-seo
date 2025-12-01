@@ -12,8 +12,8 @@ const Servicos = () => {
   return (
     <>
       <Helmet>
-        <title>Serviços de Marketing Digital e Automação – IAC Marketing</title>
-        <meta name="description" content="Conheça nossos serviços: criação de sites em 1 dia, agentes IA para WhatsApp e marketing digital para empresas locais. Soluções rápidas e eficazes." />
+        <title>Nossos Serviços: Sites, SEO e Google Ads | IA C Marketing</title>
+        <meta name="description" content="Desenvolvimento de sites em 24h, otimização SEO para primeiras posições e gestão profissional de Google Ads. Tudo com metodologia própria." />
         <meta name="keywords" content="serviços marketing digital, agente ia whatsapp, sites em 1 dia, marketing empresas locais, automação atendimento, seo local" />
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content="Marketing Digital para Restaurantes, Petshops e Pequenas Empresas | IAC" />
