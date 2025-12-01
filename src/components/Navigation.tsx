@@ -7,21 +7,10 @@ const Navigation = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
   
-  const scrollToSection = (sectionId: string) => {
-    if (location.pathname === '/') {
-      const section = document.getElementById(sectionId);
-      if (section) {
-        section.scrollIntoView({ behavior: 'smooth' });
-      }
-    } else {
-      // Navigate to home first, then scroll
-      window.location.href = `/#${sectionId}`;
-    }
-    setIsMobileMenuOpen(false);
-  };
-
   const scrollToContact = () => {
-    scrollToSection('contact');
+    const message = encodeURIComponent('Olá! Gostaria de colocar meu site no ar com a IAC Marketing Digital');
+    window.open(`https://wa.me/5547997194857?text=${message}`, '_blank');
+    setIsMobileMenuOpen(false);
   };
 
   const toggleMobileMenu = () => {
@@ -37,30 +26,30 @@ const Navigation = () => {
             <span className="text-xl font-bold text-blue-900">IAC Marketing</span>
           </Link>
           
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-8">
-            <Link to="/" className={`transition-colors ${location.pathname === '/' ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600'}`}>
-              Início
-            </Link>
-            <button onClick={() => scrollToSection('services')} className="text-gray-700 hover:text-blue-600 transition-colors">
-              Serviços
-            </button>
-            <Link to="/blog" className={`transition-colors ${location.pathname === '/blog' ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600'}`}>
-              Blog
-            </Link>
-            <Link to="/quiz" className={`transition-colors ${location.pathname === '/quiz' ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600'}`}>
-              Quiz de Maturidade Digital
-            </Link>
-            <button onClick={() => scrollToSection('about')} className="text-gray-700 hover:text-blue-600 transition-colors">
-              Sobre
-            </button>
-            <button onClick={() => scrollToSection('contact')} className="text-gray-700 hover:text-blue-600 transition-colors">
-              Contato
-            </button>
-            <Button onClick={scrollToContact} className="bg-blue-600 hover:bg-blue-700">
-              Site no Ar Hoje
-            </Button>
-          </div>
+            {/* Desktop Menu */}
+            <div className="hidden md:flex items-center space-x-8">
+              <Link to="/" className={`transition-colors ${location.pathname === '/' ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600'}`}>
+                Início
+              </Link>
+              <Link to="/servicos" className={`transition-colors ${location.pathname === '/servicos' ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600'}`}>
+                Serviços
+              </Link>
+              <Link to="/blog" className={`transition-colors ${location.pathname === '/blog' ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600'}`}>
+                Blog
+              </Link>
+              <Link to="/quiz" className={`transition-colors ${location.pathname === '/quiz' ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600'}`}>
+                Quiz de Maturidade Digital
+              </Link>
+              <Link to="/sobre" className={`transition-colors ${location.pathname === '/sobre' ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600'}`}>
+                Sobre
+              </Link>
+              <Link to="/contato" className={`transition-colors ${location.pathname === '/contato' ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600'}`}>
+                Contato
+              </Link>
+              <Button onClick={scrollToContact} className="bg-blue-600 hover:bg-blue-700">
+                Site no Ar Hoje
+              </Button>
+            </div>
 
           {/* Mobile Menu Button */}
           <div className="md:hidden flex items-center space-x-2">
@@ -77,50 +66,53 @@ const Navigation = () => {
           </div>
         </div>
 
-        {/* Mobile Menu */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden bg-white border-t border-gray-100 py-4 space-y-4">
-            <Link 
-              to="/" 
-              onClick={() => setIsMobileMenuOpen(false)} 
-              className={`block px-4 py-2 transition-colors hover:bg-gray-50 ${location.pathname === '/' ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600'}`}
-            >
-              Início
-            </Link>
-            <Link 
-              to="/blog" 
-              onClick={() => setIsMobileMenuOpen(false)} 
-              className={`block px-4 py-2 transition-colors hover:bg-gray-50 ${location.pathname === '/blog' ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600'}`}
-            >
-              Blog
-            </Link>
-            <Link 
-              to="/quiz" 
-              onClick={() => setIsMobileMenuOpen(false)} 
-              className={`block px-4 py-2 transition-colors hover:bg-gray-50 ${location.pathname === '/quiz' ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600'}`}
-            >
-              Quiz de Maturidade Digital
-            </Link>
-            <button 
-              onClick={() => scrollToSection('services')} 
-              className="block w-full text-left px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors"
-            >
-              Serviços
-            </button>
-            <button 
-              onClick={() => scrollToSection('about')} 
-              className="block w-full text-left px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors"
-            >
-              Sobre
-            </button>
-            <button 
-              onClick={() => scrollToSection('contact')} 
-              className="block w-full text-left px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors"
-            >
-              Contato
-            </button>
-          </div>
-        )}
+          {/* Mobile Menu */}
+          {isMobileMenuOpen && (
+            <div className="md:hidden bg-white border-t border-gray-100 py-4 space-y-4">
+              <Link 
+                to="/" 
+                onClick={() => setIsMobileMenuOpen(false)} 
+                className={`block px-4 py-2 transition-colors hover:bg-gray-50 ${location.pathname === '/' ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600'}`}
+              >
+                Início
+              </Link>
+              <Link 
+                to="/servicos" 
+                onClick={() => setIsMobileMenuOpen(false)} 
+                className={`block px-4 py-2 transition-colors hover:bg-gray-50 ${location.pathname === '/servicos' ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600'}`}
+              >
+                Serviços
+              </Link>
+              <Link 
+                to="/blog" 
+                onClick={() => setIsMobileMenuOpen(false)} 
+                className={`block px-4 py-2 transition-colors hover:bg-gray-50 ${location.pathname === '/blog' ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600'}`}
+              >
+                Blog
+              </Link>
+              <Link 
+                to="/quiz" 
+                onClick={() => setIsMobileMenuOpen(false)} 
+                className={`block px-4 py-2 transition-colors hover:bg-gray-50 ${location.pathname === '/quiz' ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600'}`}
+              >
+                Quiz de Maturidade Digital
+              </Link>
+              <Link 
+                to="/sobre" 
+                onClick={() => setIsMobileMenuOpen(false)} 
+                className={`block px-4 py-2 transition-colors hover:bg-gray-50 ${location.pathname === '/sobre' ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600'}`}
+              >
+                Sobre
+              </Link>
+              <Link 
+                to="/contato" 
+                onClick={() => setIsMobileMenuOpen(false)} 
+                className={`block px-4 py-2 transition-colors hover:bg-gray-50 ${location.pathname === '/contato' ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600'}`}
+              >
+                Contato
+              </Link>
+            </div>
+          )}
       </div>
     </nav>
   );
