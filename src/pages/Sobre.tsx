@@ -8,8 +8,8 @@ const Sobre = () => {
   return (
     <>
       <Helmet>
-        <title>Sobre IAC Marketing | Especialistas em Marketing Digital SP</title>
-        <meta name="description" content="Agência de marketing digital com 200+ sites criados, atuação em 11 países e metodologia de entrega em 24h. Conheça nossa história e equipe." />
+        <title>Sobre a IAC Marketing | Quem Somos e Nossa Missão</title>
+        <meta name="description" content="Saiba mais sobre a IAC Marketing: especialistas em automação de atendimento, criação de sites e marketing digital para pequenas empresas." />
         <meta name="keywords" content="iac marketing, agência marketing digital são paulo, sobre iac marketing, marketing digital" />
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content="Sobre IAC Marketing | Agência Digital São Paulo" />

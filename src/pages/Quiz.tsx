@@ -444,8 +444,8 @@ const Quiz = () => {
   return (
     <>
       <Helmet>
-        <title>Quiz: Qual Solução de Marketing Digital Ideal para Você?</title>
-        <meta name="description" content="Responda 5 perguntas e descubra a combinação perfeita de site, SEO e Google Ads para alavancar seu negócio." />
+        <title>Quiz de Diagnóstico | Descubra Como Automatizar Seu Negócio</title>
+        <meta name="description" content="Responda ao quiz gratuito e descubra como a automação de atendimento e marketing pode ajudar sua empresa a vender mais." />
         <meta name="keywords" content="quiz diagnóstico marketing, automação negócio, quiz marketing digital, diagnóstico empresa, potencial automação" />
         <meta property="og:title" content="Quiz de Maturidade Digital - IAC Marketing" />
         <meta property="og:description" content="Descubra em que nível está a presença digital do seu negócio com nosso quiz gratuito." />
