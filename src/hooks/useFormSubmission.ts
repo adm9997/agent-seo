@@ -36,7 +36,7 @@ export const useFormSubmission = () => {
 
 _Enviado pelo formulário do site IAC Marketing_
     `;
-    const whatsappUrl = `https://wa.me/5547997194857?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/5511952137004?text=${encodeURIComponent(message)}`;
     
     // Delay redirect to show toast
     setTimeout(() => {
@@ -47,7 +47,7 @@ _Enviado pelo formulário do site IAC Marketing_
   const handleWhatsAppRedirect = (callback?: () => void) => {
     if (isFormSubmitted) {
       // Se o formulário foi enviado, redireciona para o WhatsApp
-      const whatsappUrl = `https://wa.me/5547997194857?text=Olá%20gostaria%20de%20colocar%20meu%20site%20no%20ar%20com%20a%20IAC%20Marketing%20Digital`;
+      const whatsappUrl = `https://wa.me/5511952137004?text=${encodeURIComponent('ola tudo bem')}`;
       window.open(whatsappUrl, '_blank');
     } else {
       // Se não foi enviado, abre o modal
