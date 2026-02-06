@@ -6,20 +6,16 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Send, Zap } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
-import { useFormSubmissionContext } from '../contexts/FormSubmissionContext';
+
 const ContactForm = () => {
-  const {
-    toast
-  } = useToast();
-  const {
-    markFormAsSubmitted
-  } = useFormSubmissionContext();
+  const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
     message: ''
   });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -35,32 +31,9 @@ const ContactForm = () => {
 
     // Success message
     toast({
-      title: "Perfeito! 🚀",
-      description: "Redirecionando para o WhatsApp para finalizarmos seu projeto..."
+      title: "Mensagem enviada! 🚀",
+      description: "Recebemos seus dados. Entraremos em contato em breve!"
     });
-
-    // Mark form as submitted
-    markFormAsSubmitted();
-
-    // WhatsApp integration with correct number
-    const message = `
-🚀 *QUERO MEU SITE EM 1 DIA - IAC Marketing*
-
-👤 *Nome:* ${formData.name}
-📧 *Email:* ${formData.email}
-📱 *Telefone:* ${formData.phone}
-💬 *Sobre o Projeto:* ${formData.message}
-
-*Quero garantir meu site profissional entregue hoje mesmo!*
-
-_Enviado pelo site IAC Marketing_
-    `;
-    const whatsappUrl = `https://wa.me/5547997194857?text=${encodeURIComponent(message)}`;
-
-    // Delay redirect to WhatsApp to show toast
-    setTimeout(() => {
-      window.open(whatsappUrl, '_blank');
-    }, 1500);
 
     // Reset form
     setFormData({
@@ -70,9 +43,79 @@ _Enviado pelo site IAC Marketing_
       message: ''
     });
   };
-  return <Card className="border-0 shadow-2xl w-full">
-      
-      
-    </Card>;
+
+  return (
+    <Card className="border-0 shadow-2xl w-full">
+      <CardHeader className="bg-gradient-to-r from-blue-600 to-blue-800 text-white rounded-t-lg">
+        <CardTitle className="flex items-center space-x-2">
+          <Zap className="w-6 h-6" />
+          <span>Solicite Sua Proposta</span>
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="p-6">
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <Label htmlFor="name" className="text-gray-700 font-semibold">Nome Completo *</Label>
+            <Input
+              id="name"
+              type="text"
+              value={formData.name}
+              onChange={e => setFormData(prev => ({ ...prev, name: e.target.value }))}
+              placeholder="Seu nome completo"
+              className="mt-2 border-gray-300 focus:border-blue-500"
+              required
+            />
+          </div>
+
+          <div>
+            <Label htmlFor="email" className="text-gray-700 font-semibold">Email *</Label>
+            <Input
+              id="email"
+              type="email"
+              value={formData.email}
+              onChange={e => setFormData(prev => ({ ...prev, email: e.target.value }))}
+              placeholder="seu@email.com"
+              className="mt-2 border-gray-300 focus:border-blue-500"
+              required
+            />
+          </div>
+
+          <div>
+            <Label htmlFor="phone" className="text-gray-700 font-semibold">Telefone *</Label>
+            <Input
+              id="phone"
+              type="tel"
+              value={formData.phone}
+              onChange={e => setFormData(prev => ({ ...prev, phone: e.target.value }))}
+              placeholder="+55 (47) 99719-4857"
+              className="mt-2 border-gray-300 focus:border-blue-500"
+              required
+            />
+          </div>
+
+          <div>
+            <Label htmlFor="message" className="text-gray-700 font-semibold">Sobre o Projeto</Label>
+            <Textarea
+              id="message"
+              value={formData.message}
+              onChange={e => setFormData(prev => ({ ...prev, message: e.target.value }))}
+              placeholder="Descreva brevemente seu projeto..."
+              className="mt-2 border-gray-300 focus:border-blue-500"
+              rows={4}
+            />
+          </div>
+
+          <Button
+            type="submit"
+            className="w-full bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white py-3 font-semibold"
+          >
+            <Send className="mr-2 w-4 h-4" />
+            Enviar Mensagem
+          </Button>
+        </form>
+      </CardContent>
+    </Card>
+  );
 };
+
 export default ContactForm;

@@ -1,12 +1,12 @@
-import React, { useState, lazy, Suspense, useEffect } from 'react';
+import React, { useState, lazy, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 // Importar apenas ícones necessários para reduzir bundle
-import { ArrowRight, Clock, CheckCircle, Zap, TrendingUp, Globe, Star, MapPin, Users, Target, Award, Menu, X, MessageCircle, PenTool, Instagram } from 'lucide-react';
-import { useFormSubmissionContext } from '../contexts/FormSubmissionContext';
+import { ArrowRight, Clock, CheckCircle, Zap, TrendingUp, Globe, Star, MapPin, Users, Target, Award, Menu, X, PenTool, Instagram } from 'lucide-react';
+
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import LazySection from '../components/LazySection';
 import PerformanceMonitor from '../components/PerformanceMonitor';
@@ -18,15 +18,8 @@ import { getLCP, getFID, getCLS } from '../utils/webVitals';
 
 // Lazy loading para componentes não-críticos
 const ContactForm = lazy(() => import('../components/ContactForm'));
-const WhatsAppModal = lazy(() => import('../components/WhatsAppModal'));
 const Index = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const {
-    handleWhatsAppRedirect,
-    isModalOpen,
-    closeModal,
-    handleModalSubmit
-  } = useFormSubmissionContext();
   const isMobile = useMediaQuery('(max-width: 768px)');
 
   // Register Service Worker and Performance optimizations
@@ -73,14 +66,12 @@ const Index = () => {
     }
   }, []);
   const scrollToContact = () => {
-    handleWhatsAppRedirect(() => {
-      const contactSection = document.getElementById('contact');
-      if (contactSection) {
-        contactSection.scrollIntoView({
-          behavior: 'smooth'
-        });
-      }
-    });
+    const contactSection = document.getElementById('contact');
+    if (contactSection) {
+      contactSection.scrollIntoView({
+        behavior: 'smooth'
+      });
+    }
     setIsMobileMenuOpen(false);
   };
   const toggleMobileMenu = () => {
@@ -135,7 +126,7 @@ const Index = () => {
               <a href="#about" className="text-gray-700 hover:text-blue-600 transition-colors">Sobre</a>
               <a href="#contact" className="text-gray-700 hover:text-blue-600 transition-colors">Contato</a>
               <Button onClick={scrollToContact} className="bg-blue-600 hover:bg-blue-700 text-sm lg:text-base">
-                Site no Ar Hoje
+                Solicitar Proposta
               </Button>
             </div>
 
@@ -154,7 +145,7 @@ const Index = () => {
               <a href="#contact" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Contato</a>
               <div className="px-4">
                 <Button onClick={scrollToContact} className="w-full bg-blue-600 hover:bg-blue-700">
-                  Site no Ar Hoje
+                  Solicitar Proposta
                 </Button>
               </div>
             </div>}
@@ -187,10 +178,7 @@ const Index = () => {
               </div>
               
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start px-2 sm:px-4 lg:px-0">
-                <Button onClick={() => {
-                const message = encodeURIComponent(`Olá! Quero criar meu site profissional com a IAC Marketing. Podem me ajudar?`);
-                window.open(`https://wa.me/5547997194857?text=${message}`, '_blank');
-              }} size="lg" className="bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white px-6 sm:px-8 py-4 sm:py-5 rounded-lg group w-full sm:w-auto text-sm sm:text-base">
+                <Button onClick={scrollToContact} size="lg" className="bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white px-6 sm:px-8 py-4 sm:py-5 rounded-lg group w-full sm:w-auto text-sm sm:text-base">
                   Quero Meu Site em 24h
                   <ArrowRight className="ml-2 w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
@@ -289,7 +277,7 @@ const Index = () => {
                 <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-3 sm:mb-4">Feito para Vender</h3>
                 <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
                   Cada elemento do seu site é pensado para gerar resultados: 
-                  botões de ação, integração com WhatsApp e estrutura que converte.
+                  botões de ação, formulários de contato e estrutura que converte.
                 </p>
               </CardContent>
             </Card>
@@ -317,10 +305,7 @@ const Index = () => {
                 com design exclusivo e pronto para vender — <strong>tudo em até 24 horas</strong>.
               </p>
               <div className="flex justify-center px-2 sm:px-0">
-                <Button onClick={() => {
-                const message = encodeURIComponent(`Olá! Quero criar meu site profissional com a IAC Marketing. Podem me ajudar?`);
-                window.open(`https://wa.me/5547997194857?text=${message}`, '_blank');
-              }} size="lg" className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-6 sm:px-8 py-4 sm:py-5 w-full sm:w-auto text-sm sm:text-base">
+                <Button onClick={scrollToContact} size="lg" className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-6 sm:px-8 py-4 sm:py-5 w-full sm:w-auto text-sm sm:text-base">
                   Quero Meu Site Hoje
                 </Button>
               </div>
@@ -675,8 +660,8 @@ const Index = () => {
                 <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-3 sm:mb-4">O site fica realmente pronto para uso em 1 dia?</h3>
                 <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
                   Sim! Em 24 horas seu site estará completamente funcional, com design responsivo, conteúdo inserido, 
-                  otimizado para buscas e pronto para receber visitantes. Incluímos formulários de contato,
-                  integração com WhatsApp e todas as funcionalidades essenciais para seu negócio começar a converter 
+                  otimizado para buscas e pronto para receber visitantes. Incluímos formulários de contato
+                  e todas as funcionalidades essenciais para seu negócio começar a converter
                   imediatamente. Após a entrega, oferecemos suporte contínuo para ajustes e melhorias.
                 </p>
               </CardContent>
@@ -710,7 +695,7 @@ const Index = () => {
               <CardContent className="p-6 sm:p-8 md:p-10">
                 <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-3 sm:mb-4">Como funciona o processo de criação do site?</h3>
                 <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-                  O processo é simples e ágil: (1) Briefing inicial via WhatsApp onde coletamos suas necessidades e 
+                  O processo é simples e ágil: (1) Briefing inicial onde coletamos suas necessidades e 
                   referências em 30 minutos; (2) Nossa equipe desenvolve o site utilizando nossa metodologia exclusiva; 
                   (3) Revisão e aprovação final; (4) Site publicado e funcionando. Durante todo o processo, você recebe 
                   atualizações regulares e pode sugerir ajustes. A comunicação é transparente e eficiente.
@@ -722,7 +707,7 @@ const Index = () => {
               <CardContent className="p-6 sm:p-8 md:p-10">
                 <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-3 sm:mb-4">Que tipo de suporte oferecem após a entrega?</h3>
                 <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-                  Oferecemos suporte técnico completo via WhatsApp, incluindo ajustes de conteúdo, otimizações de 
+                  Oferecemos suporte técnico completo, incluindo ajustes de conteúdo, otimizações de 
                   performance e orientações sobre marketing digital. Também disponibilizamos consultoria contínua 
                   para maximizar os resultados do seu site. Nosso compromisso vai além da entrega: queremos que 
                   seu negócio cresça e estamos aqui para apoiar esse crescimento com estratégias eficazes.
@@ -783,7 +768,7 @@ const Index = () => {
             <div className="text-center sm:text-left">
               <h4 className="font-bold mb-4 sm:mb-6 text-base sm:text-lg">Contato</h4>
               <ul className="space-y-2 sm:space-y-3 text-gray-400 text-sm sm:text-base">
-                <li>WhatsApp: +55 47 99719-4857</li>
+                <li>Telefone: +55 47 99719-4857</li>
                 <li>Entrega em 24h</li>
                 <li>Atendimento Internacional</li>
                 <li>Suporte Completo</li>
@@ -798,10 +783,6 @@ const Index = () => {
       </footer>
 
 
-      {/* WhatsApp Modal */}
-      <Suspense fallback={null}>
-        <WhatsAppModal isOpen={isModalOpen} onClose={closeModal} onSubmit={handleModalSubmit} />
-      </Suspense>
     </div>;
 };
 export default Index;

@@ -45,11 +45,8 @@ const LeadCaptureForm: React.FC<LeadCaptureFormProps> = ({
 
 ✅ Lead qualificado e pronto para atendimento!`;
 
-      // Send to WhatsApp (fallback method)
-      const whatsappURL = `https://wa.me/5547997194857?text=${encodeURIComponent(message)}`;
-
-      // Open WhatsApp in new tab
-      window.open(whatsappURL, '_blank');
+      // Success feedback
+      alert('✅ Seus dados foram enviados! Em breve entraremos em contato.');
 
       // Reset form
       setFormData({

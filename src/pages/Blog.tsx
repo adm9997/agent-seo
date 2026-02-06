@@ -28,7 +28,7 @@ const Blog = () => {
   const postsPerPage = 6;
 
   const scrollToContact = () => {
-    window.open('https://wa.me/5547997194857?text=Olá%20gostaria%20de%20colocar%20meu%20site%20no%20ar%20com%20a%20IAC%20Marketing%20Digital', '_blank');
+    window.location.href = '/contato';
   };
 
   const handleReadMore = (slug: string) => {
@@ -149,13 +149,13 @@ const Blog = () => {
                 <Link to="/#about" className="text-gray-700 hover:text-blue-600 transition-colors">Sobre</Link>
                 <Link to="/#contact" className="text-gray-700 hover:text-blue-600 transition-colors">Contato</Link>
                 <Button onClick={scrollToContact} className="bg-blue-600 hover:bg-blue-700">
-                  Site no Ar Hoje
+                  Solicitar Proposta
                 </Button>
               </div>
 
               <div className="md:hidden">
                 <Button onClick={scrollToContact} size="sm" className="bg-blue-600 hover:bg-blue-700">
-                  Fale Comigo!
+                  Fale Conosco!
                 </Button>
               </div>
             </div>
@@ -214,9 +214,9 @@ const Blog = () => {
                 </p>
                 <div className="space-y-4 mb-8">
                   <div className="flex items-start space-x-3">
-                    <CheckCircle className="w-6 h-6 text-green-600 mt-1" />
+                     <CheckCircle className="w-6 h-6 text-green-600 mt-1" />
                     <div>
-                      <h3 className="font-bold text-gray-900">Automação no WhatsApp</h3>
+                      <h3 className="font-bold text-gray-900">Estratégias de Comunicação</h3>
                       <p className="text-gray-600">Estratégias que funcionam no cenário atual do marketing digital</p>
                     </div>
                   </div>
@@ -236,8 +236,8 @@ const Blog = () => {
                   </div>
                 </div>
                 <Button onClick={scrollToContact} className="bg-blue-600 hover:bg-blue-700">
-                  Fale Comigo no WhatsApp!
-                  <MessageCircle className="ml-2 w-5 h-5" />
+                  Fale com Nossa Equipe
+                  <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </div>
               
@@ -365,11 +365,11 @@ const Blog = () => {
               <div className="bg-gradient-to-r from-blue-600 to-blue-800 rounded-2xl p-8 text-white">
                 <h3 className="text-2xl font-bold mb-4">Quer Colocar Seu Site no Ar em 24h?</h3>
                 <p className="text-xl mb-6 text-blue-100">
-                  Fale comigo no WhatsApp e receba uma proposta personalizada para seu negócio!
+                  Solicite uma proposta personalizada para seu negócio!
                 </p>
                 <Button onClick={scrollToContact} size="lg" className="bg-white text-blue-600 hover:bg-gray-100 font-bold px-8 py-4">
-                  Fale Comigo Agora!
-                  <MessageCircle className="ml-2 w-5 h-5" />
+                  Solicitar Proposta
+                  <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </div>
             </div>
@@ -532,11 +532,11 @@ const Blog = () => {
                 <div className="bg-gradient-to-r from-orange-400 to-orange-600 rounded-2xl p-8 text-white">
                   <h3 className="text-2xl font-bold mb-4">Quer Colocar Seu Site no Ar em 24h?</h3>
                   <p className="text-xl mb-6 text-orange-100">
-                    Fale comigo no WhatsApp e vamos conversar sobre seu projeto!
+                    Solicite uma proposta e vamos conversar sobre seu projeto!
                   </p>
                   <Button onClick={scrollToContact} size="lg" className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-8 py-4">
-                    Fale Comigo!
-                    <MessageCircle className="ml-2 w-5 h-5" />
+                    Solicitar Proposta
+                    <ArrowRight className="ml-2 w-5 h-5" />
                   </Button>
                 </div>
               </div>
@@ -581,11 +581,11 @@ const Blog = () => {
                           <div className="my-8 p-6 bg-gradient-to-r from-blue-600 to-blue-800 rounded-2xl text-white text-center">
                             <h3 className="text-xl font-bold mb-3">Quer Colocar Seu Site no Ar em 24h?</h3>
                             <p className="mb-4 text-blue-100">
-                              Fale comigo no WhatsApp e receba uma proposta personalizada!
+                              Solicite uma proposta personalizada!
                             </p>
                             <Button onClick={scrollToContact} className="bg-white text-blue-600 hover:bg-gray-100">
-                              Fale Comigo!
-                              <MessageCircle className="ml-2 w-4 h-4" />
+                              Solicitar Proposta
+                              <ArrowRight className="ml-2 w-4 h-4" />
                             </Button>
                           </div>
                         )}

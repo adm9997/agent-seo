@@ -336,7 +336,7 @@ const Quiz = () => {
 
                     <div style={{ display: 'flex', flexDirection: 'column', textAlign: 'left' }}>
                       <label style={{ marginBottom: '5px', color: '#333', fontWeight: '500' }}>
-                        WhatsApp
+                        Telefone
                       </label>
                       <input
                         type="tel"

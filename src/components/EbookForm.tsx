@@ -69,13 +69,6 @@ const EbookForm: React.FC<EbookFormProps> = ({
         description: "Ebook enviado para seu email. Verifique sua caixa de entrada.",
       });
 
-      // Opcional: Redirecionar para WhatsApp
-      const whatsappMessage = `Olá! Acabei de baixar o ebook sobre identidade digital. Gostaria de saber mais sobre os serviços da IAC Marketing.`;
-      const whatsappUrl = `https://wa.me/5547997194857?text=${encodeURIComponent(whatsappMessage)}`;
-      
-      setTimeout(() => {
-        window.open(whatsappUrl, '_blank');
-      }, 3000);
 
     } catch (error) {
       toast({
@@ -97,10 +90,10 @@ const EbookForm: React.FC<EbookFormProps> = ({
           </div>
           <h3 className="text-xl font-bold text-green-800 mb-2">Ebook Enviado!</h3>
           <p className="text-green-700 mb-4">
-            Verifique seu email. O ebook foi enviado e em breve você será redirecionado para nosso WhatsApp.
+            Verifique seu email. O ebook foi enviado com sucesso!
           </p>
           <p className="text-sm text-green-600">
-            Dúvidas? Fale conosco no WhatsApp: (47) 99719-4857
+            Dúvidas? Entre em contato: (47) 99719-4857
           </p>
         </CardContent>
       </Card>
@@ -136,7 +129,7 @@ const EbookForm: React.FC<EbookFormProps> = ({
             <Input
               type="tel"
               name="phone"
-              placeholder="Seu telefone/WhatsApp *"
+              placeholder="Seu telefone *"
               value={formData.phone}
               onChange={handleChange}
               required
