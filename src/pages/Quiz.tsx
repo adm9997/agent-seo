@@ -87,12 +87,12 @@ const Quiz = () => {
     },
     {
       id: 6,
-      question: "6. SEO orgânico?",
+      question: "6. Presença no Google?",
       options: [
-        { text: "❌ Não aplicamos SEO", value: 0 },
-        { text: "🤔 SEO básico, pouco conhecimento", value: 1 },
-        { text: "📈 SEO implementado em algumas páginas", value: 2 },
-        { text: "🚀 Estratégia SEO completa e otimizada", value: 3 }
+        { text: "❌ Não aparecemos nas buscas", value: 0 },
+        { text: "🤔 Aparecemos só pelo nome", value: 1 },
+        { text: "📈 Temos Google Meu Negócio ativo", value: 2 },
+        { text: "🚀 Aparecemos bem em buscas locais", value: 3 }
       ]
     }
   ];
@@ -444,9 +444,9 @@ const Quiz = () => {
   return (
     <>
       <Helmet>
-        <title>Quiz de Diagnóstico | Descubra Como Automatizar Seu Negócio</title>
-        <meta name="description" content="Responda ao quiz gratuito e descubra como a automação de atendimento e marketing pode ajudar sua empresa a vender mais." />
-        <meta name="keywords" content="quiz diagnóstico marketing, automação negócio, quiz marketing digital, diagnóstico empresa, potencial automação" />
+        <title>Quiz de Maturidade Digital | Descubra o Nível do Seu Negócio</title>
+        <meta name="description" content="Responda ao quiz gratuito e descubra como melhorar a presença digital do seu negócio para vender mais." />
+        <meta name="keywords" content="quiz diagnóstico marketing, maturidade digital, quiz marketing digital, diagnóstico empresa, presença digital" />
         <meta property="og:title" content="Quiz de Maturidade Digital - IAC Marketing" />
         <meta property="og:description" content="Descubra em que nível está a presença digital do seu negócio com nosso quiz gratuito." />
         <meta property="og:type" content="website" />

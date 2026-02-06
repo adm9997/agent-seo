@@ -36,7 +36,7 @@ const FloatingChatButton = () => {
           interface: {
             initialMessages: [
               'Olá! Eu sou o Alex, seu assistente virtual. 👋',
-              'Posso ajudar você a colocar seu site no ar em até 24h ou criar um agente de IA para gerar leads. Como posso te ajudar hoje?',
+              'Posso ajudar você a colocar seu site no ar em até 24h ou tirar dúvidas sobre nossos serviços. Como posso te ajudar hoje?',
             ],
           },
         });

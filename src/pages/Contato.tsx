@@ -10,11 +10,11 @@ const Contato = () => {
     <>
       <Helmet>
         <title>Contato IAC Marketing | Fale Conosco Agora</title>
-        <meta name="description" content="Entre em contato com a IAC Marketing Digital. Atendimento via WhatsApp, telefone e email. Solicite sua proposta personalizada de marketing digital." />
-        <meta name="keywords" content="contato iac marketing, falar com iac marketing, whatsapp marketing digital, proposta marketing digital" />
+        <meta name="description" content="Entre em contato com a IAC Marketing Digital. Atendimento via WhatsApp, telefone e email. Solicite sua proposta personalizada para criação de sites e marketing digital." />
+        <meta name="keywords" content="contato iac marketing, falar com iac marketing, whatsapp marketing digital, proposta criação de site" />
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content="Contato IAC Marketing | Fale Conosco Agora" />
-        <meta property="og:description" content="Entre em contato com a IAC Marketing Digital. Atendimento via WhatsApp, telefone e email. Solicite sua proposta personalizada de marketing digital." />
+        <meta property="og:description" content="Entre em contato com a IAC Marketing Digital. Atendimento via WhatsApp, telefone e email. Solicite sua proposta personalizada." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://iacmarketing.digital/contato" />
         <link rel="canonical" href="https://iacmarketing.digital/contato" />
@@ -27,13 +27,7 @@ const Contato = () => {
               "name": "IAC Marketing Digital",
               "url": "https://iacmarketing.digital/",
               "telephone": "+5547997194857",
-              "email": "contato@iacmarketing.digital",
-              "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "São Paulo",
-                "addressRegion": "SP",
-                "addressCountry": "BR"
-              }
+              "email": "contato@iacmarketing.digital"
             }
           }`}
         </script>
@@ -52,7 +46,7 @@ const Contato = () => {
                 canais abaixo e receba uma proposta personalizada para seu negócio. Nossa equipe especializada 
                 está disponível para esclarecer suas dúvidas e desenvolver estratégias de marketing digital 
                 que gerem resultados reais. Seja para criar um site profissional em 24 horas, implementar 
-                campanhas de SEO ou Google Ads, estamos aqui para ajudar seu negócio a crescer online.
+                Campanhas de tráfego pago ou produção de conteúdo, estamos aqui para ajudar seu negócio a crescer online.
               </p>
             </div>
           </div>
@@ -201,11 +195,11 @@ const Contato = () => {
                   <div className="bg-blue-100 w-16 h-16 rounded-xl flex items-center justify-center mb-6 mx-auto">
                     <MapPin className="w-8 h-8 text-blue-600" />
                   </div>
-                  <h3 className="text-xl font-bold mb-4">São Paulo - SP</h3>
+                  <h3 className="text-xl font-bold mb-4">Brasil</h3>
                   <p className="text-gray-600">
-                    Atendimento digital para toda<br />
-                    a região metropolitana e<br />
-                    interior de São Paulo
+                    Atendimento digital para<br />
+                    empresas de todo o Brasil<br />
+                    com agilidade e qualidade
                   </p>
                 </CardContent>
               </Card>

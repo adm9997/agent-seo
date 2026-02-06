@@ -13,8 +13,8 @@ import PerformanceMonitor from '../components/PerformanceMonitor';
 import CriticalCSS from '../components/CriticalCSS';
 import { preloadResource, prefetchResource, reportWebVitals } from '../utils/performance';
 import { getLCP, getFID, getCLS } from '../utils/webVitals';
-import LeadCaptureForm from '../components/LeadCaptureForm';
-import EbookButton from '../components/EbookButton';
+
+
 
 // Lazy loading para componentes não-críticos
 const ContactForm = lazy(() => import('../components/ContactForm'));
@@ -87,34 +87,32 @@ const Index = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
   return <div className="min-h-screen bg-white overflow-x-hidden">
-      {/* SEO Meta Tags */}
+      {/* Meta Tags */}
       <Helmet>
-        <title>Agente IA WhatsApp | Automação de Atendimento e Vendas – IAC Marketing</title>
-        <meta name="description" content="Automatize o atendimento da sua empresa via WhatsApp com Inteligência Artificial. Gere leads, aumente vendas e economize até R$30.000/ano. Peça uma demonstração gratuita." />
+        <title>Criação de Sites Profissionais em 24h | IAC Marketing Digital</title>
+        <meta name="description" content="Sites profissionais prontos em até 24 horas. Modernos, rápidos e focados em conversão. Mais de 200 sites entregues. Fale conosco pelo WhatsApp." />
         <link rel="canonical" href="https://iacmarketing.digital/" />
         
         {/* Keywords */}
-        <meta name="keywords" content="agente ia whatsapp, automação whatsapp, ia para atendimento, ia para vendas, economia com inteligência artificial, funcionário digital ia, marketing digital, pequenas empresas" />
+        <meta name="keywords" content="criação de sites, site profissional, site em 24 horas, criar site para empresa, site para negócio, marketing digital, tráfego pago, google ads" />
         
         {/* Open Graph Tags */}
-        <meta property="og:title" content="Agente IA WhatsApp | Automação de Atendimento e Vendas – IAC Marketing" />
-        <meta property="og:description" content="Automatize o atendimento da sua empresa via WhatsApp com Inteligência Artificial. Gere leads, aumente vendas e economize até R$30.000/ano." />
+        <meta property="og:title" content="Criação de Sites Profissionais em 24h | IAC Marketing Digital" />
+        <meta property="og:description" content="Sites profissionais prontos em até 24 horas. Modernos, rápidos e focados em conversão. Mais de 200 sites entregues." />
         <meta property="og:url" content="https://iacmarketing.digital/" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
         
         {/* Twitter Card Tags */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Agente IA WhatsApp - Economize no mínimo R$ 30.396/ano | IAC Marketing" />
-        <meta name="twitter:description" content="A IAC Marketing implementa seu Agente IA em 72 horas. Economia mínima de R$ 30.396/ano. Solução pronta para usar." />
+        <meta name="twitter:title" content="Sites Profissionais em 24h | IAC Marketing Digital" />
+        <meta name="twitter:description" content="Seu site profissional pronto em até 24 horas. Modernos, rápidos e focados em conversão. Fale conosco!" />
         <meta name="twitter:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
         
-        {/* Additional SEO Tags */}
+        {/* Additional Tags */}
         <meta name="robots" content="index, follow" />
         <meta name="author" content="IAC Marketing" />
         <meta name="language" content="pt-BR" />
-        <meta name="geo.region" content="BR-SP" />
-        <meta name="geo.placename" content="São Paulo" />
       </Helmet>
       
       <CriticalCSS />
@@ -180,23 +178,22 @@ const Index = () => {
                 </div>
                 
                 <h1 className="font-bold text-gray-900 leading-tight px-2 sm:px-4 lg:px-0">
-                  <span className="block text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl mb-3 sm:mb-4 md:mb-5">Marketing Digital em São{'\u00A0'}Paulo<br />SEO | Google Ads</span>
+                  <span className="block text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl mb-3 sm:mb-4 md:mb-5">Seu Site Profissional<br />Pronto em Até 24 Horas</span>
                   <span className="text-blue-600 block text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl">
-                    Sites em 24h | SEO | Google Ads
+                    Moderno, Rápido e Focado em Resultados
                   </span>
                 </h1>
                 
               </div>
               
-              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start px-2 sm:px-4 lg:px-0" id="agente-ia-cotacao">
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start px-2 sm:px-4 lg:px-0">
                 <Button onClick={() => {
-                const message = encodeURIComponent(`Olá! Vi sobre o Agente IA da IAC Marketing. Meu nome é [NOME], da empresa [EMPRESA]. Gostaria de receber uma cotação personalizada!`);
+                const message = encodeURIComponent(`Olá! Quero criar meu site profissional com a IAC Marketing. Podem me ajudar?`);
                 window.open(`https://wa.me/5547997194857?text=${message}`, '_blank');
               }} size="lg" className="bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white px-6 sm:px-8 py-4 sm:py-5 rounded-lg group w-full sm:w-auto text-sm sm:text-base">
-                  Quero Meu Agente IA Hoje
+                  Quero Meu Site em 24h
                   <ArrowRight className="ml-2 w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
-                <EbookButton size="lg" buttonText="📥 Download Imediato" className="w-full sm:w-auto px-6 sm:px-8 py-4 sm:py-5 text-sm sm:text-base" />
               </div>
 
               <div className="flex items-center justify-center lg:justify-start space-x-6 sm:space-x-8 md:space-x-12 pt-4 sm:pt-6">
@@ -256,31 +253,30 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Diferencial Section - Agente IA */}
+      {/* Diferencial Section - Por que criar seu site conosco */}
       <section id="diferencial" className="py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="w-full max-w-7xl mx-auto" id="funcionario-digital-ia">
+        <div className="w-full max-w-7xl mx-auto">
           <div className="text-center mb-12 sm:mb-16 md:mb-20">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 sm:mb-6 px-2 sm:px-0">
-              <span className="text-blue-600">Integração com WhatsApp, Instagram e Chatbot</span>
+              <span className="text-blue-600">Por Que Criar Seu Site com a IAC?</span>
             </h2>
             <p className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed px-4 sm:px-6 lg:px-0">
-              <a href="#automacao-whatsapp" className="text-blue-600 hover:text-blue-700">Automação completa de WhatsApp</a> com 
-              <a href="#ia-para-vendas" className="text-blue-600 hover:text-blue-700"> IA para vendas</a> e 
-              <a href="#ia-atendimento" className="text-blue-600 hover:text-blue-700"> IA para atendimento</a>. 
-              <strong> Economia mínima de R$ 30.396 por ano</strong> para restaurantes, petshops, delivery, clínicas e pequenas empresas.
+              Sites profissionais que geram resultados reais para o seu negócio. 
+              Design moderno, carregamento rápido e estrutura pensada para 
+              <strong> converter visitantes em clientes</strong> — tudo pronto em até 24 horas.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-12 sm:mb-16 md:mb-20 px-2 sm:px-0" id="automacao-whatsapp">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-12 sm:mb-16 md:mb-20 px-2 sm:px-0">
             <Card className="text-center hover:shadow-xl transition-shadow">
               <CardContent className="p-6 sm:p-8">
                 <div className="bg-blue-100 w-14 sm:w-16 md:w-20 h-14 sm:h-16 md:h-20 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
                   <Clock className="w-7 sm:w-8 md:w-10 h-7 sm:h-8 md:h-10 text-blue-600" />
                 </div>
-                <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-3 sm:mb-4">Atendimento Imediato e Humanizado 24/7</h3>
+                <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-3 sm:mb-4">Entrega em Até 24 Horas</h3>
                 <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
-                  Nosso <a href="#agente-ia-whatsapp" className="text-blue-600 hover:text-blue-700">Agente IA WhatsApp</a> atende 
-                  seus clientes 24 horas por dia via <a href="#automacao-whatsapp" className="text-blue-600 hover:text-blue-700">automação de WhatsApp</a>
+                  Metodologia exclusiva que permite criar seu site completo em tempo recorde, 
+                  sem comprometer a qualidade ou funcionalidade.
                 </p>
               </CardContent>
             </Card>
@@ -290,10 +286,10 @@ const Index = () => {
                 <div className="bg-green-100 w-14 sm:w-16 md:w-20 h-14 sm:h-16 md:h-20 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
                   <Zap className="w-7 sm:w-8 md:w-10 h-7 sm:h-8 md:h-10 text-green-600" />
                 </div>
-                <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-3 sm:mb-4" id="ia-vendas">Marcação de Reuniões Automática</h3>
+                <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-3 sm:mb-4">Feito para Vender</h3>
                 <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
-                  <a href="#funcionario-digital-ia" className="text-blue-600 hover:text-blue-700">Funcionário digital IA</a> que qualifica leads, 
-                  gera propostas e fecha vendas automaticamente com <a href="#economia-inteligencia-artificial" className="text-blue-600 hover:text-blue-700">economia garantida</a>
+                  Cada elemento do seu site é pensado para gerar resultados: 
+                  botões de ação, integração com WhatsApp e estrutura que converte.
                 </p>
               </CardContent>
             </Card>
@@ -303,29 +299,29 @@ const Index = () => {
                 <div className="bg-yellow-100 w-14 sm:w-16 md:w-20 h-14 sm:h-16 md:h-20 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
                   <CheckCircle className="w-7 sm:w-8 md:w-10 h-7 sm:h-8 md:h-10 text-yellow-600" />
                 </div>
-                <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-3 sm:mb-4" id="economia-inteligencia-artificial">Mais Conversões, Menos Custos</h3>
+                <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-3 sm:mb-4">Design Profissional e Responsivo</h3>
                 <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
-                  <a href="#agente-ia-cotacao" className="text-blue-600 hover:text-blue-700">Seu Agente IA</a> substitui funcionários 
-                  e gera economia mínima garantida de R$ 30.396 por ano!
+                  Seu site perfeito em qualquer tela — celular, tablet ou desktop. 
+                  Visual moderno que transmite credibilidade e confiança.
                 </p>
               </CardContent>
             </Card>
           </div>
 
-          {/* CTA Agente IA */}
+          {/* CTA Site */}
           <div className="w-full max-w-4xl mx-auto px-2 sm:px-4 lg:px-0">
-            <div className="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-2xl p-6 sm:p-8 md:p-10 text-center text-white" id="agente-ia-whatsapp">
-              <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-4 sm:mb-6 px-2 sm:px-0">🤖 Seu Agente Digital: Responde, Agenda e Vende</h3>
+            <div className="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-2xl p-6 sm:p-8 md:p-10 text-center text-white">
+              <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-4 sm:mb-6 px-2 sm:px-0">🚀 Seu Negócio Merece um Site Profissional</h3>
               <p className="text-sm sm:text-base md:text-lg mb-6 sm:mb-8 max-w-2xl mx-auto leading-relaxed px-2 sm:px-4 lg:px-0">
-                Implementamos seu <strong>funcionário digital IA</strong> em 72 horas. Automação completa de WhatsApp 
-                com IA para atendimento e vendas 24 horas por dia!
+                Pare de perder clientes por não ter presença online. Criamos seu site completo, 
+                com design exclusivo e pronto para vender — <strong>tudo em até 24 horas</strong>.
               </p>
               <div className="flex justify-center px-2 sm:px-0">
                 <Button onClick={() => {
-                const message = encodeURIComponent(`Olá! Vi sobre o Agente IA da IAC Marketing. Meu nome é [NOME], da empresa [EMPRESA]. Gostaria de receber uma cotação personalizada!`);
+                const message = encodeURIComponent(`Olá! Quero criar meu site profissional com a IAC Marketing. Podem me ajudar?`);
                 window.open(`https://wa.me/5547997194857?text=${message}`, '_blank');
               }} size="lg" className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-6 sm:px-8 py-4 sm:py-5 w-full sm:w-auto text-sm sm:text-base">
-                  Quero Meu Agente IA Hoje
+                  Quero Meu Site Hoje
                 </Button>
               </div>
             </div>
@@ -338,10 +334,10 @@ const Index = () => {
           <div className="container-responsive">
             <div className="text-center mb-12 sm:mb-16 px-4 lg:px-0">
               <h2 className="text-responsive-lg font-bold text-gray-900 mb-4 px-2 sm:px-0">
-                Soluções Completas de <span className="text-blue-600">Marketing Digital</span>
+                Serviços que <span className="text-blue-600">Potencializam Seu Site</span>
               </h2>
               <p className="text-base sm:text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto px-2 sm:px-0">
-                SEO local, Google Ads e redes sociais para restaurantes, petshops, delivery, clínicas e pequenas empresas
+                Além do site, oferecemos tudo que seu negócio precisa para atrair mais clientes e vender mais online
               </p>
             </div>
 
@@ -413,7 +409,7 @@ const Index = () => {
                   </p>
                   <div className="flex flex-wrap gap-2 sm:gap-4 text-xs sm:text-sm text-gray-500">
                     <span>• Design Responsivo</span>
-                    <span>• SEO On-Page</span>
+                    <span>• Alta Conversão</span>
                   </div>
                 </CardContent>
               </Card>
@@ -424,10 +420,10 @@ const Index = () => {
             <div className="container-responsive">
               <div className="text-center mb-12">
                 <h2 className="text-2xl font-bold text-gray-900 mb-4">
-                  Nossos <span className="text-blue-600">Serviços</span>
+                  Serviços que <span className="text-blue-600">Potencializam Seu Site</span>
                 </h2>
                 <p className="text-base text-gray-600">
-                  Soluções completas de marketing digital
+                  Tudo que seu negócio precisa para vender mais online
                 </p>
               </div>
 
@@ -486,7 +482,7 @@ const Index = () => {
             <div className="space-y-4 sm:space-y-6 order-1 lg:order-2 text-center lg:text-left px-2 sm:px-4 lg:px-0">
               <div>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 sm:mb-6">
-                  Expertise <span className="text-blue-600">Internacional em IA</span>
+                  Expertise <span className="text-blue-600">Internacional</span>
                 </h2>
                 <p className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-600 leading-relaxed mb-4 sm:mb-6">
                   "Desenvolvi uma metodologia única que permite entregar sites profissionais em apenas 1 dia, 
@@ -497,14 +493,14 @@ const Index = () => {
               <div className="space-y-3 sm:space-y-4 text-sm sm:text-base">
                 <p className="text-gray-700 leading-relaxed">
                   Com mais de 4 anos de experiência em marketing digital, atendo empresas no Brasil, Portugal, 
-                  Espanha e Estados Unidos. Minha especialidade é criar experiências digitais que convertem 
+                  Espanha e Estados Unidos. Minha especialidade é criar sites que convertem 
                   visitantes em clientes, sempre com foco em resultados rápidos e mensuráveis.
                 </p>
                 
                 <p className="text-gray-700 leading-relaxed">
                   O que me diferencia é a capacidade de entregar projetos completos em tempo recorde, 
                   mantendo alto padrão de qualidade. Cada site é desenvolvido com estratégia, design 
-                  responsivo e otimização para conversão.
+                  responsivo e estrutura pensada para conversão.
                 </p>
               </div>
 
@@ -654,10 +650,10 @@ const Index = () => {
         <div className="w-full max-w-7xl mx-auto">
           <div className="text-center mb-12 sm:mb-16 md:mb-20">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 sm:mb-6 px-2 sm:px-0">
-              Relatórios de Performance em <span className="text-blue-600">Tempo Real</span>
+              Perguntas <span className="text-blue-600">Frequentes</span>
             </h2>
             <p className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto px-4 sm:px-6 lg:px-0">
-              Tire suas dúvidas sobre nossos serviços de marketing digital e criação de sites
+              Tire suas dúvidas sobre nossos serviços de criação de sites e marketing digital
             </p>
           </div>
 
@@ -679,7 +675,7 @@ const Index = () => {
                 <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-3 sm:mb-4">O site fica realmente pronto para uso em 1 dia?</h3>
                 <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
                   Sim! Em 24 horas seu site estará completamente funcional, com design responsivo, conteúdo inserido, 
-                  otimização básica de SEO e pronto para receber visitantes. Incluímos formulários de contato, 
+                  otimizado para buscas e pronto para receber visitantes. Incluímos formulários de contato,
                   integração com WhatsApp e todas as funcionalidades essenciais para seu negócio começar a converter 
                   imediatamente. Após a entrega, oferecemos suporte contínuo para ajustes e melhorias.
                 </p>
@@ -796,19 +792,11 @@ const Index = () => {
           </div>
           
           <div className="border-t border-gray-800 mt-8 sm:mt-12 md:mt-16 pt-6 sm:pt-8 md:pt-10 text-center text-gray-400 text-xs sm:text-sm md:text-base">
-            <p>&copy; 2024 IAC Marketing. Todos os direitos reservados. Sites profissionais entregues em 1 dia.</p>
+            <p>&copy; 2025 IAC Marketing. Todos os direitos reservados. Sites profissionais entregues em 1 dia.</p>
           </div>
         </div>
       </footer>
 
-      {/* Lead Capture Form */}
-      <LazySection>
-        <div className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-white">
-          <div className="max-w-4xl mx-auto">
-            <LeadCaptureForm />
-          </div>
-        </div>
-      </LazySection>
 
       {/* WhatsApp Modal */}
       <Suspense fallback={null}>
