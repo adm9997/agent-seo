@@ -3,7 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import FloatingChatButton from "@/components/FloatingChatButton";
+
 import MobilePerformanceOptimizer from "@/components/MobilePerformanceOptimizer";
 
 import Index from "./pages/Index";
@@ -25,7 +25,7 @@ const App = () => (
       <MobilePerformanceOptimizer />
       <Toaster />
       <Sonner />
-      <FloatingChatButton />
+      
       
       <BrowserRouter>
         <Routes>
