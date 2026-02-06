@@ -12,8 +12,8 @@ const AgenteIA = () => {
   const [showContact, setShowContact] = useState(false);
 
   const scrollToContact = () => {
-    const message = encodeURIComponent(`Olá! Vi sobre o Agente IA da IAC Marketing. Gostaria de receber uma cotação personalizada para meu negócio!`);
-    window.open(`https://wa.me/5547997194857?text=${message}`, '_blank');
+    const message = encodeURIComponent('ola tudo bem');
+    window.open(`https://wa.me/5511952137004?text=${message}`, '_blank');
   };
 
   const scrollToForm = () => {

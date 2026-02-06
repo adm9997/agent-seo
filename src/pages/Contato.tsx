@@ -26,7 +26,7 @@ const Contato = () => {
               "@type": "Organization",
               "name": "IAC Marketing Digital",
               "url": "https://iacmarketing.digital/",
-              "telephone": "+5547997194857",
+              "telephone": "+5511952137004",
               "email": "contato@iacmarketing.digital"
             }
           }`}
@@ -83,10 +83,10 @@ const Contato = () => {
                             Atendimento rápido e direto. Receba sua proposta personalizada em minutos.
                           </p>
                           <a 
-                            href="tel:+5547997194857" 
+                            href="tel:+5511952137004" 
                             className="inline-flex items-center text-green-600 hover:text-green-700 font-semibold"
                           >
-                            +55 (47) 99719-4857
+                            +55 (11) 95213-7004
                             <ArrowRight className="ml-2 w-4 h-4" />
                           </a>
                         </div>
@@ -106,10 +106,10 @@ const Contato = () => {
                             Ligação direta para esclarecimentos e agendamentos.
                           </p>
                           <a 
-                            href="tel:+5547997194857" 
+                            href="tel:+5511952137004" 
                             className="inline-flex items-center text-blue-600 hover:text-blue-700 font-semibold"
                           >
-                            +55 (47) 99719-4857
+                            +55 (11) 95213-7004
                             <ArrowRight className="ml-2 w-4 h-4" />
                           </a>
                         </div>
