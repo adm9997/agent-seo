@@ -6,46 +6,53 @@ const FloatingChatButton = () => {
   const isLoadedRef = useRef(false);
 
   useEffect(() => {
-    // Pré-carrega o Chatvolt após 2 segundos para abrir instantaneamente ao clicar
-    const timer = setTimeout(() => {
-      if (isLoadedRef.current) return;
+    if (isLoadedRef.current) return;
 
-      const existingChatboxes = document.querySelectorAll('chatvolt-chatbox-bubble, chatvolt-chatbox-standard');
-      existingChatboxes.forEach(el => el.remove());
+    // Adiciona preconnect para acelerar o download do CDN
+    const preconnect = document.createElement('link');
+    preconnect.rel = 'preconnect';
+    preconnect.href = 'https://cdn.jsdelivr.net';
+    preconnect.crossOrigin = 'anonymous';
+    document.head.appendChild(preconnect);
 
-      const existingScripts = document.querySelectorAll('script[data-chatvolt="true"]');
-      existingScripts.forEach(el => el.remove());
+    // Carrega o script imediatamente ao montar
+    const existingChatboxes = document.querySelectorAll('chatvolt-chatbox-bubble, chatvolt-chatbox-standard');
+    existingChatboxes.forEach(el => el.remove());
 
-      const script = document.createElement('script');
-      script.type = 'module';
-      script.setAttribute('data-chatvolt', 'true');
-      script.innerHTML = `
-        import Chatbox from 'https://cdn.jsdelivr.net/npm/@chatvolt/embeds@latest/dist/chatbox/index.js';
+    const existingScripts = document.querySelectorAll('script[data-chatvolt="true"]');
+    existingScripts.forEach(el => el.remove());
 
-        async function initChat() {
-          const widget = await Chatbox.initBubble({
-            agentId: 'cmfbvlbzj08urjuw786dlk3h6',
-            contact: {
-              firstName: 'Visitante',
-            },
-            interface: {
-              initialMessages: [
-                'Olá! Eu sou o Alex, seu assistente virtual. 👋',
-                'Posso ajudar você a colocar seu site no ar em até 24h ou tirar dúvidas sobre nossos serviços. Como posso te ajudar hoje?',
-              ],
-            },
-          });
-          window.chatvoltWidget = widget;
-        }
+    const script = document.createElement('script');
+    script.type = 'module';
+    script.setAttribute('data-chatvolt', 'true');
+    script.innerHTML = `
+      import Chatbox from 'https://cdn.jsdelivr.net/npm/@chatvolt/embeds@latest/dist/chatbox/index.js';
 
-        initChat();
-      `;
+      async function initChat() {
+        const widget = await Chatbox.initBubble({
+          agentId: 'cmfbvlbzj08urjuw786dlk3h6',
+          contact: {
+            firstName: 'Visitante',
+          },
+          interface: {
+            initialMessages: [
+              'Olá! Eu sou o Alex, seu assistente virtual. 👋',
+              'Posso ajudar você a colocar seu site no ar em até 24h ou tirar dúvidas sobre nossos serviços. Como posso te ajudar hoje?',
+            ],
+          },
+        });
+        window.chatvoltWidget = widget;
+      }
 
-      document.head.appendChild(script);
-      isLoadedRef.current = true;
-    }, 2000);
+      initChat();
+    `;
 
-    return () => clearTimeout(timer);
+    document.head.appendChild(script);
+    isLoadedRef.current = true;
+
+    return () => {
+      preconnect.remove();
+    };
   }, []);
 
   const handleButtonClick = () => {
