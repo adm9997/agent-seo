@@ -1,62 +1,54 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { MessageCircle, X } from 'lucide-react';
 
 const FloatingChatButton = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false);
+  const isLoadedRef = useRef(false);
 
-  const loadChatvolt = () => {
-    if (isLoaded) return;
+  useEffect(() => {
+    // Pré-carrega o Chatvolt após 2 segundos para abrir instantaneamente ao clicar
+    const timer = setTimeout(() => {
+      if (isLoadedRef.current) return;
 
-    // Remove any existing Chatvolt elements to prevent duplicates
-    const existingChatboxes = document.querySelectorAll('chatvolt-chatbox-bubble, chatvolt-chatbox-standard');
-    existingChatboxes.forEach(el => el.remove());
+      const existingChatboxes = document.querySelectorAll('chatvolt-chatbox-bubble, chatvolt-chatbox-standard');
+      existingChatboxes.forEach(el => el.remove());
 
-    // Remove any existing scripts to prevent duplicates
-    const existingScripts = document.querySelectorAll('script[data-chatvolt="true"]');
-    existingScripts.forEach(el => el.remove());
+      const existingScripts = document.querySelectorAll('script[data-chatvolt="true"]');
+      existingScripts.forEach(el => el.remove());
 
-    // Create and append the script tag
-    const script = document.createElement('script');
-    script.type = 'module';
-    script.setAttribute('data-chatvolt', 'true');
-    script.innerHTML = `
-      import Chatbox from 'https://cdn.jsdelivr.net/npm/@chatvolt/embeds@latest/dist/chatbox/index.js';
+      const script = document.createElement('script');
+      script.type = 'module';
+      script.setAttribute('data-chatvolt', 'true');
+      script.innerHTML = `
+        import Chatbox from 'https://cdn.jsdelivr.net/npm/@chatvolt/embeds@latest/dist/chatbox/index.js';
 
-      async function initChat() {
-        const widget = await Chatbox.initBubble({
-          agentId: 'cmfbvlbzj08urjuw786dlk3h6',
+        async function initChat() {
+          const widget = await Chatbox.initBubble({
+            agentId: 'cmfbvlbzj08urjuw786dlk3h6',
+            contact: {
+              firstName: 'Visitante',
+            },
+            interface: {
+              initialMessages: [
+                'Olá! Eu sou o Alex, seu assistente virtual. 👋',
+                'Posso ajudar você a colocar seu site no ar em até 24h ou tirar dúvidas sobre nossos serviços. Como posso te ajudar hoje?',
+              ],
+            },
+          });
+          window.chatvoltWidget = widget;
+        }
 
-          // [opcional] criar contato automaticamente
-          contact: {
-            firstName: 'Visitante',
-          },
+        initChat();
+      `;
 
-          // [opcional] mensagem de boas-vindas personalizada
-          interface: {
-            initialMessages: [
-              'Olá! Eu sou o Alex, seu assistente virtual. 👋',
-              'Posso ajudar você a colocar seu site no ar em até 24h ou tirar dúvidas sobre nossos serviços. Como posso te ajudar hoje?',
-            ],
-          },
-        });
+      document.head.appendChild(script);
+      isLoadedRef.current = true;
+    }, 2000);
 
-        // torna o widget acessível globalmente
-        window.chatvoltWidget = widget;
-      }
-
-      initChat();
-    `;
-    
-    document.head.appendChild(script);
-
-    setIsLoaded(true);
-  };
+    return () => clearTimeout(timer);
+  }, []);
 
   const handleButtonClick = () => {
-    if (!isLoaded) {
-      loadChatvolt();
-    }
     setIsOpen(!isOpen);
   };
 
