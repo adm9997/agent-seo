@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import MobilePerformanceOptimizer from "@/components/MobilePerformanceOptimizer";
+import WhatsAppFloatingButton from "@/components/WhatsAppFloatingButton";
 
 import Index from "./pages/Index";
 import Servicos from "./pages/Servicos";
@@ -25,7 +26,7 @@ const App = () => (
       <MobilePerformanceOptimizer />
       <Toaster />
       <Sonner />
-      
+      <WhatsAppFloatingButton />
       
       <BrowserRouter>
         <Routes>
