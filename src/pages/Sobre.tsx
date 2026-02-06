@@ -9,11 +9,11 @@ const Sobre = () => {
     <>
       <Helmet>
         <title>Sobre a IAC Marketing | Quem Somos e Nossa Missão</title>
-        <meta name="description" content="Saiba mais sobre a IAC Marketing: especialistas em automação de atendimento, criação de sites e marketing digital para pequenas empresas." />
-        <meta name="keywords" content="iac marketing, agência marketing digital são paulo, sobre iac marketing, marketing digital" />
+        <meta name="description" content="Saiba mais sobre a IAC Marketing: especialistas em criação de sites profissionais, tráfego pago e marketing digital para empresas." />
+        <meta name="keywords" content="iac marketing, agência marketing digital, sobre iac marketing, criação de sites" />
         <meta name="robots" content="index, follow" />
-        <meta property="og:title" content="Sobre IAC Marketing | Agência Digital São Paulo" />
-        <meta property="og:description" content="Conheça a IAC Marketing: agência de marketing digital com expertise em 4 países, +200 sites criados e metodologia exclusiva de entrega em 24h." />
+        <meta property="og:title" content="Sobre IAC Marketing | Agência de Criação de Sites" />
+        <meta property="og:description" content="Conheça a IAC Marketing: agência digital com expertise internacional, +200 sites criados e metodologia exclusiva de entrega em 24h." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://iacmarketing.digital/sobre" />
         <link rel="canonical" href="https://iacmarketing.digital/sobre" />
@@ -23,14 +23,8 @@ const Sobre = () => {
             "@type": "Organization",
             "name": "IAC Marketing Digital",
             "url": "https://iacmarketing.digital/",
-            "description": "Agência de marketing digital especializada em SEO, Google Ads e gestão de redes sociais. Expertise internacional com mais de 200 projetos realizados.",
+            "description": "Agência de marketing digital especializada em criação de sites profissionais, Google Ads e gestão de presença digital. Expertise internacional com mais de 200 projetos realizados.",
             "foundingDate": "2020",
-            "address": {
-              "@type": "PostalAddress",
-              "addressLocality": "São Paulo",
-              "addressRegion": "SP",
-              "addressCountry": "BR"
-            },
             "sameAs": [
               "https://www.instagram.com/iacmarketing",
               "https://wa.me/5547997194857"
@@ -48,8 +42,8 @@ const Sobre = () => {
                 Sobre a IAC Marketing
               </h1>
               <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
-                Somos uma agência de marketing digital especializada em transformar a presença online de empresas através 
-                de estratégias inovadoras e resultados comprovados. Com expertise desenvolvida em 4 países e mais de 200 
+                Somos uma agência de marketing digital especializada em criação de sites profissionais e presença digital 
+                para empresas de todos os portes. Com expertise desenvolvida em 4 países e mais de 200 
                 projetos realizados, a IAC Marketing se consolidou como referência em velocidade de entrega e qualidade técnica. 
                 Nossa missão é democratizar o acesso a soluções digitais profissionais, permitindo que qualquer negócio 
                 tenha uma presença digital forte e eficaz em tempo recorde.
@@ -144,7 +138,7 @@ const Sobre = () => {
                 Nossa equipe é formada por especialistas em diferentes áreas do marketing digital, cada um trazendo 
                 expertise única e experiência comprovada. Trabalhamos de forma integrada para garantir que todos os 
                 aspectos do seu projeto sejam executados com excelência, desde o design e desenvolvimento até as 
-                estratégias de SEO e campanhas pagas.
+                estratégias de tráfego pago e presença digital.
               </p>
             </div>
 
@@ -156,7 +150,7 @@ const Sobre = () => {
                   </div>
                   <h3 className="text-xl font-bold mb-4">Estrategistas Digitais</h3>
                   <p className="text-gray-600 text-sm">
-                    Profissionais certificados em Google Ads, Facebook Ads e Analytics, 
+                    Profissionais certificados em Google Ads, Meta Ads e Analytics, 
                     responsáveis por criar estratégias que geram resultados mensuráveis.
                   </p>
                 </CardContent>
@@ -167,10 +161,10 @@ const Sobre = () => {
                   <div className="bg-green-100 w-16 h-16 rounded-xl flex items-center justify-center mb-6 mx-auto">
                     <TrendingUp className="w-8 h-8 text-green-600" />
                   </div>
-                  <h3 className="text-xl font-bold mb-4">Especialistas SEO</h3>
+                  <h3 className="text-xl font-bold mb-4">Especialistas em Tráfego</h3>
                   <p className="text-gray-600 text-sm">
-                    Experts em otimização para motores de busca, responsáveis por 
-                    posicionar sites nas primeiras posições do Google.
+                    Experts em campanhas de Google Ads e Meta Ads, responsáveis por 
+                    gerar visibilidade e atrair clientes qualificados para seu negócio.
                   </p>
                 </CardContent>
               </Card>

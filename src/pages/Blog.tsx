@@ -101,9 +101,9 @@ const Blog = () => {
   return (
     <>
       <Helmet>
-        <title>Blog IAC Marketing | Dicas de Automação e Marketing Local</title>
-        <meta name="description" content="Conteúdos sobre automação de atendimento, marketing digital e inteligência artificial para pequenas empresas. Confira nossos artigos e guias completos." />
-        <meta name="keywords" content="blog marketing digital 2025, SEO local pequenas empresas, Google Ads restaurantes, marketing petshops, marketing clínicas, delivery próprio, identidade digital 2025" />
+        <title>Blog IAC Marketing | Dicas de Marketing Digital</title>
+        <meta name="description" content="Conteúdos sobre marketing digital, criação de sites, tráfego pago e presença digital para pequenas empresas. Confira nossos artigos e guias completos." />
+        <meta name="keywords" content="blog marketing digital 2025, marketing digital pequenas empresas, Google Ads restaurantes, marketing petshops, marketing clínicas, delivery próprio, presença digital 2025" />
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content="Blog Marketing Digital 2025 para Pequenas Empresas | IAC" />
         <meta property="og:description" content="Estratégias práticas e atualizadas de marketing digital para pequenas empresas em 2025. Aprenda SEO, Google Ads e redes sociais com especialistas." />

@@ -12,12 +12,12 @@ const Servicos = () => {
   return (
     <>
       <Helmet>
-        <title>Serviços de Marketing Digital e Automação – IAC Marketing</title>
-        <meta name="description" content="Conheça nossos serviços: criação de sites em 1 dia, agentes IA para WhatsApp e marketing digital para empresas locais. Soluções rápidas e eficazes." />
-        <meta name="keywords" content="serviços marketing digital, agente ia whatsapp, sites em 1 dia, marketing empresas locais, automação atendimento, seo local" />
+        <title>Serviços de Criação de Sites e Marketing Digital – IAC Marketing</title>
+        <meta name="description" content="Criação de sites profissionais em 1 dia, Google Ads, Meta Ads, Google Meu Negócio e produção de mídia. Soluções completas para sua empresa vender mais online." />
+        <meta name="keywords" content="criação de sites, site profissional, marketing digital, google ads, meta ads, google meu negócio, produção de conteúdo" />
         <meta name="robots" content="index, follow" />
-        <meta property="og:title" content="Marketing Digital para Restaurantes, Petshops e Pequenas Empresas | IAC" />
-        <meta property="og:description" content="Especialistas em marketing digital para pequenas empresas: sites em 24h, SEO local, Google Ads para restaurantes, petshops, delivery, clínicas e lojas." />
+        <meta property="og:title" content="Criação de Sites e Marketing Digital para Empresas | IAC Marketing" />
+        <meta property="og:description" content="Sites profissionais em 24h, Google Ads, Meta Ads e Google Meu Negócio para empresas que querem vender mais online." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://iacmarketing.digital/servicos" />
         <link rel="canonical" href="https://iacmarketing.digital/servicos" />
@@ -25,21 +25,15 @@ const Servicos = () => {
           {`{
             "@context": "https://schema.org",
             "@type": "Service",
-            "name": "Marketing Digital para Pequenas Empresas",
+            "name": "Criação de Sites e Marketing Digital",
             "provider": {
               "@type": "Organization",
               "name": "IAC Marketing Digital",
-              "url": "https://iacmarketing.digital/",
-              "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "São Paulo",
-                "addressRegion": "SP",
-                "addressCountry": "BR"
-              }
+              "url": "https://iacmarketing.digital/"
             },
-            "description": "Serviços especializados de marketing digital para restaurantes, petshops, delivery, clínicas e pequenas empresas locais.",
-            "serviceType": ["SEO Local", "Google Ads", "Gestão de Redes Sociais", "Criação de Sites", "Marketing Digital"],
-            "areaServed": "São Paulo, SP"
+            "description": "Serviços de criação de sites profissionais, Google Ads, Meta Ads, Google Meu Negócio e produção de mídia para empresas.",
+            "serviceType": ["Criação de Sites", "Google Ads", "Meta Ads", "Google Meu Negócio", "Produção de Mídia"],
+            "areaServed": "Brasil"
           }`}
         </script>
       </Helmet>
@@ -50,13 +44,13 @@ const Servicos = () => {
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16">
               <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                Nossos Serviços de Marketing e Automação
+                Nossos Serviços
               </h1>
               <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
-                Especialistas em marketing digital para <strong>restaurantes, petshops, delivery, clínicas, consultórios e lojas de bairro</strong>. 
-                Coloque seu site no ar hoje mesmo e aumente suas vendas com nossas estratégias comprovadas de SEO local, Google Ads segmentado 
-                e gestão profissional de redes sociais. Com mais de 200 projetos realizados, desenvolvemos soluções personalizadas que geram 
-                resultados reais para pequenas e médias empresas em São Paulo e região.
+                Criamos sites profissionais para <strong>restaurantes, petshops, delivery, clínicas, consultórios e lojas de bairro</strong>. 
+                Coloque seu site no ar hoje mesmo e potencialize seus resultados com Google Ads, Meta Ads, 
+                Google Meu Negócio e produção de conteúdo. Com mais de 200 projetos realizados, desenvolvemos soluções personalizadas que geram 
+                resultados reais para o seu negócio.
               </p>
             </div>
           </div>
@@ -93,7 +87,7 @@ const Servicos = () => {
                     forte e bem estruturada.
                   </p>
                   <p className="text-base leading-relaxed">
-                    <strong>Facilitar Encontrabilidade:</strong> Com um site otimizado para SEO local, seus clientes da região vão te 
+                    <strong>Facilitar Encontrabilidade:</strong> Com um site bem estruturado e presença digital ativa, seus clientes da região vão te 
                     encontrar mais facilmente no Google quando pesquisarem por serviços como os seus. Isso significa mais clientes 
                     qualificados entrando em contato.
                   </p>
@@ -148,7 +142,7 @@ const Servicos = () => {
               <h2 className="text-3xl font-bold text-gray-900 mb-6">Marketing Digital para Empresas Locais</h2>
               <p className="text-lg text-gray-600 max-w-4xl mx-auto leading-relaxed">
                 Aumente o movimento do seu restaurante, pizzaria, lanchonete ou delivery com estratégias de marketing digital 
-                focadas no setor alimentício.
+                focadas em atrair mais clientes para o seu negócio.
               </p>
             </div>
 
@@ -164,8 +158,8 @@ const Servicos = () => {
                     economia de até 15-30% em comissões mensais.
                   </p>
                   
-                  <p className="text-base leading-relaxed">
-                    <strong>SEO Local para Restaurantes:</strong> Quando alguém pesquisa "pizza perto de mim" ou "melhor hambúrguer da região", 
+                   <p className="text-base leading-relaxed">
+                    <strong>Presença Digital Local:</strong> Quando alguém pesquisa "pizza perto de mim" ou "melhor hambúrguer da região", 
                     seu restaurante precisa aparecer nos primeiros resultados. Otimizamos seu site e Google Meu Negócio para garantir que 
                     clientes locais te encontrem facilmente. Isso inclui otimização para buscas como "restaurante aberto agora", "delivery 
                     rápido" e outras variações que seus clientes realmente pesquisam.
@@ -229,7 +223,7 @@ const Servicos = () => {
                       <li>✓ Google Meu Negócio otimizado</li>
                       <li>✓ Gestão Instagram e Facebook</li>
                       <li>✓ Campanhas Google Ads locais</li>
-                      <li>✓ Blog gastronômico (SEO)</li>
+                      <li>✓ Blog gastronômico</li>
                       <li>✓ Programa de fidelidade digital</li>
                     </ul>
                   </CardContent>
@@ -253,16 +247,16 @@ const Servicos = () => {
               <div className="flex justify-center mb-4">
                 <Heart className="w-16 h-16 text-pink-500" />
               </div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Identidade Online para Petshops e Clínicas Veterinárias</h2>
+              <h2 className="text-3xl font-bold text-gray-900 mb-6">Sites para Petshops e Clínicas Veterinárias</h2>
               <p className="text-lg text-gray-600 max-w-4xl mx-auto leading-relaxed">
                 Conecte-se com tutores responsáveis e aumente a clientela do seu petshop, clínica veterinária ou consultório 
-                com marketing digital especializado no mercado pet.
+                com um site profissional e estratégias digitais especializadas no mercado pet.
               </p>
             </div>
 
             <div className="grid lg:grid-cols-3 gap-8 mb-12">
               <div className="lg:col-span-2 space-y-6">
-                <h3 className="text-2xl font-bold text-gray-900">Por Que Petshops Precisam de Marketing Digital Especializado?</h3>
+                <h3 className="text-2xl font-bold text-gray-900">Por Que Petshops Precisam de um Site Profissional?</h3>
                 
                 <div className="space-y-4 text-gray-600">
                   <p className="text-base leading-relaxed">
@@ -289,8 +283,8 @@ const Servicos = () => {
                     de doenças comuns. Isso gera tráfego qualificado e fortalece o relacionamento com clientes.
                   </p>
                   
-                  <p className="text-base leading-relaxed">
-                    <strong>SEO Local Veterinário:</strong> Otimizamos para pesquisas como "veterinário perto de mim", "emergência veterinária", 
+                   <p className="text-base leading-relaxed">
+                    <strong>Visibilidade Local:</strong> Otimizamos seu Google Meu Negócio para pesquisas como "veterinário perto de mim", "emergência veterinária", 
                     "petshop 24h" e outras variações importantes. Clientes em situações de emergência ou necessidade imediata encontram 
                     você rapidamente, gerando conversões de alta qualidade.
                   </p>
@@ -359,29 +353,29 @@ const Servicos = () => {
           </div>
         </section>
 
-        {/* SEO e Google Ads para Pequenos Negócios */}
-        <section id="seo-ads-local" className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        {/* Google Ads e Presença Digital para Pequenos Negócios */}
+        <section id="ads-local" className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-12">
               <div className="flex justify-center mb-4">
                 <Target className="w-16 h-16 text-blue-500" />
               </div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">SEO e Google Ads para Lojas e Pequenos Negócios</h2>
+              <h2 className="text-3xl font-bold text-gray-900 mb-6">Google Ads e Presença Digital para Pequenos Negócios</h2>
               <p className="text-lg text-gray-600 max-w-4xl mx-auto leading-relaxed">
-                Domine o Google local e aumente suas vendas com estratégias de SEO e Google Ads desenvolvidas especificamente 
+                Domine o Google e aumente suas vendas com estratégias de tráfego pago e presença digital desenvolvidas especificamente 
                 para pequenas empresas que querem competir de igual para igual com grandes concorrentes.
               </p>
             </div>
 
             <div className="grid lg:grid-cols-2 gap-12 mb-12">
               <div className="space-y-6">
-                <h3 className="text-2xl font-bold text-gray-900">SEO Local: Seja Encontrado Quando Importa</h3>
+                <h3 className="text-2xl font-bold text-gray-900">Presença Digital: Seja Encontrado Quando Importa</h3>
                 
                 <div className="space-y-4 text-gray-600">
                   <p className="text-base leading-relaxed">
                     <strong>Dominação Local no Google:</strong> 46% de todas as pesquisas no Google têm intenção local. Quando alguém 
-                    pesquisa "loja de roupas perto de mim" ou "conserto de celular urgent e", você precisa aparecer nos primeiros resultados. 
-                    Nosso SEO local garante que seu negócio seja encontrado por clientes na sua região exata, no momento em que eles 
+                    pesquisa "loja de roupas perto de mim" ou "conserto de celular urgente", você precisa aparecer nos primeiros resultados. 
+                    Com um site profissional e Google Meu Negócio otimizado, seu negócio é encontrado por clientes na sua região exata, no momento em que eles 
                     estão prontos para comprar.
                   </p>
                   
@@ -406,7 +400,7 @@ const Servicos = () => {
 
                 <Card className="bg-blue-50 border-blue-200">
                   <CardContent className="p-6">
-                    <h4 className="text-lg font-bold text-blue-800 mb-3">📈 Resultados SEO Médios dos Nossos Clientes:</h4>
+                    <h4 className="text-lg font-bold text-blue-800 mb-3">📈 Resultados Médios dos Nossos Clientes:</h4>
                     <div className="grid grid-cols-2 gap-4 text-center">
                       <div>
                         <div className="text-2xl font-bold text-blue-600">300%</div>
@@ -505,8 +499,8 @@ const Servicos = () => {
                 <CardContent className="p-6 text-center">
                   <Home className="w-12 h-12 text-blue-600 mx-auto mb-4" />
                   <h3 className="text-xl font-bold mb-4">Imobiliárias Locais</h3>
-                  <p className="text-gray-600 mb-4 text-sm">
-                    Sites com catálogo de imóveis, integração com portais, SEO local para "imóveis + cidade", 
+                   <p className="text-gray-600 mb-4 text-sm">
+                    Sites com catálogo de imóveis, integração com portais, campanhas de Google Ads para "imóveis + cidade",
                     campanhas segmentadas por tipo de imóvel e localização.
                   </p>
                   <ul className="text-xs text-gray-500 space-y-1 mb-4">
@@ -522,8 +516,8 @@ const Servicos = () => {
                 <CardContent className="p-6 text-center">
                   <Car className="w-12 h-12 text-red-600 mx-auto mb-4" />
                   <h3 className="text-xl font-bold mb-4">Oficinas e Mecânicas</h3>
-                  <p className="text-gray-600 mb-4 text-sm">
-                    Marketing digital para oficinas, mecânicas e serviços automotivos. SEO para "mecânico perto de mim", 
+                   <p className="text-gray-600 mb-4 text-sm">
+                    Marketing digital para oficinas, mecânicas e serviços automotivos. Google Ads para "mecânico perto de mim", 
                     agendamento online, campanhas emergenciais.
                   </p>
                   <ul className="text-xs text-gray-500 space-y-1 mb-4">
@@ -539,8 +533,8 @@ const Servicos = () => {
                 <CardContent className="p-6 text-center">
                   <ShoppingBag className="w-12 h-12 text-purple-600 mx-auto mb-4" />
                   <h3 className="text-xl font-bold mb-4">E-commerce Local</h3>
-                  <p className="text-gray-600 mb-4 text-sm">
-                    Loja virtual integrada com estoque local, SEO para produtos + cidade, Google Shopping, 
+                   <p className="text-gray-600 mb-4 text-sm">
+                    Loja virtual integrada com estoque local, Google Shopping, Google Ads,
                     remarketing, estratégias de cross-sell e up-sell.
                   </p>
                   <ul className="text-xs text-gray-500 space-y-1 mb-4">
