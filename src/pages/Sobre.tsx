@@ -25,10 +25,9 @@ const Sobre = () => {
             "url": "https://iacmarketing.digital/",
             "description": "Agência de marketing digital especializada em criação de sites profissionais, Google Ads e gestão de presença digital. Expertise internacional com mais de 200 projetos realizados.",
             "foundingDate": "2020",
-            "sameAs": [
-              "https://www.instagram.com/iacmarketing",
-              "https://wa.me/5547997194857"
-            ]
+              "sameAs": [
+                "https://www.instagram.com/iacmarketing"
+              ]
           }`}
         </script>
       </Helmet>

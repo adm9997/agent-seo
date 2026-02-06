@@ -6,7 +6,7 @@ import { Helmet } from 'react-helmet';
 
 const Servicos = () => {
   const scrollToContact = () => {
-    window.open('https://wa.me/5547997194857?text=Olá%20gostaria%20de%20colocar%20meu%20site%20no%20ar%20com%20a%20IAC%20Marketing%20Digital', '_blank');
+    window.location.href = '/contato';
   };
 
   return (
@@ -108,7 +108,7 @@ const Servicos = () => {
                     </p>
                     <ul className="text-sm text-gray-500 space-y-2">
                       <li>✓ Design responsivo para mobile e desktop</li>
-                      <li>✓ Integração com WhatsApp Business</li>
+                      <li>✓ Formulários de contato integrados</li>
                       <li>✓ Formulários de contato otimizados</li>
                       <li>✓ Galeria de fotos profissional</li>
                       <li>✓ Páginas de serviços detalhadas</li>
@@ -219,7 +219,7 @@ const Servicos = () => {
                     <ul className="text-sm text-gray-600 space-y-2">
                       <li>✓ Site com cardápio interativo</li>
                       <li>✓ Sistema de pedidos online</li>
-                      <li>✓ Integração WhatsApp Business</li>
+                      <li>✓ Formulários de contato otimizados</li>
                       <li>✓ Google Meu Negócio otimizado</li>
                       <li>✓ Gestão Instagram e Facebook</li>
                       <li>✓ Campanhas Google Ads locais</li>
@@ -273,7 +273,7 @@ const Servicos = () => {
                   
                   <p className="text-base leading-relaxed">
                     <strong>Agendamentos Online:</strong> Facilite a vida dos seus clientes com agendamento online 24/7. Sistema integrado 
-                    que permite marcar consultas, banho e tosa, vacinação e outros serviços diretamente pelo site ou WhatsApp. Isso reduz 
+                    que permite marcar consultas, banho e tosa, vacinação e outros serviços diretamente pelo site. Isso reduz 
                     ligações desnecessárias e aumenta a satisfação do cliente.
                   </p>
                   
@@ -336,7 +336,7 @@ const Servicos = () => {
                       <li>✓ Campanhas Google Ads locais</li>
                       <li>✓ Sistema de lembretes (vacinas)</li>
                       <li>✓ Blog educativo mensal</li>
-                      <li>✓ Integração WhatsApp Business</li>
+                      <li>✓ Formulários de contato integrados</li>
                       <li>✓ Catálogo de produtos online</li>
                     </ul>
                   </CardContent>
@@ -574,7 +574,7 @@ const Servicos = () => {
                 <Clock className="ml-2 w-5 h-5" />
               </Button>
               <Button onClick={scrollToContact} size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-blue-600 px-8 py-4">
-                Falar no WhatsApp
+                Falar com Nossa Equipe
                 <Phone className="ml-2 w-5 h-5" />
               </Button>
             </div>

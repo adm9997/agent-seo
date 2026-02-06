@@ -10,8 +10,8 @@ const Contato = () => {
     <>
       <Helmet>
         <title>Contato IAC Marketing | Fale Conosco Agora</title>
-        <meta name="description" content="Entre em contato com a IAC Marketing Digital. Atendimento via WhatsApp, telefone e email. Solicite sua proposta personalizada para criação de sites e marketing digital." />
-        <meta name="keywords" content="contato iac marketing, falar com iac marketing, whatsapp marketing digital, proposta criação de site" />
+        <meta name="description" content="Entre em contato com a IAC Marketing Digital. Atendimento via telefone e email. Solicite sua proposta personalizada para criação de sites e marketing digital." />
+        <meta name="keywords" content="contato iac marketing, falar com iac marketing, proposta criação de site, marketing digital" />
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content="Contato IAC Marketing | Fale Conosco Agora" />
         <meta property="og:description" content="Entre em contato com a IAC Marketing Digital. Atendimento via WhatsApp, telefone e email. Solicite sua proposta personalizada." />
@@ -72,20 +72,18 @@ const Contato = () => {
 
                 <div className="space-y-6">
                   <Card className="hover:shadow-xl transition-shadow">
-                    <CardContent className="p-6">
+                <CardContent className="p-6">
                       <div className="flex items-start space-x-4">
                         <div className="bg-green-100 w-12 h-12 rounded-xl flex items-center justify-center">
                           <MessageCircle className="w-6 h-6 text-green-600" />
                         </div>
                         <div>
-                          <h4 className="text-lg font-bold text-gray-900 mb-2">WhatsApp (Preferencial)</h4>
+                          <h4 className="text-lg font-bold text-gray-900 mb-2">Atendimento Rápido</h4>
                           <p className="text-gray-600 mb-3">
                             Atendimento rápido e direto. Receba sua proposta personalizada em minutos.
                           </p>
                           <a 
-                            href="https://wa.me/5547997194857?text=Olá%20gostaria%20de%20colocar%20meu%20site%20no%20ar%20com%20a%20IAC%20Marketing%20Digital" 
-                            target="_blank" 
-                            rel="noopener noreferrer"
+                            href="tel:+5547997194857" 
                             className="inline-flex items-center text-green-600 hover:text-green-700 font-semibold"
                           >
                             +55 (47) 99719-4857
@@ -153,7 +151,7 @@ const Contato = () => {
                           <p className="text-gray-600">
                             Segunda a Sexta: 8h às 18h<br />
                             Sábado: 8h às 12h<br />
-                            WhatsApp: 24h (resposta em até 2h)
+                            Online: resposta em até 2h
                           </p>
                         </div>
                       </div>
@@ -164,7 +162,7 @@ const Contato = () => {
 
               {/* Contact Form */}
               <div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-6">Ou Fale Direto pelo WhatsApp</h3>
+                <h3 className="text-2xl font-bold text-gray-900 mb-6">Envie Sua Mensagem</h3>
                 <p className="text-lg text-gray-600 mb-8">
                   Preencha o formulário abaixo e receba uma proposta personalizada para seu projeto. 
                   Nossa equipe analisará suas necessidades e entrará em contato com a melhor solução.
@@ -245,7 +243,7 @@ const Contato = () => {
                 <CardContent className="p-6">
                   <h3 className="text-lg font-bold text-gray-900 mb-3">Como posso solicitar uma proposta?</h3>
                   <p className="text-gray-600">
-                    Você pode entrar em contato conosco através do WhatsApp, formulário do site, telefone ou email. 
+                    Você pode entrar em contato conosco através do formulário do site, telefone ou email. 
                     Nossa equipe responderá rapidamente com uma proposta personalizada para suas necessidades.
                   </p>
                 </CardContent>
@@ -265,7 +263,7 @@ const Contato = () => {
                 <CardContent className="p-6">
                   <h3 className="text-lg font-bold text-gray-900 mb-3">Qual é o prazo de resposta para propostas?</h3>
                   <p className="text-gray-600">
-                    Respondemos propostas via WhatsApp em até 2 horas durante o horário comercial. Por email, 
+                    Respondemos propostas em até 2 horas durante o horário comercial. Por email, 
                     o prazo é de até 24 horas para propostas detalhadas.
                   </p>
                 </CardContent>
@@ -296,10 +294,10 @@ const Contato = () => {
             <Button 
               size="lg" 
               className="bg-white text-blue-600 hover:bg-gray-100 font-bold px-8 py-4"
-              onClick={() => window.open('https://wa.me/5547997194857?text=Olá%20gostaria%20de%20colocar%20meu%20site%20no%20ar%20com%20a%20IAC%20Marketing%20Digital', '_blank')}
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             >
-              Falar no WhatsApp Agora
-              <MessageCircle className="ml-2 w-5 h-5" />
+              Solicitar Proposta
+              <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
           </div>
         </section>

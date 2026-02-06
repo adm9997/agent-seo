@@ -17,7 +17,7 @@ const BlogPost = () => {
   const recentPosts = getRecentPosts(3);
 
   const scrollToContact = () => {
-    window.open('https://wa.me/5547997194857?text=Olá%20gostaria%20de%20colocar%20meu%20site%20no%20ar%20com%20a%20IAC%20Marketing%20Digital', '_blank');
+    window.location.href = '/contato';
   };
 
   const handleBackToBlog = () => {
@@ -160,14 +160,14 @@ const BlogPost = () => {
                 onClick={() => {
                   const url = `https://iacmarketing.digital/blog/${post.slug}`;
                   const text = `Confira este artigo: ${post.title}`;
-                  window.open(`https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`, '_blank');
+                  navigator.clipboard.writeText(text + ' ' + url);
                 }}
                 variant="outline"
                 size="sm"
-                className="bg-green-50 border-green-200 text-green-700 hover:bg-green-100"
+                className="bg-blue-50 border-blue-200 text-blue-700 hover:bg-blue-100"
               >
-                <MessageCircle className="w-4 h-4 mr-2" />
-                WhatsApp
+                <Share2 className="w-4 h-4 mr-2" />
+                Copiar Link
               </Button>
             </div>
           </div>
