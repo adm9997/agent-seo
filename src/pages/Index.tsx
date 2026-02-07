@@ -768,7 +768,7 @@ const Index = () => {
             <div className="text-center sm:text-left">
               <h4 className="font-bold mb-4 sm:mb-6 text-base sm:text-lg">Contato</h4>
               <ul className="space-y-2 sm:space-y-3 text-gray-400 text-sm sm:text-base">
-                <li>Telefone: +55 47 99719-4857</li>
+                <li>Telefone: +55 (11) 95213-7004</li>
                 <li>Entrega em 24h</li>
                 <li>Atendimento Internacional</li>
                 <li>Suporte Completo</li>
