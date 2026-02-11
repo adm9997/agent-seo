@@ -13,8 +13,6 @@ import OldRouteRedirect from "@/components/OldRouteRedirect";
 
 import Index from "./pages/Index";
 import Servicos from "./pages/Servicos";
-import Blog from "./pages/Blog";
-import BlogPost from "./pages/BlogPost";
 import Sobre from "./pages/Sobre";
 import Contato from "./pages/Contato";
 import ImageGenerator from "./pages/ImageGenerator";
@@ -42,8 +40,6 @@ const App = () => (
           <Route path="/:lang" element={<LanguageLayout />}>
             <Route index element={<Index />} />
             <Route path="servicos" element={<Servicos />} />
-            <Route path="blog" element={<Blog />} />
-            <Route path="blog/:slug" element={<BlogPost />} />
             <Route path="sobre" element={<Sobre />} />
             <Route path="contato" element={<Contato />} />
             <Route path="quiz" element={<Quiz />} />
@@ -51,8 +47,6 @@ const App = () => (
           
           {/* Backward compatibility - redirect old URLs to language-prefixed versions */}
           <Route path="/servicos" element={<OldRouteRedirect />} />
-          <Route path="/blog" element={<OldRouteRedirect />} />
-          <Route path="/blog/:slug" element={<OldRouteRedirect />} />
           <Route path="/sobre" element={<OldRouteRedirect />} />
           <Route path="/contato" element={<OldRouteRedirect />} />
           <Route path="/quiz" element={<OldRouteRedirect />} />
