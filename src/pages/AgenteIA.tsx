@@ -12,7 +12,7 @@ const AgenteIA = () => {
   const [showContact, setShowContact] = useState(false);
 
   const scrollToContact = () => {
-    const message = encodeURIComponent('ola tudo bem');
+    const message = encodeURIComponent('Olá, gostaria de um orçamento.');
     window.open(`https://wa.me/5511952137004?text=${message}`, '_blank');
   };
 
