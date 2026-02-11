@@ -30,11 +30,11 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
           return;
         }
 
-        const response = await fetch('https://ipinfo.io/json', {
+        const response = await fetch('https://api.ipinfo.io/lite?token=60c661db2a4017', {
           signal: AbortSignal.timeout(3000),
         });
         const data = await response.json();
-        const detectedCountry = data.country || 'BR';
+        const detectedCountry = data.country_code || data.country || 'BR';
         const detectedLocale = getLocaleFromCountry(detectedCountry);
         
         setCountry(detectedCountry);
