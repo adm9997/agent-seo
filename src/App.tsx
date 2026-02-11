@@ -7,6 +7,9 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import MobilePerformanceOptimizer from "@/components/MobilePerformanceOptimizer";
 import WhatsAppFloatingButton from "@/components/WhatsAppFloatingButton";
 import { LanguageProvider } from "@/contexts/LanguageContext";
+import LanguageLayout from "@/components/LanguageLayout";
+import LanguageRedirect from "@/components/LanguageRedirect";
+import OldRouteRedirect from "@/components/OldRouteRedirect";
 
 import Index from "./pages/Index";
 import Servicos from "./pages/Servicos";
@@ -32,15 +35,30 @@ const App = () => (
       
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/servicos" element={<Servicos />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/:slug" element={<BlogPost />} />
-          <Route path="/sobre" element={<Sobre />} />
-          <Route path="/contato" element={<Contato />} />
-          <Route path="/quiz" element={<Quiz />} />
+          {/* Root redirect - detects language via geolocation/localStorage */}
+          <Route path="/" element={<LanguageRedirect />} />
+          
+          {/* Language-prefixed routes */}
+          <Route path="/:lang" element={<LanguageLayout />}>
+            <Route index element={<Index />} />
+            <Route path="servicos" element={<Servicos />} />
+            <Route path="blog" element={<Blog />} />
+            <Route path="blog/:slug" element={<BlogPost />} />
+            <Route path="sobre" element={<Sobre />} />
+            <Route path="contato" element={<Contato />} />
+            <Route path="quiz" element={<Quiz />} />
+          </Route>
+          
+          {/* Backward compatibility - redirect old URLs to language-prefixed versions */}
+          <Route path="/servicos" element={<OldRouteRedirect />} />
+          <Route path="/blog" element={<OldRouteRedirect />} />
+          <Route path="/blog/:slug" element={<OldRouteRedirect />} />
+          <Route path="/sobre" element={<OldRouteRedirect />} />
+          <Route path="/contato" element={<OldRouteRedirect />} />
+          <Route path="/quiz" element={<OldRouteRedirect />} />
           <Route path="/agente-ia" element={<Navigate to="/" replace />} />
           <Route path="/admin/image-generator" element={<ImageGenerator />} />
+          
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
