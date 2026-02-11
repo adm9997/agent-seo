@@ -48,21 +48,15 @@ const Navigation = () => {
             <Link to={localePath('/')} className={`transition-colors ${isHome ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600'}`}>
               {t('nav.home')}
             </Link>
-            <button onClick={() => scrollToSection('services')} className="text-gray-700 hover:text-blue-600 transition-colors">
+            <Link to={localePath('/servicos')} className={`transition-colors ${location.pathname.includes('/servicos') ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600'}`}>
               {t('nav.services')}
-            </button>
-            <Link to={localePath('/blog')} className={`transition-colors ${location.pathname.includes('/blog') ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600'}`}>
-              {t('nav.blog')}
             </Link>
-            <Link to={localePath('/quiz')} className={`transition-colors ${location.pathname.includes('/quiz') ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600'}`}>
-              {t('nav.quiz')}
-            </Link>
-            <button onClick={() => scrollToSection('about')} className="text-gray-700 hover:text-blue-600 transition-colors">
+            <Link to={localePath('/sobre')} className={`transition-colors ${location.pathname.includes('/sobre') ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600'}`}>
               {t('nav.about')}
-            </button>
-            <button onClick={() => scrollToSection('contact')} className="text-gray-700 hover:text-blue-600 transition-colors">
+            </Link>
+            <Link to={localePath('/contato')} className={`transition-colors ${location.pathname.includes('/contato') ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600'}`}>
               {t('nav.contact')}
-            </button>
+            </Link>
             <LanguageSelector />
             <Button onClick={scrollToContact} className="bg-blue-600 hover:bg-blue-700">
               {t('nav.cta')}
@@ -96,37 +90,26 @@ const Navigation = () => {
               {t('nav.home')}
             </Link>
             <Link 
-              to={localePath('/blog')} 
+              to={localePath('/servicos')} 
               onClick={() => setIsMobileMenuOpen(false)} 
-              className={`block px-4 py-2 transition-colors hover:bg-gray-50 ${location.pathname.includes('/blog') ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600'}`}
-            >
-              {t('nav.blog')}
-            </Link>
-            <Link 
-              to={localePath('/quiz')} 
-              onClick={() => setIsMobileMenuOpen(false)} 
-              className={`block px-4 py-2 transition-colors hover:bg-gray-50 ${location.pathname.includes('/quiz') ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600'}`}
-            >
-              {t('nav.quiz')}
-            </Link>
-            <button 
-              onClick={() => scrollToSection('services')} 
-              className="block w-full text-left px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors"
+              className={`block px-4 py-2 transition-colors hover:bg-gray-50 ${location.pathname.includes('/servicos') ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600'}`}
             >
               {t('nav.services')}
-            </button>
-            <button 
-              onClick={() => scrollToSection('about')} 
-              className="block w-full text-left px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors"
+            </Link>
+            <Link 
+              to={localePath('/sobre')} 
+              onClick={() => setIsMobileMenuOpen(false)} 
+              className={`block px-4 py-2 transition-colors hover:bg-gray-50 ${location.pathname.includes('/sobre') ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600'}`}
             >
               {t('nav.about')}
-            </button>
-            <button 
-              onClick={() => scrollToSection('contact')} 
-              className="block w-full text-left px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors"
+            </Link>
+            <Link 
+              to={localePath('/contato')} 
+              onClick={() => setIsMobileMenuOpen(false)} 
+              className={`block px-4 py-2 transition-colors hover:bg-gray-50 ${location.pathname.includes('/contato') ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600'}`}
             >
               {t('nav.contact')}
-            </button>
+            </Link>
           </div>
         )}
       </div>

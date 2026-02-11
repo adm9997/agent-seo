@@ -124,7 +124,6 @@ const Index = () => {
             {/* Desktop Menu */}
             <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
               <a href="#services" className="text-gray-700 hover:text-blue-600 transition-colors">{t('nav.services')}</a>
-              <Link to={localePath('/blog')} className="text-gray-700 hover:text-blue-600 transition-colors">{t('nav.blog')}</Link>
                <a href="#about" className="text-gray-700 hover:text-blue-600 transition-colors">{t('nav.about')}</a>
               <a href="#contact" className="text-gray-700 hover:text-blue-600 transition-colors">{t('nav.contact')}</a>
               <LanguageSelector />
@@ -142,7 +141,6 @@ const Index = () => {
           {/* Mobile Menu */}
           {isMobileMenuOpen && <div className="md:hidden bg-white border-t border-gray-100 py-4 space-y-4">
               <a href="#services" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">{t('nav.services')}</a>
-              <Link to={localePath('/blog')} onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">{t('nav.blog')}</Link>
               <a href="#about" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">{t('nav.about')}</a>
               <a href="#contact" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">{t('nav.contact')}</a>
               <div className="px-4">
