@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
 import { Menu, X } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 const Navigation = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const { t } = useLanguage();
   
   const scrollToSection = (sectionId: string) => {
     if (location.pathname === '/') {
@@ -14,7 +16,6 @@ const Navigation = () => {
         section.scrollIntoView({ behavior: 'smooth' });
       }
     } else {
-      // Navigate to home first, then scroll
       window.location.href = `/#${sectionId}`;
     }
     setIsMobileMenuOpen(false);
@@ -40,32 +41,32 @@ const Navigation = () => {
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center space-x-8">
             <Link to="/" className={`transition-colors ${location.pathname === '/' ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600'}`}>
-              Início
+              {t('nav.home')}
             </Link>
             <button onClick={() => scrollToSection('services')} className="text-gray-700 hover:text-blue-600 transition-colors">
-              Serviços
+              {t('nav.services')}
             </button>
             <Link to="/blog" className={`transition-colors ${location.pathname === '/blog' ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600'}`}>
-              Blog
+              {t('nav.blog')}
             </Link>
             <Link to="/quiz" className={`transition-colors ${location.pathname === '/quiz' ? 'text-blue-600 font-semibold' : 'text-gray-700 hover:text-blue-600'}`}>
-              Quiz de Maturidade Digital
+              {t('nav.quiz')}
             </Link>
             <button onClick={() => scrollToSection('about')} className="text-gray-700 hover:text-blue-600 transition-colors">
-              Sobre
+              {t('nav.about')}
             </button>
             <button onClick={() => scrollToSection('contact')} className="text-gray-700 hover:text-blue-600 transition-colors">
-              Contato
+              {t('nav.contact')}
             </button>
             <Button onClick={scrollToContact} className="bg-blue-600 hover:bg-blue-700">
-              Site no Ar Hoje
+              {t('nav.cta')}
             </Button>
           </div>
 
           {/* Mobile Menu Button */}
           <div className="md:hidden flex items-center space-x-2">
             <Button onClick={scrollToContact} size="sm" className="bg-blue-600 hover:bg-blue-700 mr-2">
-              Fale Comigo!
+              {t('nav.mobileCta')}
             </Button>
             <button
               onClick={toggleMobileMenu}
@@ -85,39 +86,39 @@ const Navigation = () => {
               onClick={() => setIsMobileMenuOpen(false)} 
               className={`block px-4 py-2 transition-colors hover:bg-gray-50 ${location.pathname === '/' ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600'}`}
             >
-              Início
+              {t('nav.home')}
             </Link>
             <Link 
               to="/blog" 
               onClick={() => setIsMobileMenuOpen(false)} 
               className={`block px-4 py-2 transition-colors hover:bg-gray-50 ${location.pathname === '/blog' ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600'}`}
             >
-              Blog
+              {t('nav.blog')}
             </Link>
             <Link 
               to="/quiz" 
               onClick={() => setIsMobileMenuOpen(false)} 
               className={`block px-4 py-2 transition-colors hover:bg-gray-50 ${location.pathname === '/quiz' ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700 hover:text-blue-600'}`}
             >
-              Quiz de Maturidade Digital
+              {t('nav.quiz')}
             </Link>
             <button 
               onClick={() => scrollToSection('services')} 
               className="block w-full text-left px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors"
             >
-              Serviços
+              {t('nav.services')}
             </button>
             <button 
               onClick={() => scrollToSection('about')} 
               className="block w-full text-left px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors"
             >
-              Sobre
+              {t('nav.about')}
             </button>
             <button 
               onClick={() => scrollToSection('contact')} 
               className="block w-full text-left px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors"
             >
-              Contato
+              {t('nav.contact')}
             </button>
           </div>
         )}
