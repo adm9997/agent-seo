@@ -4,17 +4,16 @@ import { Helmet } from 'react-helmet';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+// Importar apenas ícones necessários para reduzir bundle
 import { ArrowRight, Clock, CheckCircle, Zap, TrendingUp, Globe, Star, MapPin, Users, Target, Award, Menu, X, PenTool, Instagram } from 'lucide-react';
 
-import LanguageSelector from '../components/LanguageSelector';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import LazySection from '../components/LazySection';
 import PerformanceMonitor from '../components/PerformanceMonitor';
 import CriticalCSS from '../components/CriticalCSS';
 import { preloadResource, prefetchResource, reportWebVitals } from '../utils/performance';
 import { getLCP, getFID, getCLS } from '../utils/webVitals';
-import { useLanguage } from '@/contexts/LanguageContext';
-import { useLocalizedPath } from '@/hooks/useLocalizedPath';
+
 
 
 // Lazy loading para componentes não-críticos
@@ -22,8 +21,6 @@ const ContactForm = lazy(() => import('../components/ContactForm'));
 const Index = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const isMobile = useMediaQuery('(max-width: 768px)');
-  const { t, locale } = useLanguage();
-  const localePath = useLocalizedPath();
 
   // Register Service Worker and Performance optimizations
   useEffect(() => {
@@ -123,12 +120,13 @@ const Index = () => {
             
             {/* Desktop Menu */}
             <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
-              <a href="#services" className="text-gray-700 hover:text-blue-600 transition-colors">{t('nav.services')}</a>
-               <a href="#about" className="text-gray-700 hover:text-blue-600 transition-colors">{t('nav.about')}</a>
-              <a href="#contact" className="text-gray-700 hover:text-blue-600 transition-colors">{t('nav.contact')}</a>
-              <LanguageSelector />
+              <a href="#services" className="text-gray-700 hover:text-blue-600 transition-colors">Serviços</a>
+              <Link to="/blog" className="text-gray-700 hover:text-blue-600 transition-colors">Blog</Link>
+              <a href="#diferencial" className="text-gray-700 hover:text-blue-600 transition-colors">Diferencial</a>
+              <a href="#about" className="text-gray-700 hover:text-blue-600 transition-colors">Sobre</a>
+              <a href="#contact" className="text-gray-700 hover:text-blue-600 transition-colors">Contato</a>
               <Button onClick={scrollToContact} className="bg-blue-600 hover:bg-blue-700 text-sm lg:text-base">
-                {t('footer.requestProposal')}
+                Solicitar Proposta
               </Button>
             </div>
 
@@ -140,12 +138,14 @@ const Index = () => {
 
           {/* Mobile Menu */}
           {isMobileMenuOpen && <div className="md:hidden bg-white border-t border-gray-100 py-4 space-y-4">
-              <a href="#services" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">{t('nav.services')}</a>
-              <a href="#about" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">{t('nav.about')}</a>
-              <a href="#contact" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">{t('nav.contact')}</a>
+              <a href="#services" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Serviços</a>
+              <Link to="/blog" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Blog</Link>
+              <a href="#diferencial" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Diferencial</a>
+              <a href="#about" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Sobre</a>
+              <a href="#contact" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Contato</a>
               <div className="px-4">
                 <Button onClick={scrollToContact} className="w-full bg-blue-600 hover:bg-blue-700">
-                  {t('footer.requestProposal')}
+                  Solicitar Proposta
                 </Button>
               </div>
             </div>}
@@ -161,17 +161,17 @@ const Index = () => {
               <div className="space-y-6 sm:space-y-8">
                 <div className="flex flex-col items-center lg:items-start justify-center lg:justify-start space-y-3 sm:space-y-4">
                   <Badge className="bg-gradient-to-r from-yellow-400 to-orange-500 text-white hover:from-yellow-500 hover:to-orange-600 px-4 sm:px-6 py-2 sm:py-3 text-sm sm:text-base font-bold">
-                    {t('hero.badge')}
+                    ⚡ SITE NO AR EM 1 DIA
                   </Badge>
                   <div className="bg-green-100 text-green-800 px-4 sm:px-6 py-2 rounded-full text-sm sm:text-base font-semibold">
-                    {t('hero.guaranteed')}
+                    ✓ Garantido
                   </div>
                 </div>
                 
                 <h1 className="font-bold text-gray-900 leading-tight px-2 sm:px-4 lg:px-0">
-                  <span className="block text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl mb-3 sm:mb-4 md:mb-5">{t('hero.title1')}<br />{t('hero.title2')}</span>
+                  <span className="block text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl mb-3 sm:mb-4 md:mb-5">Seu Site Profissional<br />Pronto em Até 24 Horas</span>
                   <span className="text-blue-600 block text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl">
-                    {t('hero.subtitle')}
+                    Moderno, Rápido e Focado em Resultados
                   </span>
                 </h1>
                 
@@ -179,23 +179,23 @@ const Index = () => {
               
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start px-2 sm:px-4 lg:px-0">
                 <Button onClick={scrollToContact} size="lg" className="bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white px-6 sm:px-8 py-4 sm:py-5 rounded-lg group w-full sm:w-auto text-sm sm:text-base">
-                  {t('hero.cta')}
+                  Quero Meu Site em 24h
                   <ArrowRight className="ml-2 w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </div>
 
               <div className="flex items-center justify-center lg:justify-start space-x-6 sm:space-x-8 md:space-x-12 pt-4 sm:pt-6">
                 <div className="text-center">
-                  <div className="text-xl sm:text-2xl md:text-3xl font-bold text-blue-600">{t('hero.deliveryTime')}</div>
-                  <div className="text-xs sm:text-sm text-gray-500">{t('hero.delivery')}</div>
+                  <div className="text-xl sm:text-2xl md:text-3xl font-bold text-blue-600">1 DIA</div>
+                  <div className="text-xs sm:text-sm text-gray-500">Entrega</div>
                 </div>
                 <div className="text-center">
                   <div className="text-xl sm:text-2xl md:text-3xl font-bold text-blue-600">200+</div>
-                  <div className="text-xs sm:text-sm text-gray-500">{t('hero.sitesCreated')}</div>
+                  <div className="text-xs sm:text-sm text-gray-500">Sites Criados</div>
                 </div>
                 <div className="text-center">
                   <div className="text-xl sm:text-2xl md:text-3xl font-bold text-blue-600">11</div>
-                  <div className="text-xs sm:text-sm text-gray-500">{t('hero.countries')}</div>
+                  <div className="text-xs sm:text-sm text-gray-500">Países</div>
                 </div>
               </div>
             </div>
@@ -209,29 +209,29 @@ const Index = () => {
                 <div className="relative z-10">
                   <div className="bg-yellow-400 text-yellow-900 px-4 py-2 rounded-lg inline-flex items-center mb-6 font-bold text-sm sm:text-base">
                     <Clock className="w-5 h-5 mr-2 flex-shrink-0" />
-                    {t('info.delivery24h')}
+                    ENTREGA EM 24H
                   </div>
-                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bold mb-4">{t('info.howPossible')}</h3>
+                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bold mb-4">Como é Possível?</h3>
                   <p className="text-blue-100 mb-6 text-sm sm:text-base leading-relaxed">
-                    {t('info.methodology')}
+                    Metodologia exclusiva + equipe especializada = seu site no ar hoje mesmo!
                   </p>
                   
                   <div className="grid grid-cols-2 gap-3 sm:gap-4">
                     <div className="bg-white/10 rounded-lg p-3 sm:p-4">
                       <Zap className="w-6 sm:w-8 h-6 sm:h-8 mb-2 sm:mb-3" />
-                      <div className="text-xs sm:text-sm font-semibold">{t('info.agile')}</div>
+                      <div className="text-xs sm:text-sm font-semibold">Processo Ágil</div>
                     </div>
                     <div className="bg-white/10 rounded-lg p-3 sm:p-4">
                       <CheckCircle className="w-6 sm:w-8 h-6 sm:h-8 mb-2 sm:mb-3" />
-                      <div className="text-xs sm:text-sm font-semibold">{t('info.quality')}</div>
+                      <div className="text-xs sm:text-sm font-semibold">Qualidade Garantida</div>
                     </div>
                     <div className="bg-white/10 rounded-lg p-3 sm:p-4">
                       <Globe className="w-6 sm:w-8 h-6 sm:h-8 mb-2 sm:mb-3" />
-                      <div className="text-xs sm:text-sm font-semibold">{t('info.responsive')}</div>
+                      <div className="text-xs sm:text-sm font-semibold">Responsivo</div>
                     </div>
                     <div className="bg-white/10 rounded-lg p-3 sm:p-4">
                       <TrendingUp className="w-6 sm:w-8 h-6 sm:h-8 mb-2 sm:mb-3" />
-                      <div className="text-xs sm:text-sm font-semibold">{t('info.conversion')}</div>
+                      <div className="text-xs sm:text-sm font-semibold">Alta Conversão</div>
                     </div>
                   </div>
                 </div>
@@ -246,10 +246,12 @@ const Index = () => {
         <div className="w-full max-w-7xl mx-auto">
           <div className="text-center mb-12 sm:mb-16 md:mb-20">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 sm:mb-6 px-2 sm:px-0">
-              <span className="text-blue-600">{t('diff.title')}</span>
+              <span className="text-blue-600">Por Que Criar Seu Site com a IAC?</span>
             </h2>
             <p className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed px-4 sm:px-6 lg:px-0">
-              {t('diff.subtitle')}
+              Sites profissionais que geram resultados reais para o seu negócio. 
+              Design moderno, carregamento rápido e estrutura pensada para 
+              <strong> converter visitantes em clientes</strong> — tudo pronto em até 24 horas.
             </p>
           </div>
 
@@ -259,9 +261,10 @@ const Index = () => {
                 <div className="bg-blue-100 w-14 sm:w-16 md:w-20 h-14 sm:h-16 md:h-20 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
                   <Clock className="w-7 sm:w-8 md:w-10 h-7 sm:h-8 md:h-10 text-blue-600" />
                 </div>
-                <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-3 sm:mb-4">{t('diff.card1.title')}</h3>
+                <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-3 sm:mb-4">Entrega em Até 24 Horas</h3>
                 <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
-                  {t('diff.card1.desc')}
+                  Metodologia exclusiva que permite criar seu site completo em tempo recorde, 
+                  sem comprometer a qualidade ou funcionalidade.
                 </p>
               </CardContent>
             </Card>
@@ -271,9 +274,10 @@ const Index = () => {
                 <div className="bg-green-100 w-14 sm:w-16 md:w-20 h-14 sm:h-16 md:h-20 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
                   <Zap className="w-7 sm:w-8 md:w-10 h-7 sm:h-8 md:h-10 text-green-600" />
                 </div>
-                <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-3 sm:mb-4">{t('diff.card2.title')}</h3>
+                <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-3 sm:mb-4">Feito para Vender</h3>
                 <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
-                  {t('diff.card2.desc')}
+                  Cada elemento do seu site é pensado para gerar resultados: 
+                  botões de ação, formulários de contato e estrutura que converte.
                 </p>
               </CardContent>
             </Card>
@@ -283,9 +287,10 @@ const Index = () => {
                 <div className="bg-yellow-100 w-14 sm:w-16 md:w-20 h-14 sm:h-16 md:h-20 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
                   <CheckCircle className="w-7 sm:w-8 md:w-10 h-7 sm:h-8 md:h-10 text-yellow-600" />
                 </div>
-                <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-3 sm:mb-4">{t('diff.card3.title')}</h3>
+                <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900 mb-3 sm:mb-4">Design Profissional e Responsivo</h3>
                 <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
-                  {t('diff.card3.desc')}
+                  Seu site perfeito em qualquer tela — celular, tablet ou desktop. 
+                  Visual moderno que transmite credibilidade e confiança.
                 </p>
               </CardContent>
             </Card>
@@ -294,13 +299,14 @@ const Index = () => {
           {/* CTA Site */}
           <div className="w-full max-w-4xl mx-auto px-2 sm:px-4 lg:px-0">
             <div className="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-2xl p-6 sm:p-8 md:p-10 text-center text-white">
-              <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-4 sm:mb-6 px-2 sm:px-0">{t('diff.cta.title')}</h3>
+              <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold mb-4 sm:mb-6 px-2 sm:px-0">🚀 Seu Negócio Merece um Site Profissional</h3>
               <p className="text-sm sm:text-base md:text-lg mb-6 sm:mb-8 max-w-2xl mx-auto leading-relaxed px-2 sm:px-4 lg:px-0">
-                {t('diff.cta.desc')}
+                Pare de perder clientes por não ter presença online. Criamos seu site completo, 
+                com design exclusivo e pronto para vender — <strong>tudo em até 24 horas</strong>.
               </p>
               <div className="flex justify-center px-2 sm:px-0">
                 <Button onClick={scrollToContact} size="lg" className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-6 sm:px-8 py-4 sm:py-5 w-full sm:w-auto text-sm sm:text-base">
-                  {t('diff.cta.button')}
+                  Quero Meu Site Hoje
                 </Button>
               </div>
             </div>
@@ -313,10 +319,10 @@ const Index = () => {
           <div className="container-responsive">
             <div className="text-center mb-12 sm:mb-16 px-4 lg:px-0">
               <h2 className="text-responsive-lg font-bold text-gray-900 mb-4 px-2 sm:px-0">
-                {t('services.title')} <span className="text-blue-600">{t('services.titleHighlight')}</span>
+                Serviços que <span className="text-blue-600">Potencializam Seu Site</span>
               </h2>
               <p className="text-base sm:text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto px-2 sm:px-0">
-                {t('services.subtitle')}
+                Além do site, oferecemos tudo que seu negócio precisa para atrair mais clientes e vender mais online
               </p>
             </div>
 
@@ -326,7 +332,7 @@ const Index = () => {
                   <div className="bg-green-100 w-12 sm:w-16 h-12 sm:h-16 rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-green-600 transition-colors">
                     <TrendingUp className="w-6 sm:w-8 h-6 sm:h-8 text-green-600 group-hover:text-white transition-colors" />
                   </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4">{t('services.traffic')}</h3>
+                  <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4">Tráfego Pago</h3>
                   <p className="text-gray-600 mb-6 text-sm sm:text-base">
                     Estratégias inteligentes para atrair o público certo, gerar leads qualificados e maximizar o ROI.
                   </p>
@@ -343,7 +349,7 @@ const Index = () => {
                   <div className="bg-red-100 w-12 sm:w-16 h-12 sm:h-16 rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-red-600 transition-colors">
                     <MapPin className="w-6 sm:w-8 h-6 sm:h-8 text-red-600 group-hover:text-white transition-colors" />
                   </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4">{t('services.gmb')}</h3>
+                  <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4">Google Meu Negócio</h3>
                   <p className="text-gray-600 mb-6 text-sm sm:text-base">
                     Otimização estratégica da sua presença local para destacar seu negócio nas buscas do Google Maps e Pesquisa.
                   </p>
@@ -360,7 +366,7 @@ const Index = () => {
                   <div className="bg-orange-100 w-12 sm:w-16 h-12 sm:h-16 rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-orange-600 transition-colors">
                     <PenTool className="w-6 sm:w-8 h-6 sm:h-8 text-orange-600 group-hover:text-white transition-colors" />
                   </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4">{t('services.media')}</h3>
+                  <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4">Produção de Mídia e Conteúdo</h3>
                   <p className="text-gray-600 mb-6 text-sm sm:text-base">
                     Criação de materiais visuais e escritos que geram engajamento e valor para sua audiência.
                   </p>
@@ -380,7 +386,7 @@ const Index = () => {
                     <Globe className="w-6 sm:w-8 h-6 sm:h-8 text-blue-600 group-hover:text-white transition-colors" />
                   </div>
                   <div className="flex flex-col sm:flex-row items-start sm:items-center mb-4 space-y-2 sm:space-y-0 sm:space-x-2">
-                    <h3 className="text-lg sm:text-xl font-bold text-gray-900">{t('services.sites')}</h3>
+                    <h3 className="text-lg sm:text-xl font-bold text-gray-900">Criação de Sites</h3>
                     <Badge className="bg-yellow-400 text-yellow-900 text-xs">1 DIA</Badge>
                   </div>
                   <p className="text-gray-600 mb-6 text-sm sm:text-base">
@@ -452,7 +458,7 @@ const Index = () => {
                 <div className="absolute -bottom-4 sm:-bottom-6 -right-4 sm:-right-6 bg-gradient-to-r from-blue-600 to-blue-800 rounded-xl p-3 sm:p-4 md:p-5 text-white shadow-xl">
                   <div className="text-center">
                     <div className="text-xl sm:text-2xl md:text-3xl font-bold">200+</div>
-                    <div className="text-blue-200 text-xs sm:text-sm">{t('about.delivered')}</div>
+                    <div className="text-blue-200 text-xs sm:text-sm">Sites Entregues</div>
                   </div>
                 </div>
               </div>
@@ -461,7 +467,7 @@ const Index = () => {
             <div className="space-y-4 sm:space-y-6 order-1 lg:order-2 text-center lg:text-left px-2 sm:px-4 lg:px-0">
               <div>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 sm:mb-6">
-                  {t('about.title')} <span className="text-blue-600">{t('about.titleHighlight')}</span>
+                  Expertise <span className="text-blue-600">Internacional</span>
                 </h2>
                 <p className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-600 leading-relaxed mb-4 sm:mb-6">
                   "Desenvolvi uma metodologia única que permite entregar sites profissionais em apenas 1 dia, 
@@ -484,34 +490,34 @@ const Index = () => {
               </div>
 
               <div className="bg-white rounded-xl p-4 sm:p-6 md:p-8 shadow-lg">
-                <h4 className="font-bold text-gray-900 mb-4 sm:mb-6 text-base sm:text-lg">{t('about.title')} {t('about.titleHighlight')}</h4>
+                <h4 className="font-bold text-gray-900 mb-4 sm:mb-6 text-base sm:text-lg">Expertise Internacional</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                   <div className="flex items-start space-x-3">
                     <Target className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600 mt-1 flex-shrink-0" />
                     <div>
-                      <div className="font-semibold text-gray-900 text-sm sm:text-base">{t('about.fastResults')}</div>
-                      <div className="text-xs sm:text-sm text-gray-500">{t('about.fastResultsDesc')}</div>
+                      <div className="font-semibold text-gray-900 text-sm sm:text-base">Resultados Rápidos</div>
+                      <div className="text-xs sm:text-sm text-gray-500">Sites entregues em 1 dia</div>
                     </div>
                   </div>
                   <div className="flex items-start space-x-3">
                     <Users className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600 mt-1 flex-shrink-0" />
                     <div>
-                      <div className="font-semibold text-gray-900 text-sm sm:text-base">{t('about.globalService')}</div>
-                      <div className="text-xs sm:text-sm text-gray-500">{t('about.globalServiceDesc')}</div>
+                      <div className="font-semibold text-gray-900 text-sm sm:text-base">Atendimento Global</div>
+                      <div className="text-xs sm:text-sm text-gray-500">4 países atendidos</div>
                     </div>
                   </div>
                   <div className="flex items-center space-x-3">
                     <Award className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600 flex-shrink-0" />
                     <div>
-                      <div className="font-semibold text-gray-900 text-sm sm:text-base">{t('about.sitesCreated')}</div>
-                      <div className="text-xs sm:text-sm text-gray-500">{t('about.sitesCreatedDesc')}</div>
+                      <div className="font-semibold text-gray-900 text-sm sm:text-base">200+ Sites Criados</div>
+                      <div className="text-xs sm:text-sm text-gray-500">Alta taxa de conversão</div>
                     </div>
                   </div>
                   <div className="flex items-center space-x-3">
                     <Clock className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600 flex-shrink-0" />
                     <div>
-                      <div className="font-semibold text-gray-900 text-sm sm:text-base">{t('about.delivery24h')}</div>
-                      <div className="text-xs sm:text-sm text-gray-500">{t('about.delivery24hDesc')}</div>
+                      <div className="font-semibold text-gray-900 text-sm sm:text-base">Entrega em 24h</div>
+                      <div className="text-xs sm:text-sm text-gray-500">Metodologia exclusiva</div>
                     </div>
                   </div>
                 </div>
@@ -528,10 +534,10 @@ const Index = () => {
         <div className="w-full max-w-7xl mx-auto">
           <div className="text-center mb-12 sm:mb-16 md:mb-20">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 sm:mb-6 px-2 sm:px-0">
-              {t('testimonials.title')} <span className="text-blue-600">{t('testimonials.titleHighlight')}</span>
+              Resultados Comprovados por <span className="text-blue-600">Clientes Reais</span>
             </h2>
             <p className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-600 px-4 sm:px-6 lg:px-0">
-              {t('testimonials.subtitle')}
+              Depoimentos reais sobre a entrega em 1 dia
             </p>
           </div>
 
@@ -629,10 +635,10 @@ const Index = () => {
         <div className="w-full max-w-7xl mx-auto">
           <div className="text-center mb-12 sm:mb-16 md:mb-20">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 sm:mb-6 px-2 sm:px-0">
-              {t('faq.title')} <span className="text-blue-600">{t('faq.titleHighlight')}</span>
+              Perguntas <span className="text-blue-600">Frequentes</span>
             </h2>
             <p className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto px-4 sm:px-6 lg:px-0">
-              {t('faq.subtitle')}
+              Tire suas dúvidas sobre nossos serviços de criação de sites e marketing digital
             </p>
           </div>
 
@@ -723,7 +729,8 @@ const Index = () => {
                 <span className="text-lg sm:text-xl md:text-2xl font-bold">IAC Marketing</span>
               </div>
               <p className="text-gray-400 mb-6 max-w-md mx-auto sm:mx-0 text-sm sm:text-base leading-relaxed">
-                {t('footer.desc')}
+                Transformando negócios através de sites profissionais entregues em 1 dia. 
+                Presença internacional com foco em resultados rápidos.
               </p>
               <div className="flex justify-center sm:justify-start space-x-3 sm:space-x-4 mb-6 sm:mb-8">
                 <div className="bg-gray-800 p-2 sm:p-3 rounded-lg">
@@ -749,28 +756,28 @@ const Index = () => {
             </div>
             
             <div className="text-center sm:text-left">
-              <h4 className="font-bold mb-4 sm:mb-6 text-base sm:text-lg">{t('footer.services')}</h4>
+              <h4 className="font-bold mb-4 sm:mb-6 text-base sm:text-lg">Serviços</h4>
               <ul className="space-y-2 sm:space-y-3 text-gray-400 text-sm sm:text-base">
-                <li>{t('footer.sites1day')}</li>
-                <li>{t('footer.paidTraffic')}</li>
-                <li>{t('footer.mediaProduction')}</li>
-                <li>{t('footer.digitalConsulting')}</li>
+                <li>Sites em 1 Dia</li>
+                <li>Tráfego Pago</li>
+                <li>Produção de Mídia</li>
+                <li>Consultoria Digital</li>
               </ul>
             </div>
             
             <div className="text-center sm:text-left">
-              <h4 className="font-bold mb-4 sm:mb-6 text-base sm:text-lg">{t('footer.contact')}</h4>
+              <h4 className="font-bold mb-4 sm:mb-6 text-base sm:text-lg">Contato</h4>
               <ul className="space-y-2 sm:space-y-3 text-gray-400 text-sm sm:text-base">
                 <li>Telefone: +55 (11) 95213-7004</li>
-                <li>{t('footer.delivery24h')}</li>
-                <li>{t('footer.internationalService')}</li>
-                <li>{t('footer.fullSupport')}</li>
+                <li>Entrega em 24h</li>
+                <li>Atendimento Internacional</li>
+                <li>Suporte Completo</li>
               </ul>
             </div>
           </div>
           
           <div className="border-t border-gray-800 mt-8 sm:mt-12 md:mt-16 pt-6 sm:pt-8 md:pt-10 text-center text-gray-400 text-xs sm:text-sm md:text-base">
-            <p>{t('footer.copyright')}</p>
+            <p>&copy; 2025 IAC Marketing. Todos os direitos reservados. Sites profissionais entregues em 1 dia.</p>
           </div>
         </div>
       </footer>
