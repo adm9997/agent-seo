@@ -1,7 +1,7 @@
 import React from 'react';
 import { MessageCircle } from 'lucide-react';
 
-const WHATSAPP_URL = 'https://wa.me/5511952137004?text=ola%20tudo%20bem';
+const WHATSAPP_URL = 'https://wa.me/5511952137004?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento.';
 
 const WhatsAppFloatingButton = () => {
   return (

@@ -47,7 +47,7 @@ _Enviado pelo formulário do site IAC Marketing_
   const handleWhatsAppRedirect = (callback?: () => void) => {
     if (isFormSubmitted) {
       // Se o formulário foi enviado, redireciona para o WhatsApp
-      const whatsappUrl = `https://wa.me/5511952137004?text=${encodeURIComponent('ola tudo bem')}`;
+      const whatsappUrl = `https://wa.me/5511952137004?text=${encodeURIComponent('Olá, gostaria de um orçamento.')}`;
       window.open(whatsappUrl, '_blank');
     } else {
       // Se não foi enviado, abre o modal
