@@ -30,7 +30,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
           return;
         }
 
-        const response = await fetch('https://api.ipinfo.io/lite?token=60c661db2a4017', {
+        const response = await fetch('https://ipinfo.io/json?token=60c661db2a4017', {
           signal: AbortSignal.timeout(3000),
         });
         const data = await response.json();
