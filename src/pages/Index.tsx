@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArrowRight, Clock, CheckCircle, Zap, TrendingUp, Globe, Star, MapPin, Users, Target, Award, Menu, X, PenTool, Instagram } from 'lucide-react';
 
+import LanguageSelector from '../components/LanguageSelector';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import LazySection from '../components/LazySection';
 import PerformanceMonitor from '../components/PerformanceMonitor';
@@ -13,6 +14,7 @@ import CriticalCSS from '../components/CriticalCSS';
 import { preloadResource, prefetchResource, reportWebVitals } from '../utils/performance';
 import { getLCP, getFID, getCLS } from '../utils/webVitals';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useLocalizedPath } from '@/hooks/useLocalizedPath';
 
 
 // Lazy loading para componentes não-críticos
@@ -20,7 +22,8 @@ const ContactForm = lazy(() => import('../components/ContactForm'));
 const Index = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const isMobile = useMediaQuery('(max-width: 768px)');
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
+  const localePath = useLocalizedPath();
 
   // Register Service Worker and Performance optimizations
   useEffect(() => {
@@ -121,10 +124,10 @@ const Index = () => {
             {/* Desktop Menu */}
             <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
               <a href="#services" className="text-gray-700 hover:text-blue-600 transition-colors">{t('nav.services')}</a>
-              <Link to="/blog" className="text-gray-700 hover:text-blue-600 transition-colors">{t('nav.blog')}</Link>
-              <a href="#diferencial" className="text-gray-700 hover:text-blue-600 transition-colors">{t('nav.about')}</a>
-              <a href="#about" className="text-gray-700 hover:text-blue-600 transition-colors">{t('nav.about')}</a>
+              <Link to={localePath('/blog')} className="text-gray-700 hover:text-blue-600 transition-colors">{t('nav.blog')}</Link>
+               <a href="#about" className="text-gray-700 hover:text-blue-600 transition-colors">{t('nav.about')}</a>
               <a href="#contact" className="text-gray-700 hover:text-blue-600 transition-colors">{t('nav.contact')}</a>
+              <LanguageSelector />
               <Button onClick={scrollToContact} className="bg-blue-600 hover:bg-blue-700 text-sm lg:text-base">
                 {t('footer.requestProposal')}
               </Button>
@@ -139,8 +142,7 @@ const Index = () => {
           {/* Mobile Menu */}
           {isMobileMenuOpen && <div className="md:hidden bg-white border-t border-gray-100 py-4 space-y-4">
               <a href="#services" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">{t('nav.services')}</a>
-              <Link to="/blog" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">{t('nav.blog')}</Link>
-              <a href="#diferencial" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">{t('nav.about')}</a>
+              <Link to={localePath('/blog')} onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">{t('nav.blog')}</Link>
               <a href="#about" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">{t('nav.about')}</a>
               <a href="#contact" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">{t('nav.contact')}</a>
               <div className="px-4">

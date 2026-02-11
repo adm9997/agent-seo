@@ -6,9 +6,9 @@ import { Helmet } from 'react-helmet';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const Servicos = () => {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const scrollToContact = () => {
-    window.location.href = '/contato';
+    window.location.href = `/${locale}/contato`;
   };
 
   return (

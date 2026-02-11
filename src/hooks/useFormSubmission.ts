@@ -5,7 +5,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 export const useFormSubmission = () => {
   const [isFormSubmitted, setIsFormSubmitted] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
 
   const markFormAsSubmitted = () => {
     setIsFormSubmitted(true);

@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, Award, Users, Globe, Target, TrendingUp, Clock, CheckCircle } from 'lucide-react';
 import { Helmet } from 'react-helmet';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 const Sobre = () => {
   return (
