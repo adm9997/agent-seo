@@ -1,12 +1,17 @@
 # SPA Routing for React Router
 /*    /index.html   200
 
-# Specific routes to ensure proper handling
-/blog    /index.html   200
-/blog/*    /index.html   200
+# Language-prefixed routes
+/pt/*    /index.html   200
+/en/*    /index.html   200
+/es/*    /index.html   200
+/fr/*    /index.html   200
+
+# Backward compatibility for old routes
 /servicos    /index.html   200
 /sobre    /index.html   200
 /contato    /index.html   200
+/quiz    /index.html   200
 
 # Static assets should be served directly
 /static/*    /static/:splat   200
