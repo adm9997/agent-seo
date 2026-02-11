@@ -97,6 +97,16 @@ export const translations: Record<Locale, Record<string, string>> = {
 
     // Contact Form
     'contact.title': 'Solicitar Proposta',
+
+    // Serviços
+    'services.subtitle.long': 'Criamos sites profissionais para restaurantes, petshops, delivery, clínicas, consultórios e lojas de bairro. Coloque seu site no ar hoje mesmo e potencialize seus resultados com Google Ads, Meta Ads, Google Meu Negócio e produção de conteúdo. Com mais de 200 projetos realizados, desenvolvemos soluções personalizadas que geram resultados reais para o seu negócio.',
+    
+    // Blog
+    'blog.section1.title': 'Por Que Seu Negócio Precisa de um Site Profissional?',
+    'blog.credibility': 'Credibilidade Instantânea: Um site profissional transmite confiança aos seus clientes. Quando alguém pesquisa seu negócio no Google, ter um site bem estruturado faz toda a diferença na decisão de compra. Estudos mostram que 75% dos consumidores julgam a credibilidade de uma empresa baseado no design do seu site.',
+    'blog.visibility': 'Visibilidade Online 24/7: Seu site trabalha para você mesmo quando você está dormindo. Clientes podem encontrar informações sobre seus serviços, fazer pedidos online, agendar consultas e entrar em contato a qualquer hora do dia. Isso significa mais vendas e menos trabalho manual para você.',
+    'blog.compete': 'Competir com Grandes Empresas: Ter um site profissional coloca seu pequeno negócio no mesmo nível das grandes empresas. Seus clientes não vão perceber que você é uma empresa menor quando tiver uma presença digital forte e bem estruturada.',
+    'blog.findability': 'Facilitar Encontrabilidade: Com um site bem estruturado e presença digital ativa, seus clientes da região vão te encontrar mais facilmente no Google quando pesquisarem por serviços como os seus. Isso significa mais clientes qualificados entrando em contato.',
   },
 
   en: {
@@ -184,6 +194,16 @@ export const translations: Record<Locale, Record<string, string>> = {
     'whatsapp.message': 'Hello, I would like a quote.',
 
     'contact.title': 'Request a Proposal',
+
+    // Services
+    'services.subtitle.long': 'We create professional websites for restaurants, pet shops, delivery services, clinics, medical offices and neighborhood stores. Get your site live today and boost your results with Google Ads, Meta Ads, Google My Business and media production. With over 200 completed projects, we develop personalized solutions that generate real results for your business.',
+    
+    // Blog
+    'blog.section1.title': 'Why Your Business Needs a Professional Website?',
+    'blog.credibility': 'Instant Credibility: A professional website conveys trust to your customers. When someone searches for your business on Google, having a well-structured website makes all the difference in their purchase decision. Studies show that 75% of consumers judge a company\'s credibility based on website design.',
+    'blog.visibility': 'Online Visibility 24/7: Your website works for you even when you\'re sleeping. Customers can find information about your services, place orders online, schedule appointments and contact you anytime. This means more sales and less manual work for you.',
+    'blog.compete': 'Compete with Large Companies: Having a professional website puts your small business on the same level as large companies. Your customers won\'t notice you\'re a smaller company when you have a strong and well-structured digital presence.',
+    'blog.findability': 'Improve Findability: With a well-structured website and active digital presence, your regional customers will find you more easily on Google when searching for services like yours. This means more qualified customers contacting you.',
   },
 
   es: {
@@ -271,6 +291,16 @@ export const translations: Record<Locale, Record<string, string>> = {
     'whatsapp.message': 'Hola, me gustaría un presupuesto.',
 
     'contact.title': 'Solicitar Propuesta',
+
+    // Services
+    'services.subtitle.long': 'Creamos sitios web profesionales para restaurantes, tiendas de mascotas, servicios de entrega, clínicas, consultorios y tiendas de barrio. Pon tu sitio en línea hoy y potencia tus resultados con Google Ads, Meta Ads, Google Mi Negocio y producción de contenido. Con más de 200 proyectos realizados, desarrollamos soluciones personalizadas que generan resultados reales para tu negocio.',
+    
+    // Blog
+    'blog.section1.title': '¿Por Qué Tu Negocio Necesita un Sitio Web Profesional?',
+    'blog.credibility': 'Credibilidad Instantánea: Un sitio web profesional transmite confianza a tus clientes. Cuando alguien busca tu negocio en Google, tener un sitio bien estructurado hace toda la diferencia en la decisión de compra. Los estudios muestran que el 75% de los consumidores juzgan la credibilidad de una empresa en función del diseño de su sitio web.',
+    'blog.visibility': 'Visibilidad en Línea 24/7: Tu sitio web trabaja para ti incluso cuando estás durmiendo. Los clientes pueden encontrar información sobre tus servicios, realizar pedidos en línea, agendar consultas y contactarte en cualquier momento. Esto significa más ventas y menos trabajo manual para ti.',
+    'blog.compete': 'Competir con Grandes Empresas: Tener un sitio web profesional coloca tu pequeño negocio al mismo nivel que las grandes empresas. Tus clientes no notarán que eres una empresa más pequeña cuando tengas una presencia digital fuerte y bien estructurada.',
+    'blog.findability': 'Mejorar la Encontrabilidad: Con un sitio web bien estructurado y presencia digital activa, tus clientes de la región te encontrarán más fácilmente en Google cuando busquen servicios como los tuyos. Esto significa más clientes calificados contactándote.',
   },
 
   fr: {
@@ -358,6 +388,16 @@ export const translations: Record<Locale, Record<string, string>> = {
     'whatsapp.message': 'Bonjour, je souhaiterais un devis.',
 
     'contact.title': 'Demander un Devis',
+
+    // Services
+    'services.subtitle.long': 'Nous créons des sites web professionnels pour les restaurants, les animaleries, les services de livraison, les cliniques, les cabinets médicaux et les petits commerces. Mettez votre site en ligne aujourd\'hui et boostez vos résultats avec Google Ads, Meta Ads, Google My Business et production de contenu. Avec plus de 200 projets réalisés, nous développons des solutions personnalisées qui génèrent des résultats réels pour votre entreprise.',
+    
+    // Blog
+    'blog.section1.title': 'Pourquoi Votre Entreprise a-t-elle Besoin d\'un Site Web Professionnel ?',
+    'blog.credibility': 'Crédibilité Instantanée : Un site web professionnel inspire confiance à vos clients. Quand quelqu\'un recherche votre entreprise sur Google, avoir un site bien structuré fait toute la différence dans leur décision d\'achat. Les études montrent que 75% des consommateurs jugent la crédibilité d\'une entreprise en fonction de la conception de son site web.',
+    'blog.visibility': 'Visibilité en Ligne 24/7 : Votre site web travaille pour vous même quand vous dormez. Les clients peuvent trouver des informations sur vos services, passer des commandes en ligne, prendre des rendez-vous et vous contacter à tout moment. Cela signifie plus de ventes et moins de travail manuel pour vous.',
+    'blog.compete': 'Concurrencer les Grandes Entreprises : Avoir un site web professionnel met votre petite entreprise au même niveau que les grandes entreprises. Vos clients ne remarqueront pas que vous êtes une plus petite entreprise quand vous avez une présence numérique forte et bien structurée.',
+    'blog.findability': 'Améliorer la Trouvabilité : Avec un site web bien structuré et une présence numérique active, vos clients locaux vous trouveront plus facilement sur Google quand ils rechercheront des services comme les vôtres. Cela signifie plus de clients qualifiés vous contactant.',
   },
 };
 

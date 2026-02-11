@@ -3,8 +3,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, TrendingUp, MapPin, PenTool, Globe, Target, Users, BarChart3, Zap, CheckCircle, Star, Clock, Phone, Utensils, Heart, ShoppingBag, Car, Home } from 'lucide-react';
 import { Helmet } from 'react-helmet';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 const Servicos = () => {
+  const { t } = useLanguage();
   const scrollToContact = () => {
     window.location.href = '/contato';
   };
@@ -47,10 +49,7 @@ const Servicos = () => {
                 Nossos Serviços
               </h1>
               <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
-                Criamos sites profissionais para <strong>restaurantes, petshops, delivery, clínicas, consultórios e lojas de bairro</strong>. 
-                Coloque seu site no ar hoje mesmo e potencialize seus resultados com Google Ads, Meta Ads, 
-                Google Meu Negócio e produção de conteúdo. Com mais de 200 projetos realizados, desenvolvemos soluções personalizadas que geram 
-                resultados reais para o seu negócio.
+                {t('services.subtitle.long')}
               </p>
             </div>
           </div>
@@ -69,27 +68,19 @@ const Servicos = () => {
 
             <div className="grid lg:grid-cols-2 gap-12 mb-16">
               <div className="space-y-6">
-                <h3 className="text-2xl font-bold text-gray-900">Por Que Seu Negócio Precisa de um Site Profissional?</h3>
+                <h3 className="text-2xl font-bold text-gray-900">{t('blog.section1.title')}</h3>
                 <div className="space-y-4 text-gray-600">
                   <p className="text-base leading-relaxed">
-                    <strong>Credibilidade Instantânea:</strong> Um site profissional transmite confiança aos seus clientes. Quando alguém 
-                    pesquisa seu negócio no Google, ter um site bem estruturado faz toda a diferença na decisão de compra. Estudos mostram 
-                    que 75% dos consumidores julgam a credibilidade de uma empresa baseado no design do seu site.
+                    <strong>{t('blog.credibility').split(':')[0]}:</strong> {t('blog.credibility').split(': ')[1]}
                   </p>
                   <p className="text-base leading-relaxed">
-                    <strong>Visibilidade Online 24/7:</strong> Seu site trabalha para você mesmo quando você está dormindo. Clientes podem 
-                    encontrar informações sobre seus serviços, fazer pedidos online, agendar consultas e entrar em contato a qualquer hora 
-                    do dia. Isso significa mais vendas e menos trabalho manual para você.
+                    <strong>{t('blog.visibility').split(':')[0]}:</strong> {t('blog.visibility').split(': ')[1]}
                   </p>
                   <p className="text-base leading-relaxed">
-                    <strong>Competir com Grandes Empresas:</strong> Ter um site profissional coloca seu pequeno negócio no mesmo nível 
-                    das grandes empresas. Seus clientes não vão perceber que você é uma empresa menor quando tiver uma presença digital 
-                    forte e bem estruturada.
+                    <strong>{t('blog.compete').split(':')[0]}:</strong> {t('blog.compete').split(': ')[1]}
                   </p>
                   <p className="text-base leading-relaxed">
-                    <strong>Facilitar Encontrabilidade:</strong> Com um site bem estruturado e presença digital ativa, seus clientes da região vão te 
-                    encontrar mais facilmente no Google quando pesquisarem por serviços como os seus. Isso significa mais clientes 
-                    qualificados entrando em contato.
+                    <strong>{t('blog.findability').split(':')[0]}:</strong> {t('blog.findability').split(': ')[1]}
                   </p>
                 </div>
               </div>
