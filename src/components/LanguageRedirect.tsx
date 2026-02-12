@@ -23,13 +23,13 @@ const LanguageRedirect = () => {
         return;
       }
 
-      // 3. Geolocation detection via IPinfo
+      // 3. Geolocation detection via IPinfo Lite
       try {
-        const response = await fetch('https://ipinfo.io/json?token=60c661db2a4017', {
+        const response = await fetch('https://ipinfo.io/lite?token=60c661db2a4017', {
           signal: AbortSignal.timeout(3000),
         });
-        const data = await response.json();
-        const country = data.country_code || data.country || 'BR';
+        const text = await response.text();
+        const country = text.trim() || 'BR';
         const locale = getLocaleFromCountry(country);
         sessionStorage.setItem('user_locale', locale);
         sessionStorage.setItem('user_country', country);
