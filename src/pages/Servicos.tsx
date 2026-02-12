@@ -7,6 +7,12 @@ import { useLanguage } from '@/contexts/LanguageContext';
 
 const Servicos = () => {
   const { t, locale } = useLanguage();
+  const whatsappUrl = `https://wa.me/5511952137004?text=${encodeURIComponent(t('whatsapp.message'))}`;
+  
+  const openWhatsApp = () => {
+    window.open(whatsappUrl, '_blank');
+  };
+  
   const scrollToContact = () => {
     window.location.href = `/${locale}/contato`;
   };
@@ -113,7 +119,7 @@ const Servicos = () => {
                   <p className="mb-4">
                     Nossos clientes relatam aumento médio de 40% nas vendas após colocarem o site no ar.
                   </p>
-                  <Button onClick={scrollToContact} className="bg-white text-green-600 hover:bg-gray-100 font-bold">
+                  <Button onClick={openWhatsApp} className="bg-white text-green-600 hover:bg-gray-100 font-bold">
                     Quero Meu Site Hoje
                     <ArrowRight className="ml-2 w-4 h-4" />
                   </Button>
@@ -560,11 +566,11 @@ const Servicos = () => {
               Fortaleça sua identidade online e conquiste mais clientes. Solicite agora seu site personalizado em 24h!
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Button onClick={scrollToContact} size="lg" className="bg-white text-blue-600 hover:bg-gray-100 font-bold px-8 py-4">
+              <Button onClick={openWhatsApp} size="lg" className="bg-white text-blue-600 hover:bg-gray-100 font-bold px-8 py-4">
                 Quero Meu Site Hoje
                 <Clock className="ml-2 w-5 h-5" />
               </Button>
-              <Button onClick={scrollToContact} size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-blue-600 px-8 py-4">
+              <Button onClick={openWhatsApp} size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-blue-600 px-8 py-4">
                 Falar com Nossa Equipe
                 <Phone className="ml-2 w-5 h-5" />
               </Button>

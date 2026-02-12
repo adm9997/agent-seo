@@ -26,8 +26,11 @@ const Navigation = () => {
     setIsMobileMenuOpen(false);
   };
 
-  const scrollToContact = () => {
-    scrollToSection('contact');
+  const whatsappUrl = `https://wa.me/5511952137004?text=${encodeURIComponent(t('whatsapp.message'))}`;
+  
+  const openWhatsApp = () => {
+    window.open(whatsappUrl, '_blank');
+    setIsMobileMenuOpen(false);
   };
 
   const toggleMobileMenu = () => {
@@ -58,7 +61,7 @@ const Navigation = () => {
               {t('nav.contact')}
             </Link>
             <LanguageSelector />
-            <Button onClick={scrollToContact} className="bg-blue-600 hover:bg-blue-700">
+            <Button onClick={openWhatsApp} className="bg-blue-600 hover:bg-blue-700">
               {t('nav.cta')}
             </Button>
           </div>
@@ -66,7 +69,7 @@ const Navigation = () => {
           {/* Mobile Menu Button */}
           <div className="md:hidden flex items-center space-x-2">
             <LanguageSelector />
-            <Button onClick={scrollToContact} size="sm" className="bg-blue-600 hover:bg-blue-700 mr-2">
+            <Button onClick={openWhatsApp} size="sm" className="bg-blue-600 hover:bg-blue-700 mr-2">
               {t('nav.mobileCta')}
             </Button>
             <button

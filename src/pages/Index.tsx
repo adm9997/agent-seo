@@ -68,6 +68,13 @@ const Index = () => {
       });
     }
   }, []);
+  const whatsappUrl = `https://wa.me/5511952137004?text=${encodeURIComponent(t('whatsapp.message'))}`;
+  
+  const openWhatsApp = () => {
+    window.open(whatsappUrl, '_blank');
+    setIsMobileMenuOpen(false);
+  };
+  
   const scrollToContact = () => {
     const contactSection = document.getElementById('contact');
     if (contactSection) {
@@ -127,7 +134,7 @@ const Index = () => {
                <a href="#about" className="text-gray-700 hover:text-blue-600 transition-colors">{t('nav.about')}</a>
               <a href="#contact" className="text-gray-700 hover:text-blue-600 transition-colors">{t('nav.contact')}</a>
               <LanguageSelector />
-              <Button onClick={scrollToContact} className="bg-blue-600 hover:bg-blue-700 text-sm lg:text-base">
+              <Button onClick={openWhatsApp} className="bg-blue-600 hover:bg-blue-700 text-sm lg:text-base">
                 {t('footer.requestProposal')}
               </Button>
             </div>
@@ -144,7 +151,7 @@ const Index = () => {
               <a href="#about" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">{t('nav.about')}</a>
               <a href="#contact" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">{t('nav.contact')}</a>
               <div className="px-4">
-                <Button onClick={scrollToContact} className="w-full bg-blue-600 hover:bg-blue-700">
+                <Button onClick={openWhatsApp} className="w-full bg-blue-600 hover:bg-blue-700">
                   {t('footer.requestProposal')}
                 </Button>
               </div>
@@ -178,7 +185,7 @@ const Index = () => {
               </div>
               
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start px-2 sm:px-4 lg:px-0">
-                <Button onClick={scrollToContact} size="lg" className="bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white px-6 sm:px-8 py-4 sm:py-5 rounded-lg group w-full sm:w-auto text-sm sm:text-base">
+                <Button onClick={openWhatsApp} size="lg" className="bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white px-6 sm:px-8 py-4 sm:py-5 rounded-lg group w-full sm:w-auto text-sm sm:text-base">
                   {t('hero.cta')}
                   <ArrowRight className="ml-2 w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
@@ -299,7 +306,7 @@ const Index = () => {
                 {t('diff.cta.desc')}
               </p>
               <div className="flex justify-center px-2 sm:px-0">
-                <Button onClick={scrollToContact} size="lg" className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-6 sm:px-8 py-4 sm:py-5 w-full sm:w-auto text-sm sm:text-base">
+                <Button onClick={openWhatsApp} size="lg" className="bg-white text-orange-600 hover:bg-gray-100 font-bold px-6 sm:px-8 py-4 sm:py-5 w-full sm:w-auto text-sm sm:text-base">
                   {t('diff.cta.button')}
                 </Button>
               </div>
