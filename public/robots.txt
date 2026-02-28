@@ -1,12 +1,9 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
-Disallow: /_next/
 Disallow: /api/
-Disallow: /agente-ia$
 
 # Allow specific pages
-Allow: /blog
 Allow: /servicos
 Allow: /sobre
 Allow: /contato

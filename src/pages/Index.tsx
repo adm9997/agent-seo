@@ -14,7 +14,6 @@ import CriticalCSS from '../components/CriticalCSS';
 import { preloadResource, prefetchResource, reportWebVitals } from '../utils/performance';
 import { getLCP, getFID, getCLS } from '../utils/webVitals';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useLocalizedPath } from '@/hooks/useLocalizedPath';
 
 
 // Lazy loading para componentes não-críticos
@@ -22,8 +21,7 @@ const ContactForm = lazy(() => import('../components/ContactForm'));
 const Index = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const isMobile = useMediaQuery('(max-width: 768px)');
-  const { t, locale } = useLanguage();
-  const localePath = useLocalizedPath();
+  const { t } = useLanguage();
 
   // Register Service Worker and Performance optimizations
   useEffect(() => {
@@ -90,30 +88,20 @@ const Index = () => {
   return <div className="min-h-screen bg-white overflow-x-hidden">
       {/* Meta Tags */}
       <Helmet>
-        <title>Criação de Sites Profissionais em 24h | IAC Marketing Digital</title>
-        <meta name="description" content="Sites profissionais prontos em até 24 horas. Modernos, rápidos e focados em conversão. Mais de 200 sites entregues. Fale conosco pelo WhatsApp." />
+        <title>{t('hero.title1')} {t('hero.title2')} | IAC Marketing Digital</title>
+        <meta name="description" content={t('diff.subtitle')} />
         <link rel="canonical" href="https://iacmarketing.digital/" />
-        
-        {/* Keywords */}
-        <meta name="keywords" content="criação de sites, site profissional, site em 24 horas, criar site para empresa, site para negócio, marketing digital, tráfego pago, google ads" />
-        
-        {/* Open Graph Tags */}
-        <meta property="og:title" content="Criação de Sites Profissionais em 24h | IAC Marketing Digital" />
-        <meta property="og:description" content="Sites profissionais prontos em até 24 horas. Modernos, rápidos e focados em conversão. Mais de 200 sites entregues." />
+        <meta property="og:title" content={`${t('hero.title1')} ${t('hero.title2')} | IAC Marketing Digital`} />
+        <meta property="og:description" content={t('diff.subtitle')} />
         <meta property="og:url" content="https://iacmarketing.digital/" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
-        
-        {/* Twitter Card Tags */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Sites Profissionais em 24h | IAC Marketing Digital" />
-        <meta name="twitter:description" content="Seu site profissional pronto em até 24 horas. Modernos, rápidos e focados em conversão. Fale conosco!" />
+        <meta name="twitter:title" content={`${t('hero.title1')} | IAC Marketing Digital`} />
+        <meta name="twitter:description" content={t('diff.subtitle')} />
         <meta name="twitter:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
-        
-        {/* Additional Tags */}
         <meta name="robots" content="index, follow" />
         <meta name="author" content="IAC Marketing" />
-        <meta name="language" content="pt-BR" />
       </Helmet>
       
       <CriticalCSS />

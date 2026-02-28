@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
 import { useLanguage, SUPPORTED_LOCALES } from '@/contexts/LanguageContext';
 import { Locale } from '@/i18n/translations';
 import { Globe } from 'lucide-react';
@@ -12,9 +11,7 @@ const LOCALE_LABELS: Record<Locale, { flag: string; label: string }> = {
 };
 
 const LanguageSelector = () => {
-  const { locale } = useLanguage();
-  const navigate = useNavigate();
-  const location = useLocation();
+  const { locale, setLocale } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -29,9 +26,7 @@ const LanguageSelector = () => {
   }, []);
 
   const handleChange = (newLocale: Locale) => {
-    const pathWithoutLang = location.pathname.replace(/^\/(pt|en|es|fr)/, '') || '/';
-    localStorage.setItem('user_locale_preference', newLocale);
-    navigate(`/${newLocale}${pathWithoutLang}${location.search}${location.hash}`);
+    setLocale(newLocale);
     setIsOpen(false);
   };
 
