@@ -52,10 +52,10 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     return detectBrowserLocale();
   });
 
-  // Update <html lang> dynamically
+  // Set <html lang> to pt-BR always
   useEffect(() => {
-    document.documentElement.lang = LOCALE_TO_HTML_LANG[locale];
-  }, [locale]);
+    document.documentElement.lang = 'pt-BR';
+  }, []);
 
   // Async IP-based fallback (runs once, doesn't block render)
   useEffect(() => {

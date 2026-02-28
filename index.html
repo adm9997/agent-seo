@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -168,8 +168,21 @@
       gtag('config', 'G-1Y09CYHFQ5', {
         anonymize_ip: true,
         allow_google_signals: true,
-        allow_ad_personalization_signals: true
+        allow_ad_personalization_signals: true,
+        send_page_view: true,
+        country: 'BR'
       });
+    </script>
+
+    <!-- UTM & GCLID capture -->
+    <script>
+      (function(){
+        var params = new URLSearchParams(window.location.search);
+        ['gclid','utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){
+          var v = params.get(k);
+          if(v) localStorage.setItem(k, v);
+        });
+      })();
     </script>
   </head>
 
@@ -182,15 +195,40 @@
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
     
-    <!-- Meta Pixel Event Tracking -->
+    <!-- Meta Pixel + GA4 Event Tracking -->
     <script>
     document.addEventListener('DOMContentLoaded', function() {
-      // Track WhatsApp clicks
       document.addEventListener('click', function(e) {
-        if (e.target.closest('a[href*="wa.me"]') || e.target.closest('a[href*="whatsapp"]')) {
-          if (typeof fbq !== 'undefined') {
-            fbq('track', 'Contact');
-          }
+        var el = e.target.closest('a[href*="wa.me"], a[href*="whatsapp"], button');
+        if (!el) return;
+        var href = el.getAttribute('href') || '';
+        var isWa = href.indexOf('wa.me') !== -1 || href.indexOf('whatsapp') !== -1;
+        // Also catch buttons that open WhatsApp via onclick/window.open
+        if (!isWa && el.tagName === 'BUTTON') {
+          var oc = el.getAttribute('onclick') || '';
+          if (oc.indexOf('wa.me') === -1 && oc.indexOf('whatsapp') === -1) return;
+          isWa = true;
+        }
+        if (!isWa) return;
+
+        // Facebook Pixel
+        if (typeof fbq !== 'undefined') {
+          fbq('track', 'Contact');
+        }
+
+        // GA4 generate_lead
+        if (typeof gtag !== 'undefined') {
+          gtag('event', 'generate_lead', {
+            method: 'whatsapp',
+            offer: 'criacao_site_24h',
+            country: 'br',
+            page_location: window.location.href,
+            utm_source: localStorage.getItem('utm_source') || '',
+            utm_medium: localStorage.getItem('utm_medium') || '',
+            utm_campaign: localStorage.getItem('utm_campaign') || '',
+            utm_content: localStorage.getItem('utm_content') || '',
+            gclid: localStorage.getItem('gclid') || ''
+          });
         }
       });
     });
