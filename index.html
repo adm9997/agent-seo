@@ -70,7 +70,6 @@
     <!-- DNS Prefetch -->
     <link rel="dns-prefetch" href="//fonts.googleapis.com">
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
-    <link rel="dns-prefetch" href="//www.googletagmanager.com">
     <link rel="dns-prefetch" href="//connect.facebook.net">
     
     <!-- Preconnect to critical origins -->
@@ -87,27 +86,13 @@
     <link rel="preload" as="image" href="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" media="(max-width: 768px)">
     <link rel="preload" as="image" href="/src/assets/delivery-pizza-2025.jpg" media="(max-width: 768px)" type="image/jpeg">
 
-    <!-- Defer analytics for mobile performance -->
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1Y09CYHFQ5"></script>
     <script>
-      // Defer analytics loading on mobile
-      function loadAnalytics() {
-        const script = document.createElement('script');
-        script.async = true;
-        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-1Y09CYHFQ5';
-        document.head.appendChild(script);
-        
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-1Y09CYHFQ5');
-      }
-      
-      // Load after page load on mobile, immediately on desktop
-      if (window.innerWidth <= 768) {
-        window.addEventListener('load', () => setTimeout(loadAnalytics, 1000));
-      } else {
-        loadAnalytics();
-      }
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-1Y09CYHFQ5');
     </script>
 
     <!-- Defer Meta Pixel for mobile performance -->

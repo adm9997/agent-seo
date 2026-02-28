@@ -49,7 +49,7 @@ const MobilePerformanceOptimizer = () => {
     // Defer non-critical JavaScript
     const deferNonCriticalJS = () => {
       // Defer third-party scripts on mobile
-      const scripts = document.querySelectorAll('script[src*="gtag"], script[src*="fbevents"]');
+      const scripts = document.querySelectorAll('script[src*="fbevents"]');
       scripts.forEach(script => {
         if (!script.hasAttribute('defer')) {
           script.setAttribute('defer', '');
@@ -87,15 +87,6 @@ const MobilePerformanceOptimizer = () => {
         
         if (lastEntry && lastEntry.startTime > 2500) {
           console.warn(`Mobile LCP is slow: ${lastEntry.startTime}ms (target: <2500ms)`);
-          
-          // Send warning to analytics if needed
-          if (typeof window !== 'undefined' && 'gtag' in window && typeof (window as any).gtag === 'function') {
-            (window as any).gtag('event', 'performance_warning', {
-              metric: 'LCP',
-              value: lastEntry.startTime,
-              device: 'mobile'
-            });
-          }
         }
       });
       
