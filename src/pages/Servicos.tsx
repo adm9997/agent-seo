@@ -6,7 +6,7 @@ import { Helmet } from 'react-helmet';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const Servicos = () => {
-  const { t, locale } = useLanguage();
+  const { t } = useLanguage();
   const whatsappUrl = `https://wa.me/5511952137004?text=${encodeURIComponent(t('whatsapp.message'))}`;
   
   const openWhatsApp = () => {
@@ -14,7 +14,7 @@ const Servicos = () => {
   };
   
   const scrollToContact = () => {
-    window.location.href = `/${locale}/contato`;
+    window.location.href = '/contato';
   };
 
   return (

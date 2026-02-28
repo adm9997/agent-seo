@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useLocalizedPath } from '@/hooks/useLocalizedPath';
 
 interface QuizOption {
   text: string;
@@ -24,8 +23,6 @@ interface LeadData {
 
 const Quiz = () => {
   const navigate = useNavigate();
-  const localePath = useLocalizedPath();
-  const { locale } = useLanguage();
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
   const [showResult, setShowResult] = useState(false);
@@ -218,7 +215,7 @@ const Quiz = () => {
               textAlign: 'center'
             }}>
               <button 
-                onClick={() => navigate(localePath('/'))}
+                onClick={() => navigate('/')}
                 style={{
                   background: 'rgba(255,255,255,0.2)',
                   border: 'none',
