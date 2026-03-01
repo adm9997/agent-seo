@@ -26,30 +26,8 @@ const Index = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const mobileWrapperRef = useRef<HTMLDivElement>(null);
   const [mobileSpacerHeight, setMobileSpacerHeight] = useState(0);
-  const isDesktop = useMediaQuery('(min-width: 768px)');
+  const isDesktop = useMediaQuery('(min-width: 1024px)');
   const { t } = useLanguage();
-
-  // Mobile header hide-on-scroll
-  const [mobileHeaderVisible, setMobileHeaderVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
-
-  useEffect(() => {
-    if (isDesktop) return;
-    const handleScroll = () => {
-      const current = window.scrollY;
-      if (current <= 50) {
-        setMobileHeaderVisible(true);
-      } else if (current > lastScrollY) {
-        setMobileHeaderVisible(false);
-        setIsMobileMenuOpen(false);
-      } else {
-        setMobileHeaderVisible(true);
-      }
-      setLastScrollY(current);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [isDesktop, lastScrollY]);
 
   // Measure mobile fixed wrapper height for spacer
   useEffect(() => {
@@ -164,82 +142,116 @@ const Index = () => {
       <PerformanceMonitor />
 
       {/* ===================== DESKTOP HORIZONTAL HEADER ===================== */}
-      <header className="hidden md:flex fixed top-0 left-0 right-0 z-50 h-16 items-center justify-between px-10 bg-black/80 backdrop-blur-md border-b border-white/10">
-        {/* Esquerda: Logo + Nome */}
-        <button onClick={() => scrollToSection('hero')} className="flex items-center gap-3">
-          <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="h-8 w-auto" />
-          <span className="text-white font-bold text-lg tracking-wide">IAC Marketing</span>
-        </button>
+      {isDesktop && (
+        <header className="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-xl border-b border-gray-100">
+          <UrgencyBanner />
+          <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
+            <div className="flex items-center justify-between h-16">
+              {/* Logo */}
+              <Link to="/" className="flex items-center space-x-2 shrink-0">
+                <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="w-9 h-9" />
+                <span className="text-lg font-semibold text-blue-900 tracking-[-0.02em]">IAC Marketing</span>
+              </Link>
 
-        {/* Direita: Links horizontais */}
-        <nav className="flex items-center gap-8">
-          {navItems.map(({ label, id }) => (
-            <button
-              key={id}
-              onClick={() => scrollToSection(id)}
-              className="text-white/70 hover:text-white text-sm font-medium tracking-wider uppercase transition-colors"
-            >
-              {label}
-            </button>
-          ))}
-          <LanguageSelector />
-          <button
-            onClick={openWhatsApp}
-            className="ml-4 px-5 py-2 bg-[#f5a623] text-black font-bold text-xs tracking-widest uppercase rounded-lg hover:bg-[#e09520] transition-colors"
-          >
-            {t('nav.cta')}
-          </button>
-        </nav>
-      </header>
+              {/* Nav Links */}
+              <nav className="flex items-center space-x-8">
+                {navItems.map(({ label, id }) => (
+                  <button
+                    key={id}
+                    onClick={() => scrollToSection(id)}
+                    className="text-gray-500 hover:text-gray-900 transition-colors text-[14px] font-medium"
+                  >
+                    {label}
+                  </button>
+                ))}
+              </nav>
 
-      {/* ===================== MOBILE HEADER (hide on scroll down) ===================== */}
-      <div
-        ref={mobileWrapperRef}
-        className={`md:hidden fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          mobileHeaderVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'
-        }`}
-      >
-        <UrgencyBanner />
-        {/* Barra do topo */}
-        <div className="flex items-center justify-between px-5 py-4 bg-black/90 backdrop-blur-md border-b border-white/10">
-          <button onClick={() => scrollToSection('hero')} className="flex items-center gap-2">
-            <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="h-7 w-auto" />
-            <span className="text-white font-bold text-base">IAC Marketing</span>
-          </button>
-          <button onClick={toggleMobileMenu} className="text-white p-1 text-xl">
-            {isMobileMenuOpen ? '✕' : '☰'}
-          </button>
-        </div>
-        {/* Menu dropdown vertical */}
-        {isMobileMenuOpen && (
-          <nav className="flex flex-col bg-black/95 border-b border-white/10">
-            {navItems.map(({ label, id }) => (
-              <button
-                key={id}
-                onClick={() => scrollToSection(id)}
-                className="px-6 py-4 text-white/80 hover:text-white border-b border-white/5 text-sm font-medium tracking-wider uppercase text-left"
-              >
-                {label}
-              </button>
-            ))}
-            <div className="px-6 py-4 flex flex-col gap-3">
-              <LanguageSelector />
-              <button
-                onClick={openWhatsApp}
-                className="block w-full text-center py-3 bg-[#f5a623] text-black font-bold text-xs tracking-widest uppercase rounded-lg"
-              >
-                {t('nav.cta')}
-              </button>
+              {/* Right side */}
+              <div className="flex items-center space-x-4 shrink-0">
+                <LanguageSelector />
+                <Button
+                  onClick={openWhatsApp}
+                  className="bg-blue-600 hover:bg-blue-700 text-sm font-semibold px-5 py-2.5 rounded-xl shadow-lg shadow-blue-600/20"
+                >
+                  {t('nav.cta')}
+                </Button>
+              </div>
             </div>
-          </nav>
-        )}
-      </div>
+          </div>
+        </header>
+      )}
 
-      {/* Mobile spacer */}
-      <div className="md:hidden" style={{ height: mobileSpacerHeight }} />
+      {/* ===================== MOBILE FIXED WRAPPER (Banner + Header) ===================== */}
+      {!isDesktop && (
+        <>
+          {/* Dark overlay when menu is open */}
+          {isMobileMenuOpen && (
+            <div
+              className="fixed inset-0 bg-black/50 z-40"
+              onClick={() => setIsMobileMenuOpen(false)}
+            />
+          )}
+
+          <div ref={mobileWrapperRef} className="fixed top-0 left-0 w-full z-50 flex flex-col">
+            {/* Urgency Banner */}
+            <UrgencyBanner />
+
+            {/* Mobile Header */}
+            <nav className={`w-full transition-all duration-300 ${
+              isScrolled
+                ? 'bg-white shadow-sm border-b border-gray-100/80'
+                : 'bg-white border-b border-gray-100'
+            }`}>
+              <div className="px-5 py-4 flex flex-col items-center space-y-3">
+                {/* Logo */}
+                <Link to="/" className="flex items-center space-x-2">
+                  <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="w-8 h-8" />
+                  <span className="text-base font-semibold text-blue-900 tracking-[-0.02em]">IAC Marketing</span>
+                </Link>
+
+                {/* Hamburger */}
+                <button
+                  onClick={toggleMobileMenu}
+                  className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+                  aria-label="Toggle menu"
+                >
+                  {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                </button>
+              </div>
+
+              {/* Mobile Menu Dropdown */}
+              {isMobileMenuOpen && (
+                <div className="bg-white border-t border-gray-100 px-6 py-5 flex flex-col items-center space-y-4 max-h-[70vh] overflow-y-auto">
+                  {navItems.map(({ label, id }) => (
+                    <button
+                      key={id}
+                      onClick={() => scrollToSection(id)}
+                      className="w-full text-center px-4 py-3 text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors font-medium text-[15px]"
+                    >
+                      {label}
+                    </button>
+                  ))}
+
+                  <LanguageSelector />
+
+                  <Button
+                    onClick={openWhatsApp}
+                    className="w-full bg-blue-600 hover:bg-blue-700 text-sm font-semibold py-3 rounded-xl shadow-lg shadow-blue-600/20"
+                  >
+                    {t('nav.cta')}
+                  </Button>
+                </div>
+              )}
+            </nav>
+          </div>
+
+          {/* Mobile spacer */}
+          <div style={{ height: mobileSpacerHeight }} />
+        </>
+      )}
 
       {/* Desktop spacer for fixed header */}
-      <div className="hidden md:block h-16" />
+      {isDesktop && <div className="h-16" />}
 
       {/* ===================== MAIN CONTENT ===================== */}
       <div>
