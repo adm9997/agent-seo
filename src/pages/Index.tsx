@@ -59,6 +59,35 @@ const Index = () => {
     setIsMobileMenuOpen(false);
   };
 
+  const serviceCards = [
+    { icon: TrendingUp, title: t('services.traffic.title'), desc: t('services.traffic.desc'), bgClass: 'bg-green-50', iconClass: 'text-green-600', hoverBg: 'group-hover:bg-green-600' },
+    { icon: Search, title: t('services.seo.title'), desc: t('services.seo.desc'), bgClass: 'bg-blue-50', iconClass: 'text-blue-600', hoverBg: 'group-hover:bg-blue-600' },
+    { icon: FileText, title: t('services.content.title'), desc: t('services.content.desc'), bgClass: 'bg-orange-50', iconClass: 'text-orange-600', hoverBg: 'group-hover:bg-orange-600' },
+    { icon: BarChart3, title: t('services.automation.title'), desc: t('services.automation.desc'), bgClass: 'bg-purple-50', iconClass: 'text-purple-600', hoverBg: 'group-hover:bg-purple-600' },
+    { icon: PenTool, title: t('services.media.title'), desc: t('services.media.desc'), bgClass: 'bg-red-50', iconClass: 'text-red-600', hoverBg: 'group-hover:bg-red-600' },
+    { icon: MessageSquare, title: t('services.whatsapp.title'), desc: t('services.whatsapp.desc'), bgClass: 'bg-emerald-50', iconClass: 'text-emerald-600', hoverBg: 'group-hover:bg-emerald-600' },
+  ];
+
+  const testimonials = [
+    { initials: 'MC', name: t('testimonials.1.name'), role: t('testimonials.1.role'), text: t('testimonials.1.text'), bgClass: 'bg-blue-50', textClass: 'text-blue-600' },
+    { initials: 'JS', name: t('testimonials.2.name'), role: t('testimonials.2.role'), text: t('testimonials.2.text'), bgClass: 'bg-green-50', textClass: 'text-green-600' },
+    { initials: 'AR', name: t('testimonials.3.name'), role: t('testimonials.3.role'), text: t('testimonials.3.text'), bgClass: 'bg-purple-50', textClass: 'text-purple-600' },
+    { initials: 'CR', name: t('testimonials.4.name'), role: t('testimonials.4.role'), text: t('testimonials.4.text'), bgClass: 'bg-orange-50', textClass: 'text-orange-600' },
+  ];
+
+  const faqItems = Array.from({ length: 6 }, (_, i) => ({
+    q: t(`faq.${i + 1}.q`),
+    a: t(`faq.${i + 1}.a`),
+  }));
+
+  const featuredItems = [
+    t('services.featured.item1'),
+    t('services.featured.item2'),
+    t('services.featured.item3'),
+    t('services.featured.item4'),
+    t('services.featured.item5'),
+  ];
+
   return (
     <div className="min-h-screen bg-white overflow-x-hidden">
       <Helmet>
@@ -91,7 +120,7 @@ const Index = () => {
           : 'bg-white/95 backdrop-blur-md border-b border-gray-100'
       }`}>
         <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
-          <div className="flex justify-between items-center h-[72px]">
+          <div className="flex justify-between items-center h-[80px]">
             {/* Logo */}
             <Link to="/" className="flex items-center space-x-3 shrink-0">
               <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="w-9 h-9" />
@@ -101,16 +130,16 @@ const Index = () => {
             {/* Desktop Center Nav */}
             <div className="hidden lg:flex items-center space-x-10">
               <button onClick={() => scrollToSection('services')} className="text-gray-500 hover:text-gray-900 transition-colors text-[15px] font-medium tracking-[-0.01em]">
-                Serviços
+                {t('nav.services')}
               </button>
               <button onClick={() => scrollToSection('diferencial')} className="text-gray-500 hover:text-gray-900 transition-colors text-[15px] font-medium tracking-[-0.01em]">
-                Diferencial
+                {t('nav.differentials')}
               </button>
               <button onClick={() => scrollToSection('about')} className="text-gray-500 hover:text-gray-900 transition-colors text-[15px] font-medium tracking-[-0.01em]">
-                Sobre
+                {t('nav.about')}
               </button>
               <button onClick={() => scrollToSection('contact')} className="text-gray-500 hover:text-gray-900 transition-colors text-[15px] font-medium tracking-[-0.01em]">
-                Contato
+                {t('nav.contact')}
               </button>
             </div>
 
@@ -121,7 +150,7 @@ const Index = () => {
                 onClick={openWhatsApp} 
                 className="bg-blue-600 hover:bg-blue-700 text-sm font-semibold tracking-wide px-6 py-2.5 rounded-xl shadow-lg shadow-blue-600/20 hover:shadow-blue-600/30 transition-all duration-300"
               >
-                Quero meu site em 24h
+                {t('nav.cta')}
               </Button>
             </div>
 
@@ -129,7 +158,7 @@ const Index = () => {
             <div className="lg:hidden flex items-center gap-2 shrink-0">
               <LanguageSelector />
               <Button onClick={openWhatsApp} size="sm" className="bg-blue-600 hover:bg-blue-700 text-xs px-3 py-1.5 h-8 rounded-lg font-semibold shrink-0">
-                Site em 24h
+                {t('nav.mobileCta')}
               </Button>
               <button onClick={toggleMobileMenu} className="p-2 rounded-lg hover:bg-gray-100 transition-colors" aria-label="Toggle menu">
                 {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -141,16 +170,16 @@ const Index = () => {
           {isMobileMenuOpen && (
             <div className="lg:hidden bg-white border-t border-gray-100 py-3 space-y-1 -mx-6 px-6">
               <button onClick={() => scrollToSection('services')} className="block w-full text-left px-4 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors font-medium text-[15px]">
-                Serviços
+                {t('nav.services')}
               </button>
               <button onClick={() => scrollToSection('diferencial')} className="block w-full text-left px-4 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors font-medium text-[15px]">
-                Diferencial
+                {t('nav.differentials')}
               </button>
               <button onClick={() => scrollToSection('about')} className="block w-full text-left px-4 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors font-medium text-[15px]">
-                Sobre
+                {t('nav.about')}
               </button>
               <button onClick={() => scrollToSection('contact')} className="block w-full text-left px-4 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors font-medium text-[15px]">
-                Contato
+                {t('nav.contact')}
               </button>
             </div>
           )}
@@ -270,9 +299,7 @@ const Index = () => {
                   <Clock className="w-7 h-7 text-blue-600 group-hover:text-white transition-colors duration-300" />
                 </div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-4 tracking-[-0.01em]">{t('diff.card1.title')}</h3>
-                <p className="text-gray-500 text-[15px] leading-[1.7]">
-                  {t('diff.card1.desc')}
-                </p>
+                <p className="text-gray-500 text-[15px] leading-[1.7]">{t('diff.card1.desc')}</p>
               </CardContent>
             </Card>
 
@@ -282,9 +309,7 @@ const Index = () => {
                   <Zap className="w-7 h-7 text-green-600 group-hover:text-white transition-colors duration-300" />
                 </div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-4 tracking-[-0.01em]">{t('diff.card2.title')}</h3>
-                <p className="text-gray-500 text-[15px] leading-[1.7]">
-                  {t('diff.card2.desc')}
-                </p>
+                <p className="text-gray-500 text-[15px] leading-[1.7]">{t('diff.card2.desc')}</p>
               </CardContent>
             </Card>
 
@@ -294,9 +319,7 @@ const Index = () => {
                   <CheckCircle className="w-7 h-7 text-yellow-600 group-hover:text-white transition-colors duration-300" />
                 </div>
                 <h3 className="text-lg font-semibold text-gray-900 mb-4 tracking-[-0.01em]">{t('diff.card3.title')}</h3>
-                <p className="text-gray-500 text-[15px] leading-[1.7]">
-                  {t('diff.card3.desc')}
-                </p>
+                <p className="text-gray-500 text-[15px] leading-[1.7]">{t('diff.card3.desc')}</p>
               </CardContent>
             </Card>
           </div>
@@ -317,15 +340,15 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Services Section — Redesigned */}
+      {/* Services Section */}
       <section id="services" className="py-24 sm:py-28 md:py-32 lg:py-36 px-6 lg:px-10 bg-gray-50/80">
         <div className="max-w-[1280px] mx-auto">
           <div className="text-center mb-16 sm:mb-20 max-w-3xl mx-auto">
             <h2 className="text-[1.75rem] sm:text-[2rem] md:text-[2.5rem] lg:text-[2.75rem] font-light text-gray-900 mb-6 tracking-[-0.03em] leading-[1.1]">
-              Nossos Serviços
+              {t('services.title')}
             </h2>
             <p className="text-base sm:text-lg text-gray-500 leading-[1.7]">
-              Soluções completas de marketing digital focadas em resultados.
+              {t('services.subtitle')}
             </p>
           </div>
 
@@ -338,28 +361,28 @@ const Index = () => {
               <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div>
                   <Badge className="bg-yellow-400 text-yellow-900 font-semibold text-sm mb-6 px-4 py-2 rounded-full">
-                    ⚡ DESTAQUE
+                    {t('services.featured.badge')}
                   </Badge>
                   <h3 className="text-white text-2xl sm:text-3xl md:text-4xl font-semibold tracking-[-0.02em] mb-4 leading-[1.1]">
-                    Sites em 24 Horas
+                    {t('services.featured.title')}
                   </h3>
                   <p className="text-blue-100 text-lg mb-2 font-light">
-                    A partir de
+                    {t('services.featured.from')}
                   </p>
                   <div className="text-white text-4xl sm:text-5xl font-semibold tracking-[-0.03em] mb-8">
-                    R$ 397
+                    {t('services.featured.price')}
                   </div>
                   <Button 
                     onClick={openWhatsApp} 
                     size="lg" 
                     className="bg-white text-blue-700 hover:bg-gray-50 font-semibold px-8 py-5 rounded-xl shadow-lg w-full sm:w-auto text-base"
                   >
-                    Solicitar Orçamento
+                    {t('services.featured.cta')}
                     <ArrowRight className="ml-2 w-5 h-5" />
                   </Button>
                 </div>
                 <div className="space-y-4">
-                  {['Landing Pages', 'Sites institucionais', 'E-commerce básico', 'Blogs profissionais', 'Portfólios online'].map((item) => (
+                  {featuredItems.map((item) => (
                     <div key={item} className="flex items-center space-x-3 text-white/90">
                       <CheckCircle className="w-5 h-5 text-green-300 flex-shrink-0" />
                       <span className="text-base font-medium">{item}</span>
@@ -373,23 +396,16 @@ const Index = () => {
           {/* Other services */}
           <div className="text-center mb-12">
             <p className="text-gray-400 text-sm font-medium uppercase tracking-widest">
-              Outros serviços que impulsionam ainda mais seus resultados
+              {t('services.other')}
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {[
-              { icon: TrendingUp, color: 'green', title: 'Gestão de Tráfego Pago', desc: 'Google Ads, Meta Ads e YouTube Ads com estratégias de ROI.' },
-              { icon: Search, color: 'blue', title: 'SEO e Posicionamento', desc: 'Otimização para aparecer no topo do Google organicamente.' },
-              { icon: FileText, color: 'orange', title: 'Marketing de Conteúdo', desc: 'Conteúdo estratégico que atrai, engaja e converte.' },
-              { icon: BarChart3, color: 'purple', title: 'Automação de Marketing', desc: 'Fluxos automatizados que nutrem leads e geram vendas.' },
-              { icon: PenTool, color: 'red', title: 'Produção de Mídia', desc: 'Vídeos, artes e criativos para redes sociais e anúncios.' },
-              { icon: MessageSquare, color: 'emerald', title: 'Automação WhatsApp com I.A.', desc: 'Chatbots inteligentes para atendimento 24/7.' },
-            ].map(({ icon: Icon, color, title, desc }) => (
+            {serviceCards.map(({ icon: Icon, title, desc, bgClass, iconClass, hoverBg }) => (
               <Card key={title} className="group border-0 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1 rounded-2xl bg-white">
                 <CardContent className="p-8 sm:p-10">
-                  <div className={`bg-${color}-50 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-${color}-600 transition-colors duration-300`}>
-                    <Icon className={`w-6 h-6 text-${color}-600 group-hover:text-white transition-colors duration-300`} />
+                  <div className={`${bgClass} w-14 h-14 rounded-2xl flex items-center justify-center mb-6 ${hoverBg} transition-colors duration-300`}>
+                    <Icon className={`w-6 h-6 ${iconClass} group-hover:text-white transition-colors duration-300`} />
                   </div>
                   <h3 className="text-base font-semibold text-gray-900 mb-3 tracking-[-0.01em]">{title}</h3>
                   <p className="text-gray-500 text-[14px] leading-[1.7]">{desc}</p>
@@ -423,20 +439,16 @@ const Index = () => {
                     {t('about.title')} <span className="text-blue-600 font-normal">{t('about.titleHighlight')}</span>
                   </h2>
                   <p className="text-base sm:text-lg text-gray-500 leading-[1.7] mb-6 italic">
-                    "Desenvolvi uma metodologia única que permite entregar sites profissionais em apenas 1 dia, 
-                    sem comprometer a qualidade ou funcionalidade."
+                    "{t('about.bio1')}"
                   </p>
                 </div>
 
                 <div className="space-y-5 text-[15px]">
                   <p className="text-gray-600 leading-[1.8]">
-                    Com mais de 4 anos de experiência em marketing digital, atendo empresas no Brasil, Portugal, 
-                    Espanha e Estados Unidos. Minha especialidade é criar sites que convertem 
-                    visitantes em clientes, sempre com foco em resultados rápidos e mensuráveis.
+                    {t('about.bio2')}
                   </p>
                   <p className="text-gray-600 leading-[1.8]">
-                    O que me diferencia é a capacidade de entregar projetos completos em tempo recorde, 
-                    mantendo alto padrão de qualidade.
+                    {t('about.bio3')}
                   </p>
                 </div>
 
@@ -479,12 +491,7 @@ const Index = () => {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-              {[
-                { initials: 'MC', name: 'Maria Clara', role: 'CEO, E-commerce Brasil', color: 'blue', text: "\"Não acreditei quando a Isabelle disse que entregaria meu site em 1 dia. Mas cumpriu exatamente o prometido! Site profissional e 300% mais leads!\"" },
-                { initials: 'JS', name: 'João Silva', role: 'Diretor, Consultoria Portugal', color: 'green', text: "\"Impressionante! Fechei o serviço de manhã e à noite meu site estava no ar. Qualidade profissional em tempo recorde!\"" },
-                { initials: 'AR', name: 'Ana Rodriguez', role: 'Founder, Startup Espanha', color: 'purple', text: "\"A velocidade de entrega da IAC é incrível! Site lindo, funcional e online no mesmo dia. Recomendo para quem tem pressa!\"" },
-                { initials: 'CR', name: 'Carlos Roberto', role: 'CEO, Inovação Digital', color: 'orange', text: "\"A IAC transformou completamente nossa presença digital! O trabalho de criação de conteúdo superou nossas expectativas.\"" },
-              ].map(({ initials, name, role, color, text }) => (
+              {testimonials.map(({ initials, name, role, text, bgClass, textClass }) => (
                 <Card key={name} className="border-0 shadow-sm hover:shadow-xl transition-all duration-500 bg-white rounded-2xl">
                   <CardContent className="p-8">
                     <div className="flex items-center mb-5">
@@ -494,8 +501,8 @@ const Index = () => {
                       {text}
                     </p>
                     <div className="flex items-center">
-                      <div className={`w-10 h-10 bg-${color}-50 rounded-full flex items-center justify-center mr-3 flex-shrink-0`}>
-                        <span className={`text-${color}-600 font-semibold text-xs`}>{initials}</span>
+                      <div className={`w-10 h-10 ${bgClass} rounded-full flex items-center justify-center mr-3 flex-shrink-0`}>
+                        <span className={`${textClass} font-semibold text-xs`}>{initials}</span>
                       </div>
                       <div>
                         <div className="font-medium text-gray-900 text-sm">{name}</div>
@@ -524,14 +531,7 @@ const Index = () => {
             </div>
 
             <div className="max-w-3xl mx-auto space-y-5">
-              {[
-                { q: 'Como é possível entregar um site em 24 horas?', a: 'Desenvolvemos uma metodologia exclusiva que combina templates otimizados, processo ágil de desenvolvimento e equipe especializada. Cada site é personalizado conforme a identidade da sua marca, mas utilizamos estruturas pré-otimizadas que aceleram o desenvolvimento sem comprometer a qualidade.' },
-                { q: 'O site fica realmente pronto para uso em 1 dia?', a: 'Sim! Em 24 horas seu site estará completamente funcional, com design responsivo, conteúdo inserido, otimizado para buscas e pronto para receber visitantes.' },
-                { q: 'Quais são os resultados que posso esperar?', a: 'Nossos clientes relatam aumentos significativos em leads qualificados, com alguns casos chegando a 300% de aumento no tráfego e conversões.' },
-                { q: 'Vocês atendem empresas de todos os tamanhos?', a: 'Absolutamente! Atendemos desde pequenos empreendedores individuais até grandes empresas multinacionais. Nossa experiência em 4 países nos permite adaptar estratégias para diferentes mercados.' },
-                { q: 'Como funciona o processo de criação do site?', a: 'O processo é simples: (1) Briefing inicial de 30 minutos; (2) Desenvolvimento com nossa metodologia exclusiva; (3) Revisão e aprovação; (4) Site publicado.' },
-                { q: 'Que tipo de suporte oferecem após a entrega?', a: 'Oferecemos suporte técnico completo, incluindo ajustes de conteúdo, otimizações de performance e consultoria contínua.' },
-              ].map(({ q, a }) => (
+              {faqItems.map(({ q, a }) => (
                 <Card key={q} className="border-0 shadow-sm hover:shadow-md transition-all duration-300 rounded-2xl">
                   <CardContent className="p-8 sm:p-10">
                     <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-4 tracking-[-0.01em]">{q}</h3>
