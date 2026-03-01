@@ -32,13 +32,13 @@ const LanguageSelector = () => {
 
   return (
     <div className="relative" ref={ref}>
-      <button
+       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center space-x-1.5 text-gray-700 hover:text-blue-600 transition-colors text-sm px-2 py-1.5 rounded-lg hover:bg-gray-100"
+        className="flex items-center gap-1 text-gray-700 hover:text-blue-600 transition-colors text-xs md:text-sm px-1.5 md:px-2 py-1 md:py-1.5 rounded-lg hover:bg-gray-100 whitespace-nowrap"
         aria-label="Select language"
       >
-        <Globe className="w-4 h-4" />
-        <span>{LOCALE_LABELS[locale].flag} {LOCALE_LABELS[locale].label}</span>
+        <Globe className="w-3.5 h-3.5 md:w-4 md:h-4 shrink-0" />
+        <span className="truncate">{LOCALE_LABELS[locale].flag} {LOCALE_LABELS[locale].label}</span>
       </button>
       
       {isOpen && (

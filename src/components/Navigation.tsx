@@ -47,23 +47,23 @@ const Navigation = () => {
               {t('nav.contact')}
             </Link>
             <LanguageSelector />
-            <Button onClick={openWhatsApp} className="bg-blue-600 hover:bg-blue-700">
+            <Button onClick={openWhatsApp} className="bg-blue-600 hover:bg-blue-700 whitespace-nowrap">
               {t('nav.cta')}
             </Button>
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center space-x-2">
+          <div className="md:hidden flex items-center gap-1.5">
             <LanguageSelector />
-            <Button onClick={openWhatsApp} size="sm" className="bg-blue-600 hover:bg-blue-700 mr-2">
+            <Button onClick={openWhatsApp} size="sm" className="bg-blue-600 hover:bg-blue-700 text-xs px-2.5 py-1.5 h-8">
               {t('nav.mobileCta')}
             </Button>
             <button
               onClick={toggleMobileMenu}
-              className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+              className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors"
               aria-label="Toggle menu"
             >
-              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
