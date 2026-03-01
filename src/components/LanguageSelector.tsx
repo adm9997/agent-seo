@@ -1,63 +1,33 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React from 'react';
 import { useLanguage, SUPPORTED_LOCALES } from '@/contexts/LanguageContext';
 import { Locale } from '@/i18n/translations';
-import { Globe } from 'lucide-react';
 
-const LOCALE_LABELS: Record<Locale, { flag: string; label: string }> = {
-  pt: { flag: '🇧🇷', label: 'PT' },
-  en: { flag: '🇺🇸', label: 'EN' },
-  es: { flag: '🇪🇸', label: 'ES' },
-  fr: { flag: '🇫🇷', label: 'FR' },
+const LOCALE_LABELS: Record<Locale, string> = {
+  pt: 'PT',
+  en: 'EN',
+  es: 'ES',
+  fr: 'FR',
 };
 
 const LanguageSelector = () => {
   const { locale, setLocale } = useLanguage();
-  const [isOpen, setIsOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
-
-  const handleChange = (newLocale: Locale) => {
-    setLocale(newLocale);
-    setIsOpen(false);
-  };
 
   return (
-    <div className="relative shrink-0" ref={ref}>
-       <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-1 text-gray-700 hover:text-blue-600 transition-colors text-sm px-1.5 py-1 rounded-lg hover:bg-gray-100"
-        aria-label="Select language"
-      >
-        <Globe className="w-4 h-4 shrink-0" />
-        <span className="hidden md:inline">{LOCALE_LABELS[locale].flag} {LOCALE_LABELS[locale].label}</span>
-        <span className="md:hidden text-[11px]">{LOCALE_LABELS[locale].label}</span>
-      </button>
-      
-      {isOpen && (
-        <div className="absolute right-0 top-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg z-50 min-w-[120px] overflow-hidden">
-          {SUPPORTED_LOCALES.map(lang => (
-            <button
-              key={lang}
-              onClick={() => handleChange(lang)}
-              className={`flex items-center space-x-2 w-full text-left px-4 py-2.5 text-sm hover:bg-blue-50 transition-colors ${
-                locale === lang ? 'text-blue-600 font-semibold bg-blue-50' : 'text-gray-700'
-              }`}
-            >
-              <span>{LOCALE_LABELS[lang].flag}</span>
-              <span>{LOCALE_LABELS[lang].label}</span>
-            </button>
-          ))}
-        </div>
-      )}
+    <div className="flex items-center bg-gray-100 rounded-lg p-0.5 shrink-0">
+      {SUPPORTED_LOCALES.map(lang => (
+        <button
+          key={lang}
+          onClick={() => setLocale(lang)}
+          className={`px-2.5 py-1.5 text-xs font-semibold rounded-md transition-all duration-200 ${
+            locale === lang
+              ? 'bg-blue-600 text-white shadow-sm'
+              : 'text-gray-500 hover:text-gray-900'
+          }`}
+          aria-label={`Switch to ${LOCALE_LABELS[lang]}`}
+        >
+          {LOCALE_LABELS[lang]}
+        </button>
+      ))}
     </div>
   );
 };
