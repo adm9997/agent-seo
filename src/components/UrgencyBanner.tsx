@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { X } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
@@ -9,18 +9,9 @@ const UrgencyBanner = () => {
   const [isVisible, setIsVisible] = useState(() => {
     const dismissed = localStorage.getItem(DISMISS_KEY);
     if (!dismissed) return true;
-    // Re-show after 24h
     const dismissedAt = parseInt(dismissed, 10);
     return Date.now() - dismissedAt > 24 * 60 * 60 * 1000;
   });
-  const [isAnimated, setIsAnimated] = useState(false);
-
-  useEffect(() => {
-    if (isVisible) {
-      const timer = setTimeout(() => setIsAnimated(true), 100);
-      return () => clearTimeout(timer);
-    }
-  }, [isVisible]);
 
   const handleClose = () => {
     setIsVisible(false);
@@ -30,12 +21,8 @@ const UrgencyBanner = () => {
   if (!isVisible) return null;
 
   return (
-    <div
-      className={`w-full bg-gradient-to-r from-blue-900 via-blue-800 to-blue-900 text-white text-center relative z-[60] transition-all duration-500 ${
-        isAnimated ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-center gap-2 text-[13px] sm:text-sm font-medium tracking-wide">
+    <div className="w-full bg-gradient-to-r from-blue-900 via-blue-800 to-blue-900 text-white text-center relative">
+      <div className="max-w-7xl mx-auto px-5 py-3 flex items-center justify-center gap-2 text-[13px] sm:text-sm font-medium tracking-wide pr-10">
         <span className="hidden sm:inline">⚡</span>
         <span>
           {t('urgency.text1')} <strong className="text-yellow-300">{t('urgency.spots')}</strong> {t('urgency.text2')}
