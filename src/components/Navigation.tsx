@@ -3,19 +3,19 @@ import { Link, useLocation } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
 import { Menu, X } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useFormSubmissionContext } from '@/contexts/FormSubmissionContext';
 import LanguageSelector from './LanguageSelector';
 
 const Navigation = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
   const { t } = useLanguage();
+  const { handleWhatsAppRedirect } = useFormSubmissionContext();
   
   const isHome = location.pathname === '/';
   
-  const whatsappUrl = `https://wa.me/5511952137004?text=${encodeURIComponent(t('whatsapp.message'))}`;
-  
   const openWhatsApp = () => {
-    window.open(whatsappUrl, '_blank');
+    handleWhatsAppRedirect();
     setIsMobileMenuOpen(false);
   };
 

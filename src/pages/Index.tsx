@@ -14,7 +14,7 @@ import CriticalCSS from '../components/CriticalCSS';
 import { preloadResource, prefetchResource, reportWebVitals } from '../utils/performance';
 import { getLCP, getFID, getCLS } from '../utils/webVitals';
 import { useLanguage } from '@/contexts/LanguageContext';
-
+import { useFormSubmissionContext } from '@/contexts/FormSubmissionContext';
 
 // Lazy loading para componentes não-críticos
 const ContactForm = lazy(() => import('../components/ContactForm'));
@@ -66,10 +66,10 @@ const Index = () => {
       });
     }
   }, []);
-  const whatsappUrl = `https://wa.me/5511952137004?text=${encodeURIComponent(t('whatsapp.message'))}`;
+  const { handleWhatsAppRedirect } = useFormSubmissionContext();
   
   const openWhatsApp = () => {
-    window.open(whatsappUrl, '_blank');
+    handleWhatsAppRedirect();
     setIsMobileMenuOpen(false);
   };
   
