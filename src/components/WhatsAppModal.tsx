@@ -90,8 +90,8 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/60 z-[60] flex items-end sm:items-center justify-center overflow-y-auto">
-      <Card className="w-full max-w-lg border-0 shadow-2xl sm:my-4 rounded-t-2xl sm:rounded-2xl max-h-[90vh] overflow-y-auto overflow-x-visible">
+    <div className="fixed inset-0 bg-black/60 z-[60] flex items-end sm:items-center justify-center">
+      <Card className="w-full max-w-lg border-0 shadow-2xl sm:my-4 rounded-t-2xl sm:rounded-2xl max-h-[90vh] overflow-y-auto" style={{ overflow: 'visible' }}>
         <CardHeader className="relative pb-3 pt-5 px-5 sm:px-6 sticky top-0 bg-white z-10 border-b border-gray-100">
           <button
             onClick={handleClose}
@@ -107,8 +107,8 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
             {t('form.subtitle')}
           </p>
         </CardHeader>
-        <CardContent className="px-5 sm:px-6 pb-6 pt-4">
-          <form onSubmit={handleSubmit} className="space-y-4">
+        <CardContent className="px-5 sm:px-6 pb-6 pt-4" style={{ overflow: 'visible' }}>
+          <form onSubmit={handleSubmit} className="space-y-4" style={{ overflow: 'visible' }}>
             <Input
               type="text"
               value={formData.name}
@@ -166,13 +166,15 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
               className="text-base min-h-[80px] w-full"
               rows={3}
             />
-            <Button
-              type="submit"
-              className="w-full h-14 text-lg font-bold bg-orange-500 hover:bg-orange-600 text-white rounded-full"
-            >
-              <MessageCircle className="mr-2 w-5 h-5" />
-              {t('form.submit')}
-            </Button>
+            <div className="sticky bottom-0 bg-white pt-3 -mx-5 px-5 sm:-mx-6 sm:px-6 pb-1">
+              <Button
+                type="submit"
+                className="w-full h-14 text-lg font-bold bg-orange-500 hover:bg-orange-600 text-white rounded-full"
+              >
+                <MessageCircle className="mr-2 w-5 h-5" />
+                {t('form.submit')}
+              </Button>
+            </div>
           </form>
         </CardContent>
       </Card>

@@ -202,20 +202,20 @@ const Index = () => {
                 ? 'bg-white shadow-sm border-b border-gray-100/80'
                 : 'bg-white border-b border-gray-100'
             }`}>
-              <div className="flex flex-row items-center justify-between w-full h-[60px] px-5">
+              <div className="flex flex-row items-center justify-between w-full h-[56px] px-4 bg-white" style={{ borderBottom: '1px solid rgba(0,0,0,0.08)', boxShadow: '0 1px 8px rgba(0,0,0,0.06)' }}>
                 {/* Logo */}
-                <Link to="/" className="flex items-center gap-2 shrink-0">
-                  <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="h-8 w-8" />
-                  <span className="text-base font-bold text-blue-900 tracking-[-0.02em]">IAC Marketing</span>
+                <Link to="/" className="flex flex-row items-center gap-2 shrink-0 min-w-0">
+                  <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="h-7 w-7 shrink-0" />
+                  <span className="text-[15px] font-bold text-blue-900 whitespace-nowrap">IAC Marketing</span>
                 </Link>
 
                 {/* Hamburger */}
                 <button
                   onClick={toggleMobileMenu}
-                  className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors shrink-0"
+                  className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors shrink-0 ml-2"
                   aria-label="Toggle menu"
                 >
-                  {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                  {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                 </button>
               </div>
 
