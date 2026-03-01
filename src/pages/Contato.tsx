@@ -15,7 +15,7 @@ const Contato = () => {
         <meta name="keywords" content="contato iac marketing, falar com iac marketing, proposta criação de site, marketing digital" />
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content="Contato IAC Marketing | Fale Conosco Agora" />
-        <meta property="og:description" content="Entre em contato com a IAC Marketing Digital. Atendimento via WhatsApp, telefone e email. Solicite sua proposta personalizada." />
+        <meta property="og:description" content="Entre em contato com a IAC Marketing Digital. Solicite sua proposta personalizada." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://iacmarketing.digital/contato" />
         <link rel="canonical" href="https://iacmarketing.digital/contato" />
@@ -35,121 +35,97 @@ const Contato = () => {
       </Helmet>
 
       <div className="min-h-screen bg-white">
-        {/* Header Section */}
-        <section className="pt-20 pb-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 via-white to-gray-50">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-16">
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+        {/* Header */}
+        <section className="pt-28 pb-20 sm:pt-32 sm:pb-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 via-white to-gray-50">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-6 tracking-tight leading-[1.1]">
                 Fale Conosco
               </h1>
-              <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
-                Estamos prontos para transformar sua presença digital! Entre em contato conosco através dos 
-                canais abaixo e receba uma proposta personalizada para seu negócio. Nossa equipe especializada 
-                está disponível para esclarecer suas dúvidas e desenvolver estratégias de marketing digital 
-                que gerem resultados reais. Seja para criar um site profissional em 24 horas, implementar 
-                Campanhas de tráfego pago ou produção de conteúdo, estamos aqui para ajudar seu negócio a crescer online.
+              <p className="text-base sm:text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
+                Estamos prontos para transformar sua presença digital. Entre em contato e receba uma proposta 
+                personalizada para seu negócio.
               </p>
             </div>
           </div>
         </section>
 
-        {/* Fale com Nossa Equipe */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-          <div className="max-w-7xl mx-auto">
-            <h2 className="text-3xl font-bold text-gray-900 mb-12 text-center">Solicite uma Demonstração Gratuita</h2>
+        {/* Contact Section */}
+        <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white">
+          <div className="max-w-5xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-14 text-center tracking-tight">Solicite uma Demonstração Gratuita</h2>
             
-            <div className="grid lg:grid-cols-2 gap-12 mb-16">
-              {/* Contact Information */}
+            <div className="grid lg:grid-cols-2 gap-16 mb-16">
               <div className="space-y-8">
                 <div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-6">Preencha o Formulário</h3>
-                  <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                    Escolha o canal que for mais conveniente para você. Nossa equipe está sempre disponível 
-                    para oferecer o melhor atendimento e desenvolver soluções personalizadas para seu negócio. 
-                    Respondemos rapidamente e estamos comprometidos em esclarecer todas as suas dúvidas sobre 
-                    nossos serviços de marketing digital.
+                  <h3 className="text-xl font-semibold text-gray-900 mb-4 tracking-tight">Preencha o Formulário</h3>
+                  <p className="text-[15px] text-gray-500 leading-[1.7]">
+                    Escolha o canal mais conveniente. Nossa equipe está disponível para oferecer soluções 
+                    personalizadas para seu negócio.
                   </p>
                 </div>
 
-                <div className="space-y-6">
-                  <Card className="hover:shadow-xl transition-shadow">
-                <CardContent className="p-6">
+                <div className="space-y-4">
+                  <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300">
+                    <CardContent className="p-6">
                       <div className="flex items-start space-x-4">
-                        <div className="bg-green-100 w-12 h-12 rounded-xl flex items-center justify-center">
-                          <MessageCircle className="w-6 h-6 text-green-600" />
+                        <div className="bg-green-50 w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0">
+                          <MessageCircle className="w-5 h-5 text-green-600" />
                         </div>
                         <div>
-                          <h4 className="text-lg font-bold text-gray-900 mb-2">Atendimento Rápido</h4>
-                          <p className="text-gray-600 mb-3">
-                            Atendimento rápido e direto. Receba sua proposta personalizada em minutos.
-                          </p>
-                          <a 
-                            href="tel:+5511952137004" 
-                            className="inline-flex items-center text-green-600 hover:text-green-700 font-semibold"
-                          >
-                            +55 (11) 95213-7004
-                            <ArrowRight className="ml-2 w-4 h-4" />
+                          <h4 className="text-base font-semibold text-gray-900 mb-1 tracking-tight">Atendimento Rápido</h4>
+                          <p className="text-sm text-gray-500 mb-2">Proposta personalizada em minutos.</p>
+                          <a href="tel:+5511952137004" className="inline-flex items-center text-green-600 hover:text-green-700 font-medium text-sm">
+                            +55 (11) 95213-7004 <ArrowRight className="ml-1.5 w-3.5 h-3.5" />
                           </a>
                         </div>
                       </div>
                     </CardContent>
                   </Card>
 
-                  <Card className="hover:shadow-xl transition-shadow">
+                  <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300">
                     <CardContent className="p-6">
                       <div className="flex items-start space-x-4">
-                        <div className="bg-blue-100 w-12 h-12 rounded-xl flex items-center justify-center">
-                          <Phone className="w-6 h-6 text-blue-600" />
+                        <div className="bg-blue-50 w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0">
+                          <Phone className="w-5 h-5 text-blue-600" />
                         </div>
                         <div>
-                          <h4 className="text-lg font-bold text-gray-900 mb-2">Telefone</h4>
-                          <p className="text-gray-600 mb-3">
-                            Ligação direta para esclarecimentos e agendamentos.
-                          </p>
-                          <a 
-                            href="tel:+5511952137004" 
-                            className="inline-flex items-center text-blue-600 hover:text-blue-700 font-semibold"
-                          >
-                            +55 (11) 95213-7004
-                            <ArrowRight className="ml-2 w-4 h-4" />
+                          <h4 className="text-base font-semibold text-gray-900 mb-1 tracking-tight">Telefone</h4>
+                          <p className="text-sm text-gray-500 mb-2">Ligação direta para agendamentos.</p>
+                          <a href="tel:+5511952137004" className="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium text-sm">
+                            +55 (11) 95213-7004 <ArrowRight className="ml-1.5 w-3.5 h-3.5" />
                           </a>
                         </div>
                       </div>
                     </CardContent>
                   </Card>
 
-                  <Card className="hover:shadow-xl transition-shadow">
+                  <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300">
                     <CardContent className="p-6">
                       <div className="flex items-start space-x-4">
-                        <div className="bg-purple-100 w-12 h-12 rounded-xl flex items-center justify-center">
-                          <Mail className="w-6 h-6 text-purple-600" />
+                        <div className="bg-purple-50 w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0">
+                          <Mail className="w-5 h-5 text-purple-600" />
                         </div>
                         <div>
-                          <h4 className="text-lg font-bold text-gray-900 mb-2">Email Corporativo</h4>
-                          <p className="text-gray-600 mb-3">
-                            Para propostas detalhadas e documentação técnica.
-                          </p>
-                          <a 
-                            href="mailto:contato@iacmarketing.digital" 
-                            className="inline-flex items-center text-purple-600 hover:text-purple-700 font-semibold"
-                          >
-                            contato@iacmarketing.digital
-                            <ArrowRight className="ml-2 w-4 h-4" />
+                          <h4 className="text-base font-semibold text-gray-900 mb-1 tracking-tight">Email Corporativo</h4>
+                          <p className="text-sm text-gray-500 mb-2">Para propostas detalhadas.</p>
+                          <a href="mailto:contato@iacmarketing.digital" className="inline-flex items-center text-purple-600 hover:text-purple-700 font-medium text-sm">
+                            contato@iacmarketing.digital <ArrowRight className="ml-1.5 w-3.5 h-3.5" />
                           </a>
                         </div>
                       </div>
                     </CardContent>
                   </Card>
 
-                  <Card className="hover:shadow-xl transition-shadow">
+                  <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300">
                     <CardContent className="p-6">
                       <div className="flex items-start space-x-4">
-                        <div className="bg-orange-100 w-12 h-12 rounded-xl flex items-center justify-center">
-                          <Clock className="w-6 h-6 text-orange-600" />
+                        <div className="bg-orange-50 w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0">
+                          <Clock className="w-5 h-5 text-orange-600" />
                         </div>
                         <div>
-                          <h4 className="text-lg font-bold text-gray-900 mb-2">Horário de Atendimento</h4>
-                          <p className="text-gray-600">
+                          <h4 className="text-base font-semibold text-gray-900 mb-1 tracking-tight">Horário de Atendimento</h4>
+                          <p className="text-sm text-gray-500">
                             Segunda a Sexta: 8h às 18h<br />
                             Sábado: 8h às 12h<br />
                             Online: resposta em até 2h
@@ -161,12 +137,10 @@ const Contato = () => {
                 </div>
               </div>
 
-              {/* Contact Form */}
               <div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-6">Envie Sua Mensagem</h3>
-                <p className="text-lg text-gray-600 mb-8">
-                  Preencha o formulário abaixo e receba uma proposta personalizada para seu projeto. 
-                  Nossa equipe analisará suas necessidades e entrará em contato com a melhor solução.
+                <h3 className="text-xl font-semibold text-gray-900 mb-4 tracking-tight">Envie Sua Mensagem</h3>
+                <p className="text-[15px] text-gray-500 mb-8 leading-[1.7]">
+                  Preencha o formulário e receba uma proposta personalizada para seu projeto.
                 </p>
                 <ContactForm />
               </div>
@@ -174,59 +148,50 @@ const Contato = () => {
           </div>
         </section>
 
-        {/* Nossos Endereços */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
-          <div className="max-w-7xl mx-auto">
-            <h2 className="text-3xl font-bold text-gray-900 mb-12 text-center">Nossos Endereços</h2>
+        {/* Endereços */}
+        <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gray-50">
+          <div className="max-w-5xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-5 text-center tracking-tight">Nossos Endereços</h2>
             
-            <div className="text-center mb-12">
-              <p className="text-lg text-gray-600 max-w-4xl mx-auto leading-relaxed">
-                A IAC Marketing Digital atua digitalmente em todo o Brasil e possui experiência internacional 
-                em 4 países. Nosso atendimento é 100% online, permitindo que oferecemos nossos serviços com 
-                a mesma qualidade e agilidade para clientes de qualquer localidade. Essa estrutura digital 
-                nos permite manter custos reduzidos e repassar essa economia para nossos clientes.
+            <div className="text-center mb-14">
+              <p className="text-[15px] text-gray-500 max-w-3xl mx-auto leading-[1.7]">
+                A IAC Marketing Digital atua digitalmente em todo o Brasil e possui experiência internacional em 4 países.
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <Card className="hover:shadow-xl transition-shadow">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300">
                 <CardContent className="p-8 text-center">
-                  <div className="bg-blue-100 w-16 h-16 rounded-xl flex items-center justify-center mb-6 mx-auto">
-                    <MapPin className="w-8 h-8 text-blue-600" />
+                  <div className="bg-blue-50 w-14 h-14 rounded-2xl flex items-center justify-center mb-5 mx-auto">
+                    <MapPin className="w-7 h-7 text-blue-600" />
                   </div>
-                  <h3 className="text-xl font-bold mb-4">Brasil</h3>
-                  <p className="text-gray-600">
-                    Atendimento digital para<br />
-                    empresas de todo o Brasil<br />
-                    com agilidade e qualidade
+                  <h3 className="text-lg font-semibold mb-3 tracking-tight">Brasil</h3>
+                  <p className="text-sm text-gray-500 leading-relaxed">
+                    Atendimento digital para<br />empresas de todo o Brasil
                   </p>
                 </CardContent>
               </Card>
 
-              <Card className="hover:shadow-xl transition-shadow">
+              <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300">
                 <CardContent className="p-8 text-center">
-                  <div className="bg-green-100 w-16 h-16 rounded-xl flex items-center justify-center mb-6 mx-auto">
-                    <MapPin className="w-8 h-8 text-green-600" />
+                  <div className="bg-green-50 w-14 h-14 rounded-2xl flex items-center justify-center mb-5 mx-auto">
+                    <MapPin className="w-7 h-7 text-green-600" />
                   </div>
-                  <h3 className="text-xl font-bold mb-4">Todo o Brasil</h3>
-                  <p className="text-gray-600">
-                    Atendimento 100% digital<br />
-                    para empresas de todos<br />
-                    os estados brasileiros
+                  <h3 className="text-lg font-semibold mb-3 tracking-tight">Todo o Brasil</h3>
+                  <p className="text-sm text-gray-500 leading-relaxed">
+                    Atendimento 100% digital<br />para todos os estados
                   </p>
                 </CardContent>
               </Card>
 
-              <Card className="hover:shadow-xl transition-shadow">
+              <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300">
                 <CardContent className="p-8 text-center">
-                  <div className="bg-purple-100 w-16 h-16 rounded-xl flex items-center justify-center mb-6 mx-auto">
-                    <MapPin className="w-8 h-8 text-purple-600" />
+                  <div className="bg-purple-50 w-14 h-14 rounded-2xl flex items-center justify-center mb-5 mx-auto">
+                    <MapPin className="w-7 h-7 text-purple-600" />
                   </div>
-                  <h3 className="text-xl font-bold mb-4">Internacional</h3>
-                  <p className="text-gray-600">
-                    Experiência comprovada em<br />
-                    4 países com adaptação<br />
-                    às necessidades locais
+                  <h3 className="text-lg font-semibold mb-3 tracking-tight">Internacional</h3>
+                  <p className="text-sm text-gray-500 leading-relaxed">
+                    Experiência em 4 países<br />com adaptação local
                   </p>
                 </CardContent>
               </Card>
@@ -234,48 +199,44 @@ const Contato = () => {
           </div>
         </section>
 
-        {/* FAQ Section */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-gray-900 mb-12 text-center">Perguntas Frequentes</h2>
+        {/* FAQ */}
+        <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white">
+          <div className="max-w-3xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-14 text-center tracking-tight">Perguntas Frequentes</h2>
             
-            <div className="space-y-6">
-              <Card className="hover:shadow-lg transition-shadow">
-                <CardContent className="p-6">
-                  <h3 className="text-lg font-bold text-gray-900 mb-3">Como posso solicitar uma proposta?</h3>
-                  <p className="text-gray-600">
-                    Você pode entrar em contato conosco através do formulário do site, telefone ou email. 
-                    Nossa equipe responderá rapidamente com uma proposta personalizada para suas necessidades.
+            <div className="space-y-4">
+              <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300">
+                <CardContent className="p-7">
+                  <h3 className="text-base font-semibold text-gray-900 mb-2 tracking-tight">Como posso solicitar uma proposta?</h3>
+                  <p className="text-[15px] text-gray-500 leading-[1.7]">
+                    Através do formulário, telefone ou email. Respondemos rapidamente com uma proposta personalizada.
                   </p>
                 </CardContent>
               </Card>
 
-              <Card className="hover:shadow-lg transition-shadow">
-                <CardContent className="p-6">
-                  <h3 className="text-lg font-bold text-gray-900 mb-3">Vocês atendem em todo o Brasil?</h3>
-                  <p className="text-gray-600">
-                    Sim! Nosso atendimento é 100% digital, o que nos permite atender clientes em todo o território 
-                    brasileiro com a mesma qualidade e agilidade.
+              <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300">
+                <CardContent className="p-7">
+                  <h3 className="text-base font-semibold text-gray-900 mb-2 tracking-tight">Vocês atendem em todo o Brasil?</h3>
+                  <p className="text-[15px] text-gray-500 leading-[1.7]">
+                    Sim! Atendimento 100% digital para todo o território brasileiro.
                   </p>
                 </CardContent>
               </Card>
 
-              <Card className="hover:shadow-lg transition-shadow">
-                <CardContent className="p-6">
-                  <h3 className="text-lg font-bold text-gray-900 mb-3">Qual é o prazo de resposta para propostas?</h3>
-                  <p className="text-gray-600">
-                    Respondemos propostas em até 2 horas durante o horário comercial. Por email, 
-                    o prazo é de até 24 horas para propostas detalhadas.
+              <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300">
+                <CardContent className="p-7">
+                  <h3 className="text-base font-semibold text-gray-900 mb-2 tracking-tight">Qual é o prazo de resposta?</h3>
+                  <p className="text-[15px] text-gray-500 leading-[1.7]">
+                    Respondemos em até 2 horas durante o horário comercial. Por email, até 24 horas.
                   </p>
                 </CardContent>
               </Card>
 
-              <Card className="hover:shadow-lg transition-shadow">
-                <CardContent className="p-6">
-                  <h3 className="text-lg font-bold text-gray-900 mb-3">Oferecem consultoria gratuita?</h3>
-                  <p className="text-gray-600">
-                    Sim! Oferecemos uma consultoria inicial gratuita para entender suas necessidades e apresentar 
-                    as melhores soluções de marketing digital para seu negócio.
+              <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300">
+                <CardContent className="p-7">
+                  <h3 className="text-base font-semibold text-gray-900 mb-2 tracking-tight">Oferecem consultoria gratuita?</h3>
+                  <p className="text-[15px] text-gray-500 leading-[1.7]">
+                    Sim! Consultoria inicial gratuita para entender suas necessidades e apresentar as melhores soluções.
                   </p>
                 </CardContent>
               </Card>
@@ -283,18 +244,18 @@ const Contato = () => {
           </div>
         </section>
 
-        {/* CTA Section */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-blue-600 to-blue-800">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl font-bold text-white mb-6">
+        {/* CTA */}
+        <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-blue-600 to-blue-800">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-5 tracking-tight">
               Pronto para Começar seu Projeto?
             </h2>
-            <p className="text-xl text-blue-100 mb-8">
+            <p className="text-lg text-blue-100 mb-10 leading-relaxed">
               Entre em contato agora e transforme sua presença digital em 24 horas!
             </p>
             <Button 
               size="lg" 
-              className="bg-white text-blue-600 hover:bg-gray-100 font-bold px-8 py-4"
+              className="bg-white text-blue-600 hover:bg-gray-100 font-semibold px-8 py-5"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             >
               Solicitar Proposta
