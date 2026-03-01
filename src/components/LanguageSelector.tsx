@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { useLanguage, SUPPORTED_LOCALES } from '@/contexts/LanguageContext';
 import { Locale } from '@/i18n/translations';
 
@@ -9,7 +9,7 @@ const LOCALE_LABELS: Record<Locale, string> = {
   fr: 'FR',
 };
 
-const LanguageSelector = () => {
+const LanguageSelector = memo(() => {
   const { locale, setLocale } = useLanguage();
 
   return (
@@ -30,6 +30,8 @@ const LanguageSelector = () => {
       ))}
     </div>
   );
-};
+});
+
+LanguageSelector.displayName = 'LanguageSelector';
 
 export default LanguageSelector;

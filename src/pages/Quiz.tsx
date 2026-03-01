@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -174,9 +174,8 @@ const Quiz = () => {
       });
       
       setShowSuccess(true);
-    } catch (error) {
-      console.error('Error sending lead data:', error);
-      setShowSuccess(true); // Show success anyway due to no-cors mode
+    } catch {
+      setShowSuccess(true);
     }
   };
 

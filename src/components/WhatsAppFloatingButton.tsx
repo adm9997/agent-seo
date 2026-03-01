@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { MessageCircle } from 'lucide-react';
 import { useFormSubmissionContext } from '@/contexts/FormSubmissionContext';
 
-const WhatsAppFloatingButton = () => {
+const WhatsAppFloatingButton = memo(() => {
   const { handleWhatsAppRedirect } = useFormSubmissionContext();
 
   return (
@@ -14,6 +14,8 @@ const WhatsAppFloatingButton = () => {
       <MessageCircle className="w-7 h-7" />
     </button>
   );
-};
+});
+
+WhatsAppFloatingButton.displayName = 'WhatsAppFloatingButton';
 
 export default WhatsAppFloatingButton;

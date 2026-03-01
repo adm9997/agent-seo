@@ -1,4 +1,3 @@
-// Simplified Web Vitals implementation
 interface Metric {
   name: string;
   value: number;
@@ -25,9 +24,8 @@ export const getLCP = (onReport: ReportHandler) => {
     });
     
     observer.observe({ entryTypes: ['largest-contentful-paint'] });
-  } catch (e) {
-    // Fallback for browsers that don't support LCP
-    console.warn('LCP not supported');
+  } catch {
+    // LCP not supported
   }
 };
 
@@ -49,8 +47,8 @@ export const getFID = (onReport: ReportHandler) => {
     });
     
     observer.observe({ entryTypes: ['first-input'] });
-  } catch (e) {
-    console.warn('FID not supported');
+  } catch {
+    // FID not supported
   }
 };
 
@@ -75,7 +73,7 @@ export const getCLS = (onReport: ReportHandler) => {
     });
     
     observer.observe({ entryTypes: ['layout-shift'] });
-  } catch (e) {
-    console.warn('CLS not supported');
+  } catch {
+    // CLS not supported
   }
 };

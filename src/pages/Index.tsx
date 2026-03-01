@@ -1,19 +1,16 @@
-import React, { useState, lazy, useEffect, useRef, useCallback } from 'react';
+import React, { useState, lazy, useEffect, useRef, useCallback, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, Clock, CheckCircle, Zap, TrendingUp, Globe, Star, MapPin, Users, Target, Award, Menu, X, PenTool, Instagram, Search, FileText, Bot, BarChart3, Megaphone, MessageSquare } from 'lucide-react';
+import { ArrowRight, Clock, CheckCircle, Zap, TrendingUp, Globe, Star, MapPin, Users, Target, Award, Menu, X, PenTool, Instagram, Search, FileText, BarChart3, MessageSquare } from 'lucide-react';
 
 import LanguageSelector from '../components/LanguageSelector';
 import UrgencyBanner from '../components/UrgencyBanner';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import LazySection from '../components/LazySection';
-import PerformanceMonitor from '../components/PerformanceMonitor';
-import CriticalCSS from '../components/CriticalCSS';
 import { preloadResource, prefetchResource } from '../utils/performance';
-import { getLCP, getFID, getCLS } from '../utils/webVitals';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useFormSubmissionContext } from '@/contexts/FormSubmissionContext';
 
@@ -57,9 +54,6 @@ const Index = () => {
     preloadResource('/lovable-uploads/53aa7cce-712b-4e90-bf81-b81e367f11ed.png', 'image');
     prefetchResource('/servicos');
     prefetchResource('/contato');
-    getLCP(metric => { if (metric.value > 2500) console.warn(`Slow LCP: ${metric.value}ms`); });
-    getFID(metric => { if (metric.value > 100) console.warn(`Slow FID: ${metric.value}ms`); });
-    getCLS(metric => { if (metric.value > 0.1) console.warn(`High CLS: ${metric.value}`); });
   }, []);
 
   const { handleWhatsAppRedirect } = useFormSubmissionContext();
@@ -83,41 +77,41 @@ const Index = () => {
     }, 100);
   }, [isDesktop]);
 
-  const serviceCards = [
+  const serviceCards = useMemo(() => [
     { icon: TrendingUp, title: t('services.traffic.title'), desc: t('services.traffic.desc'), bgClass: 'bg-green-50', iconClass: 'text-green-600', hoverBg: 'group-hover:bg-green-600' },
     { icon: Search, title: t('services.seo.title'), desc: t('services.seo.desc'), bgClass: 'bg-blue-50', iconClass: 'text-blue-600', hoverBg: 'group-hover:bg-blue-600' },
     { icon: FileText, title: t('services.content.title'), desc: t('services.content.desc'), bgClass: 'bg-orange-50', iconClass: 'text-orange-600', hoverBg: 'group-hover:bg-orange-600' },
     { icon: BarChart3, title: t('services.automation.title'), desc: t('services.automation.desc'), bgClass: 'bg-purple-50', iconClass: 'text-purple-600', hoverBg: 'group-hover:bg-purple-600' },
     { icon: PenTool, title: t('services.media.title'), desc: t('services.media.desc'), bgClass: 'bg-red-50', iconClass: 'text-red-600', hoverBg: 'group-hover:bg-red-600' },
     { icon: MessageSquare, title: t('services.whatsapp.title'), desc: t('services.whatsapp.desc'), bgClass: 'bg-emerald-50', iconClass: 'text-emerald-600', hoverBg: 'group-hover:bg-emerald-600' },
-  ];
+  ], [t]);
 
-  const testimonials = [
+  const testimonials = useMemo(() => [
     { initials: 'MC', name: t('testimonials.1.name'), role: t('testimonials.1.role'), text: t('testimonials.1.text'), bgClass: 'bg-blue-50', textClass: 'text-blue-600' },
     { initials: 'JS', name: t('testimonials.2.name'), role: t('testimonials.2.role'), text: t('testimonials.2.text'), bgClass: 'bg-green-50', textClass: 'text-green-600' },
     { initials: 'AR', name: t('testimonials.3.name'), role: t('testimonials.3.role'), text: t('testimonials.3.text'), bgClass: 'bg-purple-50', textClass: 'text-purple-600' },
     { initials: 'CR', name: t('testimonials.4.name'), role: t('testimonials.4.role'), text: t('testimonials.4.text'), bgClass: 'bg-orange-50', textClass: 'text-orange-600' },
-  ];
+  ], [t]);
 
-  const faqItems = Array.from({ length: 6 }, (_, i) => ({
+  const faqItems = useMemo(() => Array.from({ length: 6 }, (_, i) => ({
     q: t(`faq.${i + 1}.q`),
     a: t(`faq.${i + 1}.a`),
-  }));
+  })), [t]);
 
-  const featuredItems = [
+  const featuredItems = useMemo(() => [
     t('services.featured.item1'),
     t('services.featured.item2'),
     t('services.featured.item3'),
     t('services.featured.item4'),
     t('services.featured.item5'),
-  ];
+  ], [t]);
 
-  const navItems = [
+  const navItems = useMemo(() => [
     { label: t('nav.services'), id: 'services' },
     { label: t('nav.differentials'), id: 'diferencial' },
     { label: t('nav.about'), id: 'sobre' },
     { label: t('nav.contact'), id: 'contato' },
-  ];
+  ], [t]);
 
   return (
     <div className="min-h-screen bg-white overflow-x-hidden">
@@ -138,8 +132,7 @@ const Index = () => {
         <meta name="author" content="IAC Marketing" />
       </Helmet>
       
-      <CriticalCSS />
-      <PerformanceMonitor />
+      
 
       {/* ===================== DESKTOP HORIZONTAL HEADER ===================== */}
       {isDesktop && (
