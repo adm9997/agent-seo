@@ -29,8 +29,8 @@ const Navigation = () => {
   return (
     <>
       <nav
-        className="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-gray-100"
-        style={{ height: 'var(--header-h)' }}
+        className="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 overflow-visible"
+        style={{ height: 'var(--header-h)', overflowX: 'clip' }}
       >
         <div
           className="flex items-center justify-between mx-auto w-full h-full"

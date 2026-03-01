@@ -637,10 +637,14 @@ body {
 }
 
 /* Seções e divs principais */
-section, div, main, article, aside, header, footer {
+section, div, main, article, aside, footer {
   max-width: 100% !important;
   overflow-wrap: break-word;
   word-wrap: break-word;
+}
+
+nav {
+  overflow: visible !important;
 }
 
 /* Elementos de texto que podem quebrar layout */
