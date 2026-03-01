@@ -13,6 +13,9 @@ const ContactForm = () => {
     name: '',
     email: '',
     phone: '',
+    servico: '',
+    orcamento: '',
+    prazo: '',
     message: ''
   });
 
@@ -40,6 +43,9 @@ const ContactForm = () => {
       name: '',
       email: '',
       phone: '',
+      servico: '',
+      orcamento: '',
+      prazo: '',
       message: ''
     });
   };
@@ -55,7 +61,7 @@ const ContactForm = () => {
       <CardContent className="p-6">
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <Label htmlFor="name" className="text-gray-700 font-semibold">Nome Completo *</Label>
+            <Label htmlFor="name" className="text-gray-700 font-semibold text-xs tracking-widest uppercase">Nome Completo *</Label>
             <Input
               id="name"
               type="text"
@@ -68,7 +74,7 @@ const ContactForm = () => {
           </div>
 
           <div>
-            <Label htmlFor="email" className="text-gray-700 font-semibold">Email *</Label>
+            <Label htmlFor="email" className="text-gray-700 font-semibold text-xs tracking-widest uppercase">Email *</Label>
             <Input
               id="email"
               type="email"
@@ -81,7 +87,7 @@ const ContactForm = () => {
           </div>
 
           <div>
-            <Label htmlFor="phone" className="text-gray-700 font-semibold">Telefone *</Label>
+            <Label htmlFor="phone" className="text-gray-700 font-semibold text-xs tracking-widest uppercase">Telefone *</Label>
             <Input
               id="phone"
               type="tel"
@@ -94,7 +100,66 @@ const ContactForm = () => {
           </div>
 
           <div>
-            <Label htmlFor="message" className="text-gray-700 font-semibold">Sobre o Projeto</Label>
+            <Label htmlFor="servico" className="text-gray-700 font-semibold text-xs tracking-widest uppercase">Serviço *</Label>
+            <select
+              id="servico"
+              name="servico"
+              value={formData.servico}
+              onChange={e => setFormData(prev => ({ ...prev, servico: e.target.value }))}
+              className="w-full mt-2 bg-white border border-gray-300 rounded-xl px-4 py-3 text-gray-900 text-sm outline-none focus:border-blue-500 appearance-none cursor-pointer"
+              required
+            >
+              <option value="" disabled>Selecione um serviço...</option>
+              <option value="site-24h">🌐 Website em 24h</option>
+              <option value="loja-online">🛒 Loja Online (E-commerce)</option>
+              <option value="landing-page">📄 Landing Page</option>
+              <option value="seo">🔍 SEO & Posicionamento Google</option>
+              <option value="google-ads">📢 Google Ads</option>
+              <option value="social-media">📱 Gestão de Redes Sociais</option>
+              <option value="branding">🎨 Identidade Visual & Branding</option>
+              <option value="outro">💬 Outro / Não tenho certeza</option>
+            </select>
+          </div>
+
+          <div>
+            <Label htmlFor="orcamento" className="text-gray-700 font-semibold text-xs tracking-widest uppercase">Orçamento</Label>
+            <select
+              id="orcamento"
+              name="orcamento"
+              value={formData.orcamento}
+              onChange={e => setFormData(prev => ({ ...prev, orcamento: e.target.value }))}
+              className="w-full mt-2 bg-white border border-gray-300 rounded-xl px-4 py-3 text-gray-900 text-sm outline-none focus:border-blue-500 appearance-none cursor-pointer"
+            >
+              <option value="" disabled>Selecione uma faixa...</option>
+              <option value="ate-500">Até €500</option>
+              <option value="500-1000">€500 – €1.000</option>
+              <option value="1000-3000">€1.000 – €3.000</option>
+              <option value="3000-5000">€3.000 – €5.000</option>
+              <option value="acima-5000">Acima de €5.000</option>
+              <option value="a-definir">A definir / Não sei ainda</option>
+            </select>
+          </div>
+
+          <div>
+            <Label htmlFor="prazo" className="text-gray-700 font-semibold text-xs tracking-widest uppercase">Prazo</Label>
+            <select
+              id="prazo"
+              name="prazo"
+              value={formData.prazo}
+              onChange={e => setFormData(prev => ({ ...prev, prazo: e.target.value }))}
+              className="w-full mt-2 bg-white border border-gray-300 rounded-xl px-4 py-3 text-gray-900 text-sm outline-none focus:border-blue-500 appearance-none cursor-pointer"
+            >
+              <option value="" disabled>Selecione o prazo...</option>
+              <option value="urgente">⚡ Urgente (24–48h)</option>
+              <option value="1-semana">📅 1 Semana</option>
+              <option value="15-dias">🗓️ 15 Dias</option>
+              <option value="1-mes">📆 1 Mês</option>
+              <option value="sem-pressa">😌 Sem pressão</option>
+            </select>
+          </div>
+
+          <div>
+            <Label htmlFor="message" className="text-gray-700 font-semibold text-xs tracking-widest uppercase">Sobre o Projeto</Label>
             <Textarea
               id="message"
               value={formData.message}
