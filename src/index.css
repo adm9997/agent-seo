@@ -4,10 +4,6 @@
 @tailwind utilities;
 
 /* === Correções Globais === */
-html {
-  scroll-behavior: smooth;
-}
-
 * {
   box-sizing: border-box;
   margin: 0;

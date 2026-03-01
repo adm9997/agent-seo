@@ -1,4 +1,10 @@
 import React, { useState } from 'react';
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Send, Zap } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
 
 const ContactForm = () => {
@@ -6,12 +12,14 @@ const ContactForm = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    phone: ''
+    phone: '',
+    message: ''
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
+    // Validation
     if (!formData.name || !formData.email || !formData.phone) {
       toast({
         title: "Campos obrigatórios",
@@ -21,65 +29,92 @@ const ContactForm = () => {
       return;
     }
 
+    // Success message
     toast({
       title: "Mensagem enviada! 🚀",
       description: "Recebemos seus dados. Entraremos em contato em breve!"
     });
 
-    setFormData({ name: '', email: '', phone: '' });
+    // Reset form
+    setFormData({
+      name: '',
+      email: '',
+      phone: '',
+      message: ''
+    });
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
-      <div>
-        <label className="block text-white/70 text-xs font-semibold tracking-widest uppercase mb-2">
-          Nome Completo *
-        </label>
-        <input
-          type="text"
-          value={formData.name}
-          onChange={e => setFormData(prev => ({ ...prev, name: e.target.value }))}
-          placeholder="Seu nome completo"
-          className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/25 text-sm outline-none focus:border-blue-500/60 transition-all"
-          required
-        />
-      </div>
+    <Card className="border-0 shadow-2xl w-full">
+      <CardHeader className="bg-gradient-to-r from-blue-600 to-blue-800 text-white rounded-t-lg">
+        <CardTitle className="flex items-center space-x-2">
+          <Zap className="w-6 h-6" />
+          <span>Solicite Sua Proposta</span>
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="p-6">
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <Label htmlFor="name" className="text-gray-700 font-semibold">Nome Completo *</Label>
+            <Input
+              id="name"
+              type="text"
+              value={formData.name}
+              onChange={e => setFormData(prev => ({ ...prev, name: e.target.value }))}
+              placeholder="Seu nome completo"
+              className="mt-2 border-gray-300 focus:border-blue-500"
+              required
+            />
+          </div>
 
-      <div>
-        <label className="block text-white/70 text-xs font-semibold tracking-widest uppercase mb-2">
-          Email *
-        </label>
-        <input
-          type="email"
-          value={formData.email}
-          onChange={e => setFormData(prev => ({ ...prev, email: e.target.value }))}
-          placeholder="seu@exemplo.com"
-          className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/25 text-sm outline-none focus:border-blue-500/60 transition-all"
-          required
-        />
-      </div>
+          <div>
+            <Label htmlFor="email" className="text-gray-700 font-semibold">Email *</Label>
+            <Input
+              id="email"
+              type="email"
+              value={formData.email}
+              onChange={e => setFormData(prev => ({ ...prev, email: e.target.value }))}
+              placeholder="seu@email.com"
+              className="mt-2 border-gray-300 focus:border-blue-500"
+              required
+            />
+          </div>
 
-      <div>
-        <label className="block text-white/70 text-xs font-semibold tracking-widest uppercase mb-2">
-          Telefone / WhatsApp *
-        </label>
-        <input
-          type="tel"
-          value={formData.phone}
-          onChange={e => setFormData(prev => ({ ...prev, phone: e.target.value }))}
-          placeholder="+351 9xx xxx xxx"
-          className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/25 text-sm outline-none focus:border-blue-500/60 transition-all"
-          required
-        />
-      </div>
+          <div>
+            <Label htmlFor="phone" className="text-gray-700 font-semibold">Telefone *</Label>
+            <Input
+              id="phone"
+              type="tel"
+              value={formData.phone}
+              onChange={e => setFormData(prev => ({ ...prev, phone: e.target.value }))}
+              placeholder="+55 (47) 99719-4857"
+              className="mt-2 border-gray-300 focus:border-blue-500"
+              required
+            />
+          </div>
 
-      <button
-        type="submit"
-        className="w-full mt-6 py-4 bg-blue-600 text-white font-black text-sm tracking-[3px] uppercase rounded-xl transition-all duration-300 hover:opacity-90 hover:shadow-[0_0_30px_rgba(59,130,246,0.4)] active:scale-[0.98] cursor-pointer"
-      >
-        Enviar Mensagem →
-      </button>
-    </form>
+          <div>
+            <Label htmlFor="message" className="text-gray-700 font-semibold">Sobre o Projeto</Label>
+            <Textarea
+              id="message"
+              value={formData.message}
+              onChange={e => setFormData(prev => ({ ...prev, message: e.target.value }))}
+              placeholder="Descreva brevemente seu projeto..."
+              className="mt-2 border-gray-300 focus:border-blue-500"
+              rows={4}
+            />
+          </div>
+
+          <Button
+            type="submit"
+            className="w-full bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white py-3 font-semibold"
+          >
+            <Send className="mr-2 w-4 h-4" />
+            Enviar Mensagem
+          </Button>
+        </form>
+      </CardContent>
+    </Card>
   );
 };
 
