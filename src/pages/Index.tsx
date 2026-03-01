@@ -220,13 +220,22 @@ const Index = () => {
               </div>
 
               {/* Mobile Menu Dropdown */}
-              {isMobileMenuOpen && (
-                <div className="bg-white border-t border-gray-100 px-6 py-5 flex flex-col items-center space-y-4 max-h-[70vh] overflow-y-auto">
-                  {navItems.map(({ label, id }) => (
+              <div
+                className={`bg-white border-t border-gray-100 px-6 flex flex-col items-center space-y-4 overflow-hidden transition-all duration-300 ease-out ${
+                  isMobileMenuOpen ? 'max-h-[70vh] py-5 opacity-100' : 'max-h-0 py-0 opacity-0 pointer-events-none'
+                }`}
+              >
+                  {navItems.map(({ label, id }, i) => (
                     <button
                       key={id}
                       onClick={() => scrollToSection(id)}
-                      className="w-full text-center px-4 py-3 text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors font-medium text-[15px]"
+                      className="w-full text-center px-4 py-3 text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-xl font-medium text-[15px]"
+                      style={{
+                        transitionDelay: isMobileMenuOpen ? `${i * 50}ms` : '0ms',
+                        opacity: isMobileMenuOpen ? 1 : 0,
+                        transform: isMobileMenuOpen ? 'translateY(0)' : 'translateY(-8px)',
+                        transition: 'opacity 0.3s ease, transform 0.3s ease',
+                      }}
                     >
                       {label}
                     </button>
@@ -240,8 +249,7 @@ const Index = () => {
                   >
                     {t('nav.cta')}
                   </Button>
-                </div>
-              )}
+              </div>
             </nav>
           </div>
 
