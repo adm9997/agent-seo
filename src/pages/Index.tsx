@@ -202,20 +202,20 @@ const Index = () => {
                 ? 'bg-white shadow-sm border-b border-gray-100/80'
                 : 'bg-white border-b border-gray-100'
             }`}>
-              <div className="px-5 py-4 flex flex-col items-center space-y-3">
+              <div className="flex flex-row items-center justify-between w-full h-[60px] px-5">
                 {/* Logo */}
-                <Link to="/" className="flex items-center space-x-2">
-                  <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="w-8 h-8" />
-                  <span className="text-base font-semibold text-blue-900 tracking-[-0.02em]">IAC Marketing</span>
+                <Link to="/" className="flex items-center gap-2 shrink-0">
+                  <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="h-8 w-8" />
+                  <span className="text-base font-bold text-blue-900 tracking-[-0.02em]">IAC Marketing</span>
                 </Link>
 
                 {/* Hamburger */}
                 <button
                   onClick={toggleMobileMenu}
-                  className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+                  className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors shrink-0"
                   aria-label="Toggle menu"
                 >
-                  {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                  {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
                 </button>
               </div>
 
