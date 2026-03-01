@@ -6,7 +6,9 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import MobilePerformanceOptimizer from "@/components/MobilePerformanceOptimizer";
 import WhatsAppFloatingButton from "@/components/WhatsAppFloatingButton";
+import WhatsAppModal from "@/components/WhatsAppModal";
 import { LanguageProvider } from "@/contexts/LanguageContext";
+import { FormSubmissionProvider, useFormSubmissionContext } from "@/contexts/FormSubmissionContext";
 import HreflangTags from "@/components/HreflangTags";
 
 import Index from "./pages/Index";
@@ -20,14 +22,21 @@ import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
+const GlobalWhatsAppModal = () => {
+  const { isModalOpen, closeModal, handleModalSubmit } = useFormSubmissionContext();
+  return <WhatsAppModal isOpen={isModalOpen} onClose={closeModal} onSubmit={handleModalSubmit} />;
+};
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <LanguageProvider>
+      <FormSubmissionProvider>
       <MobilePerformanceOptimizer />
       <Toaster />
       <Sonner />
       <WhatsAppFloatingButton />
+      <GlobalWhatsAppModal />
       
       <BrowserRouter>
         <HreflangTags />
@@ -51,6 +60,7 @@ const App = () => (
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
+      </FormSubmissionProvider>
       </LanguageProvider>
     </TooltipProvider>
   </QueryClientProvider>
