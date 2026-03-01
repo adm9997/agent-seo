@@ -301,7 +301,7 @@ const Index = () => {
                   </Button>
                 </div>
 
-                <div className="flex items-center justify-center lg:justify-start space-x-10 sm:space-x-14 pt-2">
+                <div className="flex flex-col space-y-4 sm:flex-row sm:space-y-0 sm:items-center sm:justify-center lg:justify-start sm:space-x-14 pt-2">
                   <div className="text-center">
                     <div className="text-2xl sm:text-3xl font-semibold text-blue-600 tracking-[-0.02em]">{t('hero.deliveryTime')}</div>
                     <div className="text-xs sm:text-sm text-gray-400 font-medium mt-1.5">{t('hero.delivery')}</div>
@@ -333,7 +333,7 @@ const Index = () => {
                       {t('info.methodology')}
                     </p>
                     
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="bg-white/10 rounded-2xl p-5 backdrop-blur-sm">
                         <Zap className="w-6 h-6 mb-3 text-yellow-300" />
                         <div className="text-sm font-medium">{t('info.agile')}</div>
@@ -568,7 +568,7 @@ const Index = () => {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
                 {testimonials.map(({ initials, name, role, text, bgClass, textClass }) => (
                   <Card key={name} className="border-0 shadow-sm hover:shadow-xl transition-all duration-500 bg-white rounded-2xl">
                     <CardContent className="p-8">
@@ -625,7 +625,7 @@ const Index = () => {
         {/* Footer */}
         <footer className="bg-gray-950 text-white py-20 sm:py-24 md:py-28 px-5 sm:px-6 lg:px-10">
           <div className="max-w-[1280px] mx-auto">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 sm:gap-14">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-14">
               <div className="sm:col-span-2 text-center sm:text-left">
                 <div className="flex items-center justify-center sm:justify-start space-x-3 mb-8">
                   <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="w-9 h-9" loading="lazy" decoding="async" />
