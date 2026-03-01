@@ -538,14 +538,27 @@ table {
   }
 }
 
-/* === Header / Menu mobile === */
-@media (max-width: 768px) {
-  .header nav {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-  }
+/* === NAV RESET — prevent global rules from breaking header === */
+nav, nav * {
+  max-width: none !important;
+  overflow: visible !important;
+}
+nav button {
+  min-height: auto !important;
+  padding: revert !important;
+  font-size: inherit !important;
+  width: auto !important;
+  display: inline-flex !important;
+  white-space: nowrap !important;
+  line-height: normal !important;
+}
+nav .flex, nav [class*="flex"] {
+  flex-wrap: nowrap !important;
+  gap: revert !important;
+}
+nav .grid, nav [class*="grid"] {
+  grid-template-columns: revert !important;
+  gap: revert !important;
 }
 
 /* === Ajustes para mobile pequeno (até 480px) === */
