@@ -19,7 +19,7 @@ import { useFormSubmissionContext } from '@/contexts/FormSubmissionContext';
 
 const ContactForm = lazy(() => import('../components/ContactForm'));
 
-const SIDEBAR_WIDTH = 220;
+// Desktop horizontal header (no sidebar)
 
 const Index = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -141,44 +141,44 @@ const Index = () => {
       <CriticalCSS />
       <PerformanceMonitor />
 
-      {/* ===================== DESKTOP VERTICAL SIDEBAR ===================== */}
+      {/* ===================== DESKTOP HORIZONTAL HEADER ===================== */}
       {isDesktop && (
-        <aside
-          className="fixed top-0 left-0 h-screen z-50 bg-white/95 backdrop-blur-xl border-r border-gray-100 flex flex-col items-center py-10 px-4"
-          style={{ width: SIDEBAR_WIDTH }}
-        >
-          {/* Logo */}
-          <Link to="/" className="flex flex-col items-center space-y-2 mb-10 shrink-0">
-            <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="w-10 h-10" />
-            <span className="text-sm font-semibold text-blue-900 tracking-[-0.02em] text-center leading-tight">IAC Marketing</span>
-          </Link>
+        <header className="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-xl border-b border-gray-100">
+          <UrgencyBanner />
+          <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
+            <div className="flex items-center justify-between h-16">
+              {/* Logo */}
+              <Link to="/" className="flex items-center space-x-2 shrink-0">
+                <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="w-9 h-9" />
+                <span className="text-lg font-semibold text-blue-900 tracking-[-0.02em]">IAC Marketing</span>
+              </Link>
 
-          {/* Vertical Nav Links */}
-          <nav className="flex flex-col items-center space-y-5 flex-1">
-            {navItems.map(({ label, id }) => (
-              <button
-                key={id}
-                onClick={() => scrollToSection(id)}
-                className="text-gray-500 hover:text-gray-900 transition-colors text-[14px] font-medium tracking-[-0.01em] text-center w-full px-3 py-2 rounded-xl hover:bg-gray-50"
-              >
-                {label}
-              </button>
-            ))}
-          </nav>
+              {/* Nav Links */}
+              <nav className="flex items-center space-x-8">
+                {navItems.map(({ label, id }) => (
+                  <button
+                    key={id}
+                    onClick={() => scrollToSection(id)}
+                    className="text-gray-500 hover:text-gray-900 transition-colors text-[14px] font-medium"
+                  >
+                    {label}
+                  </button>
+                ))}
+              </nav>
 
-          {/* Language Selector */}
-          <div className="mb-5 w-full flex justify-center">
-            <LanguageSelector />
+              {/* Right side */}
+              <div className="flex items-center space-x-4 shrink-0">
+                <LanguageSelector />
+                <Button
+                  onClick={openWhatsApp}
+                  className="bg-blue-600 hover:bg-blue-700 text-sm font-semibold px-5 py-2.5 rounded-xl shadow-lg shadow-blue-600/20"
+                >
+                  {t('nav.cta')}
+                </Button>
+              </div>
+            </div>
           </div>
-
-          {/* CTA */}
-          <Button
-            onClick={openWhatsApp}
-            className="bg-blue-600 hover:bg-blue-700 text-xs font-semibold tracking-wide px-4 py-2.5 rounded-xl shadow-lg shadow-blue-600/20 hover:shadow-blue-600/30 transition-all duration-300 w-full"
-          >
-            {t('nav.cta')}
-          </Button>
-        </aside>
+        </header>
       )}
 
       {/* ===================== MOBILE FIXED WRAPPER (Banner + Header) ===================== */}
@@ -250,11 +250,11 @@ const Index = () => {
         </>
       )}
 
-      {/* ===================== DESKTOP URGENCY BANNER (above content, not in sidebar) ===================== */}
-      {isDesktop && <UrgencyBanner />}
+      {/* Desktop spacer for fixed header */}
+      {isDesktop && <div className="h-16" />}
 
       {/* ===================== MAIN CONTENT ===================== */}
-      <div style={isDesktop ? { marginLeft: SIDEBAR_WIDTH } : undefined}>
+      <div>
 
         {/* Hero Section */}
         <section className="pt-12 pb-20 sm:pt-16 sm:pb-24 md:pt-20 md:pb-28 lg:pt-24 lg:pb-32 px-5 sm:px-6 lg:px-10 bg-gradient-to-br from-blue-50/80 via-white to-gray-50/50">
