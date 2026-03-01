@@ -3,8 +3,6 @@ import React, { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { X, MessageCircle } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -22,25 +20,7 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
     name: '',
     email: '',
     phone: '',
-    siteType: '',
-    extraService: '',
-    details: '',
   });
-
-  const siteTypes = [
-    t('form.siteType.institutional'),
-    t('form.siteType.landing'),
-    t('form.siteType.ecommerce'),
-    t('form.siteType.blog'),
-  ];
-
-  const extraServices = [
-    t('form.extra.traffic'),
-    t('form.extra.seo'),
-    t('form.extra.whatsapp'),
-    t('form.extra.media'),
-    t('form.extra.content'),
-  ];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -65,17 +45,15 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
       `👤 *${t('form.namePlaceholder')}:* ${formData.name}`,
       `📧 *${t('form.emailPlaceholder')}:* ${formData.email}`,
       `📱 *WhatsApp:* ${formData.phone}`,
+      ``,
+      `_${t('form.sentFrom')}_`,
     ];
-    if (formData.siteType) parts.push(`🌐 *${t('form.siteTypePlaceholder')}:* ${formData.siteType}`);
-    if (formData.extraService) parts.push(`📌 *${t('form.extraPlaceholder')}:* ${formData.extraService}`);
-    if (formData.details) parts.push(`💬 *${t('form.detailsPlaceholder')}:* ${formData.details}`);
-    parts.push(``, `_${t('form.sentFrom')}_`);
 
     const message = parts.join('\n');
     const whatsappUrl = `https://wa.me/5511952137004?text=${encodeURIComponent(message)}`;
 
     onSubmit({ name: formData.name, email: formData.email, phone: formData.phone });
-    setFormData({ name: '', email: '', phone: '', siteType: '', extraService: '', details: '' });
+    setFormData({ name: '', email: '', phone: '' });
 
     setTimeout(() => {
       window.open(whatsappUrl, '_blank');
@@ -83,7 +61,7 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
   };
 
   const handleClose = () => {
-    setFormData({ name: '', email: '', phone: '', siteType: '', extraService: '', details: '' });
+    setFormData({ name: '', email: '', phone: '' });
     onClose();
   };
 
@@ -132,39 +110,6 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
               placeholder="WhatsApp"
               className="h-12 text-base w-full"
               required
-            />
-            <Select
-              value={formData.siteType}
-              onValueChange={val => setFormData(prev => ({ ...prev, siteType: val }))}
-            >
-              <SelectTrigger className="h-12 text-base w-full">
-                <SelectValue placeholder={t('form.siteTypePlaceholder')} />
-              </SelectTrigger>
-              <SelectContent>
-                {siteTypes.map(type => (
-                  <SelectItem key={type} value={type}>{type}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <Select
-              value={formData.extraService}
-              onValueChange={val => setFormData(prev => ({ ...prev, extraService: val }))}
-            >
-              <SelectTrigger className="h-12 text-base w-full">
-                <SelectValue placeholder={t('form.extraPlaceholder')} />
-              </SelectTrigger>
-              <SelectContent>
-                {extraServices.map(s => (
-                  <SelectItem key={s} value={s}>{s}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <Textarea
-              value={formData.details}
-              onChange={e => setFormData(prev => ({ ...prev, details: e.target.value }))}
-              placeholder={t('form.detailsPlaceholder')}
-              className="text-base min-h-[80px] w-full"
-              rows={3}
             />
             <Button
               type="submit"
