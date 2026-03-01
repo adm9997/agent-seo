@@ -22,27 +22,14 @@ const ContactForm = lazy(() => import('../components/ContactForm'));
 const Index = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [bannerHeight, setBannerHeight] = useState(0);
   const isMobile = useMediaQuery('(max-width: 768px)');
   const { t } = useLanguage();
-
-  const totalHeaderHeight = bannerHeight + 80; // 80px nav
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 10);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  // Lock body scroll when mobile menu is open
-  useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => { document.body.style.overflow = ''; };
-  }, [isMobileMenuOpen]);
 
   useEffect(() => {
     if ('serviceWorker' in navigator) {
@@ -68,10 +55,7 @@ const Index = () => {
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
-    if (el) {
-      const y = el.getBoundingClientRect().top + window.scrollY - totalHeaderHeight - 16;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
     setIsMobileMenuOpen(false);
   };
 
@@ -126,89 +110,84 @@ const Index = () => {
       <CriticalCSS />
       <PerformanceMonitor />
       
-      {/* Fixed wrapper for banner + header */}
-      <div className="fixed top-0 left-0 right-0 z-50">
-        <UrgencyBanner onHeightChange={setBannerHeight} />
-        <nav className={`w-full transition-all duration-300 ${
-          isScrolled 
-            ? 'bg-white/90 backdrop-blur-xl shadow-sm border-b border-gray-100/80' 
-            : 'bg-white/95 backdrop-blur-md border-b border-gray-100'
-        }`}>
-          <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
-            <div className="flex justify-between items-center h-[80px]">
-              {/* Logo */}
-              <Link to="/" className="flex items-center space-x-3 shrink-0">
-                <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="w-9 h-9" />
-                <span className="text-lg font-semibold text-blue-900 tracking-[-0.02em]">IAC Marketing</span>
-              </Link>
-              
-              {/* Desktop Center Nav */}
-              <div className="hidden lg:flex items-center space-x-10">
-                <button onClick={() => scrollToSection('services')} className="text-gray-500 hover:text-gray-900 transition-colors text-[15px] font-medium tracking-[-0.01em]">
-                  {t('nav.services')}
-                </button>
-                <button onClick={() => scrollToSection('diferencial')} className="text-gray-500 hover:text-gray-900 transition-colors text-[15px] font-medium tracking-[-0.01em]">
-                  {t('nav.differentials')}
-                </button>
-                <button onClick={() => scrollToSection('about')} className="text-gray-500 hover:text-gray-900 transition-colors text-[15px] font-medium tracking-[-0.01em]">
-                  {t('nav.about')}
-                </button>
-                <button onClick={() => scrollToSection('contact')} className="text-gray-500 hover:text-gray-900 transition-colors text-[15px] font-medium tracking-[-0.01em]">
-                  {t('nav.contact')}
-                </button>
-              </div>
+      {/* Urgency Banner */}
+      <UrgencyBanner />
 
-              {/* Desktop Right */}
-              <div className="hidden lg:flex items-center space-x-5">
-                <LanguageSelector />
-                <Button 
-                  onClick={openWhatsApp} 
-                  className="bg-blue-600 hover:bg-blue-700 text-sm font-semibold tracking-wide px-6 py-2.5 rounded-xl shadow-lg shadow-blue-600/20 hover:shadow-blue-600/30 transition-all duration-300"
-                >
-                  {t('nav.cta')}
-                </Button>
-              </div>
+      {/* Premium Sticky Header */}
+      <nav className={`fixed w-full z-50 top-0 transition-all duration-300 ${
+        isScrolled 
+          ? 'bg-white/90 backdrop-blur-xl shadow-sm border-b border-gray-100/80' 
+          : 'bg-white/95 backdrop-blur-md border-b border-gray-100'
+      }`}>
+        <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
+          <div className="flex justify-between items-center h-[80px]">
+            {/* Logo */}
+            <Link to="/" className="flex items-center space-x-3 shrink-0">
+              <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="w-9 h-9" />
+              <span className="text-lg font-semibold text-blue-900 tracking-[-0.02em]">IAC Marketing</span>
+            </Link>
+            
+            {/* Desktop Center Nav */}
+            <div className="hidden lg:flex items-center space-x-10">
+              <button onClick={() => scrollToSection('services')} className="text-gray-500 hover:text-gray-900 transition-colors text-[15px] font-medium tracking-[-0.01em]">
+                {t('nav.services')}
+              </button>
+              <button onClick={() => scrollToSection('diferencial')} className="text-gray-500 hover:text-gray-900 transition-colors text-[15px] font-medium tracking-[-0.01em]">
+                {t('nav.differentials')}
+              </button>
+              <button onClick={() => scrollToSection('about')} className="text-gray-500 hover:text-gray-900 transition-colors text-[15px] font-medium tracking-[-0.01em]">
+                {t('nav.about')}
+              </button>
+              <button onClick={() => scrollToSection('contact')} className="text-gray-500 hover:text-gray-900 transition-colors text-[15px] font-medium tracking-[-0.01em]">
+                {t('nav.contact')}
+              </button>
+            </div>
 
-              {/* Mobile */}
-              <div className="lg:hidden flex items-center gap-2 shrink-0">
-                <button onClick={toggleMobileMenu} className="p-2 rounded-lg hover:bg-gray-100 transition-colors" aria-label="Toggle menu">
-                  {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-                </button>
-              </div>
+            {/* Desktop Right */}
+            <div className="hidden lg:flex items-center space-x-5">
+              <LanguageSelector />
+              <Button 
+                onClick={openWhatsApp} 
+                className="bg-blue-600 hover:bg-blue-700 text-sm font-semibold tracking-wide px-6 py-2.5 rounded-xl shadow-lg shadow-blue-600/20 hover:shadow-blue-600/30 transition-all duration-300"
+              >
+                {t('nav.cta')}
+              </Button>
+            </div>
+
+            {/* Mobile */}
+            <div className="lg:hidden flex items-center gap-2 shrink-0">
+              <LanguageSelector />
+              <Button onClick={openWhatsApp} size="sm" className="bg-blue-600 hover:bg-blue-700 text-xs px-3 py-1.5 h-8 rounded-lg font-semibold shrink-0">
+                {t('nav.mobileCta')}
+              </Button>
+              <button onClick={toggleMobileMenu} className="p-2 rounded-lg hover:bg-gray-100 transition-colors" aria-label="Toggle menu">
+                {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
             </div>
           </div>
 
           {/* Mobile Menu */}
           {isMobileMenuOpen && (
-            <div className="lg:hidden bg-white border-t border-gray-100 py-4 px-6 space-y-1 shadow-xl max-h-[calc(100vh-140px)] overflow-y-auto">
-              <button onClick={() => scrollToSection('services')} className="block w-full text-left px-4 py-3.5 text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors font-medium text-[15px]">
+            <div className="lg:hidden bg-white border-t border-gray-100 py-3 space-y-1 -mx-6 px-6">
+              <button onClick={() => scrollToSection('services')} className="block w-full text-left px-4 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors font-medium text-[15px]">
                 {t('nav.services')}
               </button>
-              <button onClick={() => scrollToSection('diferencial')} className="block w-full text-left px-4 py-3.5 text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors font-medium text-[15px]">
+              <button onClick={() => scrollToSection('diferencial')} className="block w-full text-left px-4 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors font-medium text-[15px]">
                 {t('nav.differentials')}
               </button>
-              <button onClick={() => scrollToSection('about')} className="block w-full text-left px-4 py-3.5 text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors font-medium text-[15px]">
+              <button onClick={() => scrollToSection('about')} className="block w-full text-left px-4 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors font-medium text-[15px]">
                 {t('nav.about')}
               </button>
-              <button onClick={() => scrollToSection('contact')} className="block w-full text-left px-4 py-3.5 text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors font-medium text-[15px]">
+              <button onClick={() => scrollToSection('contact')} className="block w-full text-left px-4 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors font-medium text-[15px]">
                 {t('nav.contact')}
               </button>
-              <div className="pt-3 border-t border-gray-100 mt-2 flex items-center justify-between px-4">
-                <LanguageSelector />
-                <Button onClick={openWhatsApp} size="sm" className="bg-blue-600 hover:bg-blue-700 text-xs px-4 py-2 h-9 rounded-lg font-semibold">
-                  {t('nav.mobileCta')}
-                </Button>
-              </div>
             </div>
           )}
-        </nav>
-      </div>
-
-      {/* Spacer to push content below fixed header */}
-      <div style={{ height: `${totalHeaderHeight}px` }} className="transition-all duration-300" />
+        </div>
+      </nav>
 
       {/* Hero Section */}
-      <section className="pb-20 sm:pb-24 md:pb-28 lg:pb-32 pt-16 sm:pt-20 md:pt-24 lg:pt-28 px-6 lg:px-10 bg-gradient-to-br from-blue-50/80 via-white to-gray-50/50">
+      <section className="pt-32 pb-20 sm:pt-36 sm:pb-24 md:pt-40 md:pb-28 lg:pt-44 lg:pb-32 px-6 lg:px-10 bg-gradient-to-br from-blue-50/80 via-white to-gray-50/50">
         <div className="max-w-[1280px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-24 items-center">
             {/* Text */}

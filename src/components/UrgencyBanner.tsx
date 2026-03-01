@@ -1,50 +1,39 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const DISMISS_KEY = 'urgency_banner_dismissed';
 
-interface UrgencyBannerProps {
-  onHeightChange?: (height: number) => void;
-}
-
-const UrgencyBanner = ({ onHeightChange }: UrgencyBannerProps) => {
+const UrgencyBanner = () => {
   const { t } = useLanguage();
-  const bannerRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(() => {
     const dismissed = localStorage.getItem(DISMISS_KEY);
     if (!dismissed) return true;
+    // Re-show after 24h
     const dismissedAt = parseInt(dismissed, 10);
     return Date.now() - dismissedAt > 24 * 60 * 60 * 1000;
   });
+  const [isAnimated, setIsAnimated] = useState(false);
 
-  const reportHeight = useCallback(() => {
-    if (onHeightChange) {
-      onHeightChange(isVisible && bannerRef.current ? bannerRef.current.offsetHeight : 0);
+  useEffect(() => {
+    if (isVisible) {
+      const timer = setTimeout(() => setIsAnimated(true), 100);
+      return () => clearTimeout(timer);
     }
-  }, [isVisible, onHeightChange]);
-
-  useEffect(() => {
-    reportHeight();
-  }, [reportHeight]);
-
-  useEffect(() => {
-    window.addEventListener('resize', reportHeight);
-    return () => window.removeEventListener('resize', reportHeight);
-  }, [reportHeight]);
+  }, [isVisible]);
 
   const handleClose = () => {
     setIsVisible(false);
     localStorage.setItem(DISMISS_KEY, Date.now().toString());
-    onHeightChange?.(0);
   };
 
   if (!isVisible) return null;
 
   return (
     <div
-      ref={bannerRef}
-      className="w-full bg-gradient-to-r from-blue-900 via-blue-800 to-blue-900 text-white text-center"
+      className={`w-full bg-gradient-to-r from-blue-900 via-blue-800 to-blue-900 text-white text-center relative z-[60] transition-all duration-500 ${
+        isAnimated ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'
+      }`}
     >
       <div className="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-center gap-2 text-[13px] sm:text-sm font-medium tracking-wide">
         <span className="hidden sm:inline">⚡</span>

@@ -35,11 +35,11 @@ const App = () => (
       <MobilePerformanceOptimizer />
       <Toaster />
       <Sonner />
+      <WhatsAppFloatingButton />
+      <GlobalWhatsAppModal />
       
       <BrowserRouter>
         <HreflangTags />
-        <WhatsAppFloatingButton />
-        <GlobalWhatsAppModal />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/servicos" element={<Servicos />} />
