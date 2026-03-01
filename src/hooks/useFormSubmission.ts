@@ -22,23 +22,6 @@ export const useFormSubmission = () => {
   const handleModalSubmit = (data: { name: string; email: string; phone: string }) => {
     markFormAsSubmitted();
     closeModal();
-    
-    const message = `
-🚀 *QUERO MEU SITE EM 1 DIA - IAC Marketing*
-
-👤 *Nome:* ${data.name}
-📧 *Email:* ${data.email}
-📱 *Telefone:* ${data.phone}
-
-*${t('whatsapp.message')}*
-
-_Enviado pelo formulário do site IAC Marketing_
-    `;
-    const whatsappUrl = `https://wa.me/5511952137004?text=${encodeURIComponent(message)}`;
-    
-    setTimeout(() => {
-      window.open(whatsappUrl, '_blank');
-    }, 1500);
   };
 
   const handleWhatsAppRedirect = (callback?: () => void) => {
