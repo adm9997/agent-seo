@@ -24,101 +24,94 @@ const Sobre = () => {
             "@type": "Organization",
             "name": "IAC Marketing Digital",
             "url": "https://iacmarketing.digital/",
-            "description": "Agência de marketing digital especializada em criação de sites profissionais, Google Ads e gestão de presença digital. Expertise internacional com mais de 200 projetos realizados.",
+            "description": "Agência de marketing digital especializada em criação de sites profissionais, Google Ads e gestão de presença digital.",
             "foundingDate": "2020",
-              "sameAs": [
-                "https://www.instagram.com/iacmarketing"
-              ]
+            "sameAs": ["https://www.instagram.com/iacmarketing"]
           }`}
         </script>
       </Helmet>
 
       <div className="min-h-screen bg-white">
         {/* Header Section */}
-        <section className="pt-20 pb-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 via-white to-gray-50">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-16">
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+        <section className="pt-28 pb-20 sm:pt-32 sm:pb-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 via-white to-gray-50">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-6 tracking-tight leading-[1.1]">
                 Sobre a IAC Marketing
               </h1>
-              <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+              <p className="text-base sm:text-lg text-gray-500 max-w-3xl mx-auto leading-relaxed">
                 Somos uma agência de marketing digital especializada em criação de sites profissionais e presença digital 
                 para empresas de todos os portes. Com expertise desenvolvida em 4 países e mais de 200 
-                projetos realizados, a IAC Marketing se consolidou como referência em velocidade de entrega e qualidade técnica. 
-                Nossa missão é democratizar o acesso a soluções digitais profissionais, permitindo que qualquer negócio 
-                tenha uma presença digital forte e eficaz em tempo recorde.
+                projetos realizados, a IAC Marketing se consolidou como referência em velocidade de entrega e qualidade técnica.
               </p>
             </div>
           </div>
         </section>
 
         {/* Nossa História */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-          <div className="max-w-7xl mx-auto">
-            <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">Nossa Missão</h2>
+        <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white">
+          <div className="max-w-5xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-10 text-center tracking-tight">Nossa Missão</h2>
             
-            <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
+            <div className="grid lg:grid-cols-2 gap-16 items-center mb-16">
               <div>
-                <p className="text-lg text-gray-600 mb-6 leading-relaxed">
+                <p className="text-[15px] text-gray-500 mb-6 leading-[1.7]">
                   A IAC Marketing nasceu da necessidade de oferecer soluções de marketing digital ágeis e eficazes 
                   para empresas de todos os portes. Fundada por profissionais com experiência internacional, nossa 
                   agência desenvolveu uma metodologia única que permite entregar sites profissionais completos em 
                   apenas 24 horas, sem comprometer a qualidade ou funcionalidade.
                 </p>
                 
-                <p className="text-lg text-gray-600 mb-6 leading-relaxed">
+                <p className="text-[15px] text-gray-500 mb-6 leading-[1.7]">
                   Ao longo dos anos, expandimos nossa atuação para 4 países diferentes, adaptando nossas estratégias 
                   às particularidades de cada mercado. Esta experiência internacional nos proporcionou uma visão 
-                  ampla das tendências globais de marketing digital, que aplicamos em todos os nossos projetos 
-                  para garantir resultados superiores aos nossos clientes.
+                  ampla das tendências globais de marketing digital.
                 </p>
 
-                <p className="text-lg text-gray-600 leading-relaxed">
+                <p className="text-[15px] text-gray-500 leading-[1.7]">
                   Hoje, com mais de 200 sites criados e centenas de campanhas de sucesso, continuamos inovando 
-                  e aperfeiçoando nossos processos para oferecer sempre o melhor em marketing digital. Nossa 
-                  paixão por resultados e compromisso com a excelência nos motivam a superar expectativas 
-                  e transformar negócios através do poder da presença digital.
+                  e aperfeiçoando nossos processos para oferecer sempre o melhor em marketing digital.
                 </p>
               </div>
               
-              <div className="space-y-6">
-                <Card className="hover:shadow-xl transition-shadow">
+              <div className="space-y-5">
+                <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300">
                   <CardContent className="p-6">
                     <div className="flex items-center space-x-4">
-                      <div className="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center">
+                      <div className="bg-blue-50 w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
                         <Globe className="w-6 h-6 text-blue-600" />
                       </div>
                       <div>
-                        <div className="text-2xl font-bold text-blue-600">4</div>
-                        <div className="text-sm text-gray-500">Países de Atuação</div>
+                        <div className="text-2xl font-bold text-blue-600 tracking-tight">4</div>
+                        <div className="text-sm text-gray-400 font-medium">Países de Atuação</div>
                       </div>
                     </div>
                   </CardContent>
                 </Card>
 
-                <Card className="hover:shadow-xl transition-shadow">
+                <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300">
                   <CardContent className="p-6">
                     <div className="flex items-center space-x-4">
-                      <div className="bg-green-100 w-12 h-12 rounded-full flex items-center justify-center">
+                      <div className="bg-green-50 w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
                         <Award className="w-6 h-6 text-green-600" />
                       </div>
                       <div>
-                        <div className="text-2xl font-bold text-green-600">200+</div>
-                        <div className="text-sm text-gray-500">Projetos Realizados</div>
+                        <div className="text-2xl font-bold text-green-600 tracking-tight">200+</div>
+                        <div className="text-sm text-gray-400 font-medium">Projetos Realizados</div>
                       </div>
                     </div>
                   </CardContent>
                 </Card>
 
-                <Card className="hover:shadow-xl transition-shadow">
+                <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300">
                   <CardContent className="p-6">
                     <div className="flex items-center space-x-4">
-                      <div className="bg-yellow-100 w-12 h-12 rounded-full flex items-center justify-center">
+                      <div className="bg-yellow-50 w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
                         <Clock className="w-6 h-6 text-yellow-600" />
                       </div>
                       <div>
-                        <div className="text-2xl font-bold text-yellow-600">24h</div>
-                        <div className="text-sm text-gray-500">Entrega Garantida</div>
+                        <div className="text-2xl font-bold text-yellow-600 tracking-tight">24h</div>
+                        <div className="text-sm text-gray-400 font-medium">Entrega Garantida</div>
                       </div>
                     </div>
                   </CardContent>
@@ -128,69 +121,63 @@ const Sobre = () => {
           </div>
         </section>
 
-        {/* Equipe Especializada */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
-          <div className="max-w-7xl mx-auto">
-            <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">Nosso Time</h2>
+        {/* Equipe */}
+        <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gray-50">
+          <div className="max-w-5xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-5 text-center tracking-tight">Nosso Time</h2>
             
-            <div className="text-center mb-12">
-              <p className="text-lg text-gray-600 max-w-4xl mx-auto leading-relaxed">
+            <div className="text-center mb-14">
+              <p className="text-[15px] text-gray-500 max-w-3xl mx-auto leading-[1.7]">
                 Nossa equipe é formada por especialistas em diferentes áreas do marketing digital, cada um trazendo 
-                expertise única e experiência comprovada. Trabalhamos de forma integrada para garantir que todos os 
-                aspectos do seu projeto sejam executados com excelência, desde o design e desenvolvimento até as 
-                estratégias de tráfego pago e presença digital.
+                expertise única e experiência comprovada.
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              <Card className="hover:shadow-xl transition-shadow">
-                <CardContent className="p-6 text-center">
-                  <div className="bg-blue-100 w-16 h-16 rounded-xl flex items-center justify-center mb-6 mx-auto">
-                    <Target className="w-8 h-8 text-blue-600" />
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300">
+                <CardContent className="p-7 text-center">
+                  <div className="bg-blue-50 w-14 h-14 rounded-2xl flex items-center justify-center mb-5 mx-auto">
+                    <Target className="w-7 h-7 text-blue-600" />
                   </div>
-                  <h3 className="text-xl font-bold mb-4">Estrategistas Digitais</h3>
-                  <p className="text-gray-600 text-sm">
-                    Profissionais certificados em Google Ads, Meta Ads e Analytics, 
-                    responsáveis por criar estratégias que geram resultados mensuráveis.
+                  <h3 className="text-base font-semibold mb-3 tracking-tight">Estrategistas Digitais</h3>
+                  <p className="text-gray-500 text-sm leading-relaxed">
+                    Profissionais certificados em Google Ads, Meta Ads e Analytics.
                   </p>
                 </CardContent>
               </Card>
 
-              <Card className="hover:shadow-xl transition-shadow">
-                <CardContent className="p-6 text-center">
-                  <div className="bg-green-100 w-16 h-16 rounded-xl flex items-center justify-center mb-6 mx-auto">
-                    <TrendingUp className="w-8 h-8 text-green-600" />
+              <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300">
+                <CardContent className="p-7 text-center">
+                  <div className="bg-green-50 w-14 h-14 rounded-2xl flex items-center justify-center mb-5 mx-auto">
+                    <TrendingUp className="w-7 h-7 text-green-600" />
                   </div>
-                  <h3 className="text-xl font-bold mb-4">Especialistas em Tráfego</h3>
-                  <p className="text-gray-600 text-sm">
-                    Experts em campanhas de Google Ads e Meta Ads, responsáveis por 
-                    gerar visibilidade e atrair clientes qualificados para seu negócio.
+                  <h3 className="text-base font-semibold mb-3 tracking-tight">Especialistas em Tráfego</h3>
+                  <p className="text-gray-500 text-sm leading-relaxed">
+                    Experts em campanhas de Google Ads e Meta Ads.
                   </p>
                 </CardContent>
               </Card>
 
-              <Card className="hover:shadow-xl transition-shadow">
-                <CardContent className="p-6 text-center">
-                  <div className="bg-purple-100 w-16 h-16 rounded-xl flex items-center justify-center mb-6 mx-auto">
-                    <Users className="w-8 h-8 text-purple-600" />
+              <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300">
+                <CardContent className="p-7 text-center">
+                  <div className="bg-purple-50 w-14 h-14 rounded-2xl flex items-center justify-center mb-5 mx-auto">
+                    <Users className="w-7 h-7 text-purple-600" />
                   </div>
-                  <h3 className="text-xl font-bold mb-4">Designers UI/UX</h3>
-                  <p className="text-gray-600 text-sm">
-                    Designers especializados em criar interfaces modernas e 
-                    experiências de usuário que convertem visitantes em clientes.
+                  <h3 className="text-base font-semibold mb-3 tracking-tight">Designers UI/UX</h3>
+                  <p className="text-gray-500 text-sm leading-relaxed">
+                    Interfaces modernas que convertem visitantes em clientes.
                   </p>
                 </CardContent>
               </Card>
 
-              <Card className="hover:shadow-xl transition-shadow">
-                <CardContent className="p-6 text-center">
-                  <div className="bg-orange-100 w-16 h-16 rounded-xl flex items-center justify-center mb-6 mx-auto">
-                    <CheckCircle className="w-8 h-8 text-orange-600" />
+              <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300">
+                <CardContent className="p-7 text-center">
+                  <div className="bg-orange-50 w-14 h-14 rounded-2xl flex items-center justify-center mb-5 mx-auto">
+                    <CheckCircle className="w-7 h-7 text-orange-600" />
                   </div>
-                  <h3 className="text-xl font-bold mb-4">Desenvolvedores</h3>
-                  <p className="text-gray-600 text-sm">
-                    Programadores experientes em tecnologias modernas, 
-                    garantindo sites rápidos, seguros e funcionais.
+                  <h3 className="text-base font-semibold mb-3 tracking-tight">Desenvolvedores</h3>
+                  <p className="text-gray-500 text-sm leading-relaxed">
+                    Sites rápidos, seguros e funcionais com tecnologias modernas.
                   </p>
                 </CardContent>
               </Card>
@@ -199,46 +186,46 @@ const Sobre = () => {
         </section>
 
         {/* Missão e Valores */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-          <div className="max-w-7xl mx-auto">
-            <h2 className="text-3xl font-bold text-gray-900 mb-12 text-center">Por que Confiar em Nós</h2>
+        <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white">
+          <div className="max-w-5xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-14 text-center tracking-tight">Por que Confiar em Nós</h2>
             
             <div className="grid lg:grid-cols-3 gap-8">
-              <Card className="hover:shadow-xl transition-shadow">
+              <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300">
                 <CardContent className="p-8 text-center">
-                  <div className="bg-blue-100 w-20 h-20 rounded-xl flex items-center justify-center mb-6 mx-auto">
-                    <Target className="w-10 h-10 text-blue-600" />
+                  <div className="bg-blue-50 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                    <Target className="w-8 h-8 text-blue-600" />
                   </div>
-                  <h3 className="text-2xl font-bold mb-4 text-gray-900">Missão</h3>
-                  <p className="text-gray-600 leading-relaxed">
+                  <h3 className="text-xl font-semibold mb-4 text-gray-900 tracking-tight">Missão</h3>
+                  <p className="text-gray-500 text-[15px] leading-[1.7]">
                     Democratizar o acesso a soluções digitais profissionais, permitindo que empresas de todos 
-                    os tamanhos tenham uma presença digital forte e eficaz, com entregas ágeis e resultados garantidos.
+                    os tamanhos tenham uma presença digital forte e eficaz.
                   </p>
                 </CardContent>
               </Card>
 
-              <Card className="hover:shadow-xl transition-shadow">
+              <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300">
                 <CardContent className="p-8 text-center">
-                  <div className="bg-green-100 w-20 h-20 rounded-xl flex items-center justify-center mb-6 mx-auto">
-                    <Award className="w-10 h-10 text-green-600" />
+                  <div className="bg-green-50 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                    <Award className="w-8 h-8 text-green-600" />
                   </div>
-                  <h3 className="text-2xl font-bold mb-4 text-gray-900">Visão</h3>
-                  <p className="text-gray-600 leading-relaxed">
+                  <h3 className="text-xl font-semibold mb-4 text-gray-900 tracking-tight">Visão</h3>
+                  <p className="text-gray-500 text-[15px] leading-[1.7]">
                     Ser reconhecida como a agência de marketing digital mais ágil e eficiente do Brasil, 
-                    referência em qualidade técnica e atendimento personalizado.
+                    referência em qualidade técnica.
                   </p>
                 </CardContent>
               </Card>
 
-              <Card className="hover:shadow-xl transition-shadow">
+              <Card className="border-0 shadow-sm hover:shadow-md transition-all duration-300">
                 <CardContent className="p-8 text-center">
-                  <div className="bg-purple-100 w-20 h-20 rounded-xl flex items-center justify-center mb-6 mx-auto">
-                    <Users className="w-10 h-10 text-purple-600" />
+                  <div className="bg-purple-50 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                    <Users className="w-8 h-8 text-purple-600" />
                   </div>
-                  <h3 className="text-2xl font-bold mb-4 text-gray-900">Valores</h3>
-                  <p className="text-gray-600 leading-relaxed">
-                    Agilidade, qualidade, transparência e foco em resultados. Acreditamos que cada cliente 
-                    merece uma solução única e eficaz para seus desafios digitais.
+                  <h3 className="text-xl font-semibold mb-4 text-gray-900 tracking-tight">Valores</h3>
+                  <p className="text-gray-500 text-[15px] leading-[1.7]">
+                    Agilidade, qualidade, transparência e foco em resultados. Cada cliente 
+                    merece uma solução única e eficaz.
                   </p>
                 </CardContent>
               </Card>
@@ -247,15 +234,15 @@ const Sobre = () => {
         </section>
 
         {/* CTA Section */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-blue-600 to-blue-800">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl font-bold text-white mb-6">
+        <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-blue-600 to-blue-800">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-5 tracking-tight">
               Pronto para Conhecer Nosso Trabalho?
             </h2>
-            <p className="text-xl text-blue-100 mb-8">
+            <p className="text-lg text-blue-100 mb-10 leading-relaxed">
               Vamos conversar sobre como podemos transformar sua presença digital
             </p>
-            <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100 font-bold px-8 py-4">
+            <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100 font-semibold px-8 py-5">
               Falar com Nossa Equipe
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>

@@ -20,8 +20,22 @@ export default {
     },
     extend: {
       fontFamily: {
-        'sans': ['Inter', 'system-ui', 'sans-serif'],
-        'serif': ['Playfair Display', 'serif'],
+        'sans': ['"Inter"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+        'display': ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+      },
+      fontSize: {
+        'micro': ['0.75rem', { lineHeight: '1rem', letterSpacing: '0.02em' }],
+        'caption': ['0.875rem', { lineHeight: '1.25rem', letterSpacing: '0.01em' }],
+        'body': ['1rem', { lineHeight: '1.625rem', letterSpacing: '0' }],
+        'body-lg': ['1.125rem', { lineHeight: '1.75rem', letterSpacing: '-0.01em' }],
+        'subtitle': ['1.25rem', { lineHeight: '1.875rem', letterSpacing: '-0.01em' }],
+        'h4': ['1.5rem', { lineHeight: '2rem', letterSpacing: '-0.02em' }],
+        'h3': ['1.75rem', { lineHeight: '2.25rem', letterSpacing: '-0.02em' }],
+        'h2': ['2.25rem', { lineHeight: '2.75rem', letterSpacing: '-0.03em' }],
+        'h2-lg': ['2.75rem', { lineHeight: '3.25rem', letterSpacing: '-0.03em' }],
+        'h1': ['3.5rem', { lineHeight: '4rem', letterSpacing: '-0.04em' }],
+        'h1-lg': ['4rem', { lineHeight: '4.5rem', letterSpacing: '-0.04em' }],
+        'display': ['4.5rem', { lineHeight: '5rem', letterSpacing: '-0.05em' }],
       },
       colors: {
         border: 'hsl(var(--border))',
