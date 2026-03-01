@@ -10,7 +10,7 @@ import LanguageSelector from '../components/LanguageSelector';
 import UrgencyBanner from '../components/UrgencyBanner';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import LazySection from '../components/LazySection';
-import { preloadResource, prefetchResource } from '../utils/performance';
+import { prefetchResource } from '../utils/performance';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useFormSubmissionContext } from '@/contexts/FormSubmissionContext';
 
@@ -50,8 +50,6 @@ const Index = () => {
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js').catch(() => {});
     }
-    preloadResource('/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png', 'image');
-    preloadResource('/lovable-uploads/53aa7cce-712b-4e90-bf81-b81e367f11ed.png', 'image');
     prefetchResource('/servicos');
     prefetchResource('/contato');
   }, []);
@@ -142,7 +140,7 @@ const Index = () => {
             <div className="flex items-center justify-between h-16">
               {/* Logo */}
               <Link to="/" className="flex items-center space-x-2 shrink-0">
-                <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="w-9 h-9" />
+                <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="w-9 h-9" width={36} height={36} loading="eager" decoding="async" />
                 <span className="text-lg font-semibold text-blue-900 tracking-[-0.02em]">IAC Marketing</span>
               </Link>
 
@@ -198,7 +196,7 @@ const Index = () => {
               <div className="flex flex-row items-center justify-between w-full h-[56px] px-4 bg-white" style={{ borderBottom: '1px solid rgba(0,0,0,0.08)', boxShadow: '0 1px 8px rgba(0,0,0,0.06)' }}>
                 {/* Logo */}
                 <Link to="/" className="flex flex-row items-center gap-2 shrink-0 min-w-0">
-                  <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="h-7 w-7 shrink-0" />
+                  <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="h-7 w-7 shrink-0" width={28} height={28} loading="eager" decoding="async" />
                   <span className="text-[15px] font-bold text-blue-900 whitespace-nowrap">IAC Marketing</span>
                 </Link>
 
@@ -494,7 +492,7 @@ const Index = () => {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-24 items-center">
                 <div className="order-2 lg:order-1">
                   <div className="relative max-w-md mx-auto lg:max-w-none">
-                    <img src="/lovable-uploads/53aa7cce-712b-4e90-bf81-b81e367f11ed.png" alt="Isabelle Almeida Cardoso - IAC Marketing" className="rounded-3xl shadow-2xl w-full object-cover" loading="lazy" decoding="async" />
+                    <img src="/lovable-uploads/53aa7cce-712b-4e90-bf81-b81e367f11ed.png" alt="Isabelle Almeida Cardoso - IAC Marketing" className="rounded-3xl shadow-2xl w-full object-cover" width={480} height={600} loading="lazy" decoding="async" />
                     <div className="absolute -bottom-6 -right-6 bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-5 sm:p-6 text-white shadow-xl">
                       <div className="text-center">
                         <div className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em]">200+</div>
@@ -621,7 +619,7 @@ const Index = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-14">
               <div className="sm:col-span-2 text-center sm:text-left">
                 <div className="flex items-center justify-center sm:justify-start space-x-3 mb-8">
-                  <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="w-9 h-9" loading="lazy" decoding="async" />
+                  <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="w-9 h-9" width={36} height={36} loading="lazy" decoding="async" />
                   <span className="text-xl font-semibold tracking-[-0.02em]">IAC Marketing</span>
                 </div>
                 <p className="text-gray-400 mb-10 max-w-sm mx-auto sm:mx-0 text-[15px] leading-[1.8]">
