@@ -184,6 +184,14 @@ const Index = () => {
       {/* ===================== MOBILE FIXED WRAPPER (Banner + Header) ===================== */}
       {!isDesktop && (
         <>
+          {/* Dark overlay when menu is open */}
+          {isMobileMenuOpen && (
+            <div
+              className="fixed inset-0 bg-black/50 z-40"
+              onClick={() => setIsMobileMenuOpen(false)}
+            />
+          )}
+
           <div ref={mobileWrapperRef} className="fixed top-0 left-0 w-full z-50 flex flex-col">
             {/* Urgency Banner */}
             <UrgencyBanner />
@@ -191,18 +199,18 @@ const Index = () => {
             {/* Mobile Header */}
             <nav className={`w-full transition-all duration-300 ${
               isScrolled
-                ? 'bg-white/90 backdrop-blur-xl shadow-sm border-b border-gray-100/80'
-                : 'bg-white/95 backdrop-blur-md border-b border-gray-100'
+                ? 'bg-white shadow-sm border-b border-gray-100/80'
+                : 'bg-white border-b border-gray-100'
             }`}>
-              <div className="px-5">
-                <div className="flex justify-between items-center" style={{ height: 68 }}>
+              <div className="px-4 sm:px-5">
+                <div className="flex justify-between items-center h-16">
                   {/* Logo */}
                   <Link to="/" className="flex items-center space-x-2 shrink-0">
                     <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="w-8 h-8" />
                     <span className="text-base font-semibold text-blue-900 tracking-[-0.02em]">IAC Marketing</span>
                   </Link>
 
-                  {/* Hamburger */}
+                  {/* Hamburger only */}
                   <button
                     onClick={toggleMobileMenu}
                     className="p-2 rounded-lg hover:bg-gray-100 transition-colors shrink-0"
@@ -211,37 +219,37 @@ const Index = () => {
                     {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                   </button>
                 </div>
-
-                {/* Mobile Menu Dropdown */}
-                {isMobileMenuOpen && (
-                  <div className="bg-white border-t border-gray-100 py-5 space-y-1 -mx-5 px-6">
-                    {navItems.map(({ label, id }) => (
-                      <button
-                        key={id}
-                        onClick={() => scrollToSection(id)}
-                        className="block w-full text-left px-4 py-3 text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors font-medium text-[15px]"
-                      >
-                        {label}
-                      </button>
-                    ))}
-
-                    {/* Language selector */}
-                    <div className="px-4 pt-4">
-                      <LanguageSelector />
-                    </div>
-
-                    {/* Full-width CTA */}
-                    <div className="px-4 pt-3">
-                      <Button
-                        onClick={openWhatsApp}
-                        className="w-full bg-blue-600 hover:bg-blue-700 text-sm font-semibold py-3 rounded-xl shadow-lg shadow-blue-600/20"
-                      >
-                        {t('nav.cta')}
-                      </Button>
-                    </div>
-                  </div>
-                )}
               </div>
+
+              {/* Mobile Menu Dropdown */}
+              {isMobileMenuOpen && (
+                <div className="bg-white border-t border-gray-100 px-6 py-5 space-y-1 max-h-[70vh] overflow-y-auto">
+                  {navItems.map(({ label, id }) => (
+                    <button
+                      key={id}
+                      onClick={() => scrollToSection(id)}
+                      className="block w-full text-left px-4 py-3 text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors font-medium text-[15px]"
+                    >
+                      {label}
+                    </button>
+                  ))}
+
+                  {/* Language selector */}
+                  <div className="px-4 pt-4">
+                    <LanguageSelector />
+                  </div>
+
+                  {/* Full-width CTA */}
+                  <div className="px-4 pt-3 pb-2">
+                    <Button
+                      onClick={openWhatsApp}
+                      className="w-full bg-blue-600 hover:bg-blue-700 text-sm font-semibold py-3 rounded-xl shadow-lg shadow-blue-600/20"
+                    >
+                      {t('nav.cta')}
+                    </Button>
+                  </div>
+                </div>
+              )}
             </nav>
           </div>
 
