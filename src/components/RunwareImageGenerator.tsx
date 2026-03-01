@@ -298,6 +298,10 @@ const RunwareImageGenerator: React.FC = () => {
                           src={image.imageURL}
                           alt={image.altText}
                           className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                          width={1024}
+                          height={768}
+                          loading="lazy"
+                          decoding="async"
                         />
                       </div>
                       <CardContent className="p-4 space-y-3">

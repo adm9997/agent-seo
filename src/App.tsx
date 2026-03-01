@@ -11,14 +11,15 @@ import { LanguageProvider } from "@/contexts/LanguageContext";
 import { FormSubmissionProvider, useFormSubmissionContext } from "@/contexts/FormSubmissionContext";
 import HreflangTags from "@/components/HreflangTags";
 
-import Index from "./pages/Index";
-import Servicos from "./pages/Servicos";
-import Sobre from "./pages/Sobre";
-import Contato from "./pages/Contato";
-import ImageGenerator from "./pages/ImageGenerator";
-import Quiz from "./pages/Quiz";
+import { Suspense, lazy } from "react";
 
-import NotFound from "./pages/NotFound";
+import Index from "./pages/Index";
+const Servicos = lazy(() => import("./pages/Servicos"));
+const Sobre = lazy(() => import("./pages/Sobre"));
+const Contato = lazy(() => import("./pages/Contato"));
+const ImageGenerator = lazy(() => import("./pages/ImageGenerator"));
+const Quiz = lazy(() => import("./pages/Quiz"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
 
@@ -40,6 +41,7 @@ const App = () => (
       
       <BrowserRouter>
         <HreflangTags />
+        <Suspense fallback={<div className="min-h-screen" />}>
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/servicos" element={<Servicos />} />
@@ -59,6 +61,7 @@ const App = () => (
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </BrowserRouter>
       </FormSubmissionProvider>
       </LanguageProvider>
