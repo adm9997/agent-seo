@@ -1,4 +1,4 @@
-import React, { useState, lazy, useEffect } from 'react';
+import React, { useState, lazy, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { Button } from "@/components/ui/button";
@@ -22,8 +22,25 @@ const ContactForm = lazy(() => import('../components/ContactForm'));
 const Index = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [topBarHeight, setTopBarHeight] = useState(0);
+  const topBarRef = useRef<HTMLDivElement>(null);
   const isMobile = useMediaQuery('(max-width: 768px)');
   const { t } = useLanguage();
+
+  // Measure banner height dynamically
+  useEffect(() => {
+    const measure = () => {
+      if (topBarRef.current) {
+        setTopBarHeight(topBarRef.current.offsetHeight);
+      } else {
+        setTopBarHeight(0);
+      }
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    if (topBarRef.current) observer.observe(topBarRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 10);
@@ -110,15 +127,19 @@ const Index = () => {
       <CriticalCSS />
       <PerformanceMonitor />
       
-      {/* Urgency Banner */}
-      <UrgencyBanner />
+      {/* Fixed top container: Banner + Header */}
+      <div className="fixed top-0 left-0 right-0 z-50">
+        {/* Urgency Banner */}
+        <div ref={topBarRef}>
+          <UrgencyBanner />
+        </div>
 
-      {/* Premium Sticky Header */}
-      <nav className={`fixed w-full z-50 top-0 transition-all duration-300 ${
-        isScrolled 
-          ? 'bg-white/90 backdrop-blur-xl shadow-sm border-b border-gray-100/80' 
-          : 'bg-white/95 backdrop-blur-md border-b border-gray-100'
-      }`}>
+        {/* Premium Sticky Header */}
+        <nav className={`w-full transition-all duration-300 ${
+          isScrolled 
+            ? 'bg-white/90 backdrop-blur-xl shadow-sm border-b border-gray-100/80' 
+            : 'bg-white/95 backdrop-blur-md border-b border-gray-100'
+        }`}>
         <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
           <div className="flex justify-between items-center h-[80px]">
             {/* Logo */}
@@ -185,9 +206,13 @@ const Index = () => {
           )}
         </div>
       </nav>
+      </div>
+
+      {/* Spacer to push content below fixed banner+header */}
+      <div style={{ height: `${topBarHeight + 80}px` }} />
 
       {/* Hero Section */}
-      <section className="pt-32 pb-20 sm:pt-36 sm:pb-24 md:pt-40 md:pb-28 lg:pt-44 lg:pb-32 px-6 lg:px-10 bg-gradient-to-br from-blue-50/80 via-white to-gray-50/50">
+      <section className="pt-12 pb-20 sm:pt-16 sm:pb-24 md:pt-20 md:pb-28 lg:pt-24 lg:pb-32 px-6 lg:px-10 bg-gradient-to-br from-blue-50/80 via-white to-gray-50/50">
         <div className="max-w-[1280px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-24 items-center">
             {/* Text */}
