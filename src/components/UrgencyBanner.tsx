@@ -31,6 +31,7 @@ const UrgencyBanner = () => {
 
   return (
     <div
+      data-urgency-banner
       className={`w-full bg-gradient-to-r from-blue-900 via-blue-800 to-blue-900 text-white text-center relative z-[60] transition-all duration-500 ${
         isAnimated ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'
       }`}

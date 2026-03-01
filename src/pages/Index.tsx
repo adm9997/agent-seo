@@ -51,12 +51,25 @@ const Index = () => {
     setIsMobileMenuOpen(false);
   };
 
-  const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
+  const toggleMobileMenu = () => {
+    const next = !isMobileMenuOpen;
+    setIsMobileMenuOpen(next);
+    document.body.style.overflow = next ? 'hidden' : '';
+  };
 
   const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
     setIsMobileMenuOpen(false);
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) {
+        const headerHeight = document.querySelector('nav')?.getBoundingClientRect().height || 80;
+        const bannerEl = document.querySelector('[data-urgency-banner]');
+        const bannerHeight = bannerEl ? bannerEl.getBoundingClientRect().height : 0;
+        const offset = headerHeight + bannerHeight + 16;
+        const top = el.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    }, 50);
   };
 
   const serviceCards = [
@@ -154,35 +167,45 @@ const Index = () => {
               </Button>
             </div>
 
-            {/* Mobile */}
-            <div className="lg:hidden flex items-center gap-2 shrink-0">
-              <LanguageSelector />
-              <Button onClick={openWhatsApp} size="sm" className="bg-blue-600 hover:bg-blue-700 text-xs px-3 py-1.5 h-8 rounded-lg font-semibold shrink-0">
-                {t('nav.mobileCta')}
-              </Button>
+            {/* Mobile - only hamburger icon */}
+            <div className="lg:hidden flex items-center shrink-0">
               <button onClick={toggleMobileMenu} className="p-2 rounded-lg hover:bg-gray-100 transition-colors" aria-label="Toggle menu">
-                {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
             </div>
           </div>
 
-          {/* Mobile Menu */}
-          {isMobileMenuOpen && (
-            <div className="lg:hidden bg-white border-t border-gray-100 py-3 space-y-1 -mx-6 px-6">
-              <button onClick={() => scrollToSection('services')} className="block w-full text-left px-4 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors font-medium text-[15px]">
+          {/* Mobile Menu - Full panel */}
+          <div className={`lg:hidden fixed inset-x-0 top-[80px] bottom-0 bg-white z-40 transition-all duration-300 ease-in-out ${
+            isMobileMenuOpen ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-4 pointer-events-none'
+          }`}>
+            <div className="flex flex-col h-full px-6 py-6 space-y-2 overflow-y-auto">
+              <button onClick={() => scrollToSection('services')} className="block w-full text-left px-5 py-4 text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors font-medium text-base">
                 {t('nav.services')}
               </button>
-              <button onClick={() => scrollToSection('diferencial')} className="block w-full text-left px-4 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors font-medium text-[15px]">
+              <button onClick={() => scrollToSection('diferencial')} className="block w-full text-left px-5 py-4 text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors font-medium text-base">
                 {t('nav.differentials')}
               </button>
-              <button onClick={() => scrollToSection('about')} className="block w-full text-left px-4 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors font-medium text-[15px]">
+              <button onClick={() => scrollToSection('about')} className="block w-full text-left px-5 py-4 text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors font-medium text-base">
                 {t('nav.about')}
               </button>
-              <button onClick={() => scrollToSection('contact')} className="block w-full text-left px-4 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors font-medium text-[15px]">
+              <button onClick={() => scrollToSection('contact')} className="block w-full text-left px-5 py-4 text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors font-medium text-base">
                 {t('nav.contact')}
               </button>
+              
+              <div className="border-t border-gray-100 my-4"></div>
+              
+              <div className="px-5 py-2">
+                <LanguageSelector />
+              </div>
+              
+              <div className="px-5 pt-4 mt-auto pb-8">
+                <Button onClick={openWhatsApp} className="w-full bg-blue-600 hover:bg-blue-700 font-semibold py-6 rounded-xl text-base shadow-lg shadow-blue-600/20">
+                  {t('nav.cta')}
+                </Button>
+              </div>
             </div>
-          )}
+          </div>
         </div>
       </nav>
 
@@ -519,7 +542,7 @@ const Index = () => {
 
       {/* FAQ Section */}
       <LazySection rootMargin="100px">
-        <section id="contact" className="py-24 sm:py-28 md:py-32 lg:py-36 px-6 lg:px-10 bg-white">
+        <section id="faq" className="py-24 sm:py-28 md:py-32 lg:py-36 px-6 lg:px-10 bg-white">
           <div className="max-w-[1280px] mx-auto">
             <div className="text-center mb-16 sm:mb-20 max-w-3xl mx-auto">
               <h2 className="text-[1.75rem] sm:text-[2rem] md:text-[2.5rem] lg:text-[2.75rem] font-light text-gray-900 mb-6 tracking-[-0.03em] leading-[1.1]">
@@ -545,6 +568,22 @@ const Index = () => {
       </LazySection>
 
       {/* Footer — Institutional */}
+      {/* Contact Section */}
+      <section id="contact" className="py-24 sm:py-28 px-6 lg:px-10 bg-gradient-to-br from-blue-50/60 to-white">
+        <div className="max-w-[1280px] mx-auto text-center">
+          <h2 className="text-[1.75rem] sm:text-[2rem] md:text-[2.5rem] font-light text-gray-900 mb-6 tracking-[-0.03em] leading-[1.1]">
+            {t('footer.contact')}
+          </h2>
+          <p className="text-base sm:text-lg text-gray-500 leading-[1.7] max-w-2xl mx-auto mb-10">
+            {t('footer.desc')}
+          </p>
+          <Button onClick={openWhatsApp} size="lg" className="bg-blue-600 hover:bg-blue-700 text-white px-10 py-6 rounded-xl font-semibold text-base shadow-xl shadow-blue-600/20">
+            {t('footer.requestProposal')}
+            <ArrowRight className="ml-2 w-5 h-5" />
+          </Button>
+        </div>
+      </section>
+
       <footer className="bg-gray-950 text-white py-20 sm:py-24 md:py-28 px-6 lg:px-10">
         <div className="max-w-[1280px] mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 sm:gap-14">
