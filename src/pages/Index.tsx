@@ -202,52 +202,44 @@ const Index = () => {
                 ? 'bg-white shadow-sm border-b border-gray-100/80'
                 : 'bg-white border-b border-gray-100'
             }`}>
-              <div className="px-4 sm:px-5">
-                <div className="flex justify-between items-center h-16">
-                  {/* Logo */}
-                  <Link to="/" className="flex items-center space-x-2 shrink-0">
-                    <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="w-8 h-8" />
-                    <span className="text-base font-semibold text-blue-900 tracking-[-0.02em]">IAC Marketing</span>
-                  </Link>
+              <div className="px-5 py-4 flex flex-col items-center space-y-3">
+                {/* Logo */}
+                <Link to="/" className="flex items-center space-x-2">
+                  <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="w-8 h-8" />
+                  <span className="text-base font-semibold text-blue-900 tracking-[-0.02em]">IAC Marketing</span>
+                </Link>
 
-                  {/* Hamburger only */}
-                  <button
-                    onClick={toggleMobileMenu}
-                    className="p-2 rounded-lg hover:bg-gray-100 transition-colors shrink-0"
-                    aria-label="Toggle menu"
-                  >
-                    {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-                  </button>
-                </div>
+                {/* Hamburger */}
+                <button
+                  onClick={toggleMobileMenu}
+                  className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+                  aria-label="Toggle menu"
+                >
+                  {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                </button>
               </div>
 
               {/* Mobile Menu Dropdown */}
               {isMobileMenuOpen && (
-                <div className="bg-white border-t border-gray-100 px-6 py-5 space-y-1 max-h-[70vh] overflow-y-auto">
+                <div className="bg-white border-t border-gray-100 px-6 py-5 flex flex-col items-center space-y-4 max-h-[70vh] overflow-y-auto">
                   {navItems.map(({ label, id }) => (
                     <button
                       key={id}
                       onClick={() => scrollToSection(id)}
-                      className="block w-full text-left px-4 py-3 text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors font-medium text-[15px]"
+                      className="w-full text-center px-4 py-3 text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-colors font-medium text-[15px]"
                     >
                       {label}
                     </button>
                   ))}
 
-                  {/* Language selector */}
-                  <div className="px-4 pt-4">
-                    <LanguageSelector />
-                  </div>
+                  <LanguageSelector />
 
-                  {/* Full-width CTA */}
-                  <div className="px-4 pt-3 pb-2">
-                    <Button
-                      onClick={openWhatsApp}
-                      className="w-full bg-blue-600 hover:bg-blue-700 text-sm font-semibold py-3 rounded-xl shadow-lg shadow-blue-600/20"
-                    >
-                      {t('nav.cta')}
-                    </Button>
-                  </div>
+                  <Button
+                    onClick={openWhatsApp}
+                    className="w-full bg-blue-600 hover:bg-blue-700 text-sm font-semibold py-3 rounded-xl shadow-lg shadow-blue-600/20"
+                  >
+                    {t('nav.cta')}
+                  </Button>
                 </div>
               )}
             </nav>
