@@ -115,8 +115,8 @@ const Index = () => {
   const navItems = [
     { label: t('nav.services'), id: 'services' },
     { label: t('nav.differentials'), id: 'diferencial' },
-    { label: t('nav.about'), id: 'about' },
-    { label: t('nav.contact'), id: 'contact' },
+    { label: t('nav.about'), id: 'sobre' },
+    { label: t('nav.contact'), id: 'contato' },
   ];
 
   return (
@@ -496,7 +496,7 @@ const Index = () => {
 
         {/* About Section */}
         <LazySection rootMargin="50px">
-          <section id="about" className="py-16 sm:py-20 md:py-24 lg:py-28 px-5 sm:px-6 lg:px-10 bg-gradient-to-br from-blue-50/60 to-white">
+          <section id="sobre" className="py-16 sm:py-20 md:py-24 lg:py-28 px-5 sm:px-6 lg:px-10 bg-gradient-to-br from-blue-50/60 to-white">
             <div className="max-w-[1280px] mx-auto">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-24 items-center">
                 <div className="order-2 lg:order-1">
@@ -597,7 +597,7 @@ const Index = () => {
 
         {/* FAQ Section */}
         <LazySection rootMargin="100px">
-          <section id="contact" className="py-16 sm:py-20 md:py-24 lg:py-28 px-5 sm:px-6 lg:px-10 bg-white">
+          <section id="contato" className="py-16 sm:py-20 md:py-24 lg:py-28 px-5 sm:px-6 lg:px-10 bg-white">
             <div className="max-w-[1280px] mx-auto">
               <div className="text-center mb-16 sm:mb-20 max-w-3xl mx-auto">
                 <h2 className="text-[1.75rem] sm:text-[2rem] md:text-[2.5rem] lg:text-[2.75rem] font-light text-gray-900 mb-6 tracking-[-0.03em] leading-[1.1]">
