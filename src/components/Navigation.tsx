@@ -26,10 +26,10 @@ const Navigation = () => {
   return (
     <nav className="fixed w-full bg-white/95 backdrop-blur-md z-50 border-b border-gray-100 top-0">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <Link to="/" className="flex items-center space-x-3">
-            <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing 2025" className="w-10 h-10" />
-            <span className="text-xl font-bold text-blue-900">IAC Marketing</span>
+         <div className="flex justify-between items-center h-16 min-w-0">
+          <Link to="/" className="flex items-center space-x-2 shrink-0">
+            <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing 2025" className="w-8 h-8 md:w-10 md:h-10" />
+            <span className="text-base md:text-xl font-bold text-blue-900 whitespace-nowrap">IAC Marketing</span>
           </Link>
           
           {/* Desktop Menu */}
@@ -53,14 +53,14 @@ const Navigation = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center gap-1.5">
+          <div className="md:hidden flex items-center gap-1 shrink-0">
             <LanguageSelector />
-            <Button onClick={openWhatsApp} size="sm" className="bg-blue-600 hover:bg-blue-700 text-xs px-2.5 py-1.5 h-8">
+            <Button onClick={openWhatsApp} size="sm" className="bg-blue-600 hover:bg-blue-700 text-[11px] px-2 py-1 h-7 whitespace-nowrap shrink-0">
               {t('nav.mobileCta')}
             </Button>
             <button
               onClick={toggleMobileMenu}
-              className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors"
+              className="p-1 rounded-lg hover:bg-gray-100 transition-colors shrink-0"
               aria-label="Toggle menu"
             >
               {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
