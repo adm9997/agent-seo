@@ -4,12 +4,14 @@ interface LazySectionProps {
   children: React.ReactNode;
   fallback?: React.ReactNode;
   rootMargin?: string;
+  id?: string;
 }
 
 const LazySection: React.FC<LazySectionProps> = ({ 
   children, 
   fallback = <div className="animate-pulse bg-gray-200 h-64 rounded-lg"></div>,
-  rootMargin = "50px"
+  rootMargin = "50px",
+  id
 }) => {
   const [isVisible, setIsVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -33,7 +35,7 @@ const LazySection: React.FC<LazySectionProps> = ({
   }, [rootMargin]);
 
   return (
-    <div ref={ref}>
+    <div ref={ref} id={id}>
       {isVisible ? children : fallback}
     </div>
   );
