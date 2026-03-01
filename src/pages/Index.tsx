@@ -21,9 +21,12 @@ const ContactForm = lazy(() => import('../components/ContactForm'));
 
 // Desktop horizontal header (no sidebar)
 
+const SIDEBAR_WIDTH = 200;
+
 const Index = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isHeroVisible, setIsHeroVisible] = useState(true);
   const mobileWrapperRef = useRef<HTMLDivElement>(null);
   const [mobileSpacerHeight, setMobileSpacerHeight] = useState(0);
   const isDesktop = useMediaQuery('(min-width: 1024px)');
@@ -47,6 +50,18 @@ const Index = () => {
     const handleScroll = () => setIsScrolled(window.scrollY > 10);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // IntersectionObserver: hide mobile header when hero is not visible
+  useEffect(() => {
+    const hero = document.getElementById("hero");
+    if (!hero) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsHeroVisible(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(hero);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -141,44 +156,45 @@ const Index = () => {
       <CriticalCSS />
       <PerformanceMonitor />
 
-      {/* ===================== DESKTOP HORIZONTAL HEADER ===================== */}
+      {/* ===================== DESKTOP VERTICAL SIDEBAR ===================== */}
       {isDesktop && (
-        <header className="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-xl border-b border-gray-100">
-          <UrgencyBanner />
-          <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
-            <div className="flex items-center justify-between h-16">
-              {/* Logo */}
-              <Link to="/" className="flex items-center space-x-2 shrink-0">
-                <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="w-9 h-9" />
-                <span className="text-lg font-semibold text-blue-900 tracking-[-0.02em]">IAC Marketing</span>
-              </Link>
-
-              {/* Nav Links */}
-              <nav className="flex items-center space-x-8">
-                {navItems.map(({ label, id }) => (
-                  <button
-                    key={id}
-                    onClick={() => scrollToSection(id)}
-                    className="text-gray-500 hover:text-gray-900 transition-colors text-[14px] font-medium"
-                  >
-                    {label}
-                  </button>
-                ))}
-              </nav>
-
-              {/* Right side */}
-              <div className="flex items-center space-x-4 shrink-0">
-                <LanguageSelector />
-                <Button
-                  onClick={openWhatsApp}
-                  className="bg-blue-600 hover:bg-blue-700 text-sm font-semibold px-5 py-2.5 rounded-xl shadow-lg shadow-blue-600/20"
-                >
-                  {t('nav.cta')}
-                </Button>
-              </div>
-            </div>
+        <aside className="hidden md:flex flex-col fixed left-0 top-0 h-full z-50 bg-black/80 backdrop-blur-md border-r border-white/10" style={{ width: SIDEBAR_WIDTH }}>
+          {/* Logo */}
+          <div className="px-6 py-8 border-b border-white/10">
+            <Link to="/" className="flex items-center space-x-2">
+              <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="w-8 h-8" />
+              <span className="text-white font-bold text-lg tracking-widest uppercase">IAC<span className="text-[#f5a623]">.</span></span>
+            </Link>
           </div>
-        </header>
+
+          {/* Vertical Nav Links */}
+          <nav className="flex flex-col gap-1 px-3 py-6 flex-1">
+            {navItems.map(({ label, id }) => (
+              <button
+                key={id}
+                onClick={() => scrollToSection(id)}
+                className="flex items-center px-4 py-3 rounded-lg text-sm font-medium tracking-wider uppercase text-white/50 hover:text-white hover:bg-white/5 transition-all duration-300 text-left"
+              >
+                {label}
+              </button>
+            ))}
+          </nav>
+
+          {/* Language Selector */}
+          <div className="px-4 py-3 border-t border-white/10">
+            <LanguageSelector />
+          </div>
+
+          {/* CTA */}
+          <div className="px-4 py-6 border-t border-white/10">
+            <Button
+              onClick={openWhatsApp}
+              className="block w-full text-center py-3 bg-[#f5a623] hover:bg-[#e09510] text-black font-bold text-xs tracking-widest uppercase rounded-lg"
+            >
+              {t('nav.cta')}
+            </Button>
+          </div>
+        </aside>
       )}
 
       {/* ===================== MOBILE FIXED WRAPPER (Banner + Header) ===================== */}
@@ -192,7 +208,7 @@ const Index = () => {
             />
           )}
 
-          <div ref={mobileWrapperRef} className="fixed top-0 left-0 w-full z-50 flex flex-col">
+          <div ref={mobileWrapperRef} className={`fixed top-0 left-0 w-full z-50 flex flex-col transition-all duration-500 ${isHeroVisible ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-full pointer-events-none'}`}>
             {/* Urgency Banner */}
             <UrgencyBanner />
 
@@ -250,14 +266,11 @@ const Index = () => {
         </>
       )}
 
-      {/* Desktop spacer for fixed header */}
-      {isDesktop && <div className="h-16" />}
-
       {/* ===================== MAIN CONTENT ===================== */}
-      <div>
+      <div style={isDesktop ? { marginLeft: SIDEBAR_WIDTH } : undefined}>
 
         {/* Hero Section */}
-        <section className="pt-12 pb-20 sm:pt-16 sm:pb-24 md:pt-20 md:pb-28 lg:pt-24 lg:pb-32 px-5 sm:px-6 lg:px-10 bg-gradient-to-br from-blue-50/80 via-white to-gray-50/50">
+        <section id="hero" className="pt-12 pb-20 sm:pt-16 sm:pb-24 md:pt-20 md:pb-28 lg:pt-24 lg:pb-32 px-5 sm:px-6 lg:px-10 bg-gradient-to-br from-blue-50/80 via-white to-gray-50/50">
           <div className="max-w-[1280px] mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-24 items-center">
               {/* Text */}
