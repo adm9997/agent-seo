@@ -94,31 +94,31 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/60 z-[60] flex items-end sm:items-center justify-center">
-      <Card className="w-full max-w-lg border-0 shadow-2xl sm:my-4 rounded-t-2xl sm:rounded-2xl max-h-[90vh] overflow-y-auto" style={{ overflow: 'visible' }}>
-        <CardHeader className="relative pb-3 pt-5 px-5 sm:px-6 sticky top-0 bg-white z-10 border-b border-gray-100">
+    <div className="fixed inset-0 bg-black/60 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <Card className="w-full max-w-lg border-0 shadow-2xl rounded-t-2xl sm:rounded-2xl max-h-[85vh] sm:max-h-[90vh] flex flex-col">
+        <CardHeader className="relative pb-3 pt-5 px-4 sm:px-6 shrink-0 bg-white z-10 border-b border-gray-100 rounded-t-2xl">
           <button
             onClick={handleClose}
-            className="absolute right-4 top-4 text-muted-foreground hover:text-foreground rounded-full p-1 transition-colors"
+            className="absolute right-3 top-3 sm:right-4 sm:top-4 text-muted-foreground hover:text-foreground rounded-full p-1 transition-colors"
             aria-label={t('form.close')}
           >
             <X className="w-5 h-5" />
           </button>
-          <CardTitle className="text-xl sm:text-2xl font-bold text-center pr-6">
+          <CardTitle className="text-lg sm:text-2xl font-bold text-center pr-6">
             {t('form.title')}
           </CardTitle>
-          <p className="text-center text-muted-foreground text-sm mt-1">
+          <p className="text-center text-muted-foreground text-xs sm:text-sm mt-1">
             {t('form.subtitle')}
           </p>
         </CardHeader>
-        <CardContent className="px-5 sm:px-6 pb-6 pt-4" style={{ overflow: 'visible' }}>
-          <form onSubmit={handleSubmit} className="space-y-4" style={{ overflow: 'visible' }}>
+        <CardContent className="px-4 sm:px-6 pb-4 pt-3 overflow-y-auto flex-1">
+          <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
             <Input
               type="text"
               value={formData.name}
               onChange={e => setFormData(prev => ({ ...prev, name: e.target.value }))}
               placeholder={t('form.namePlaceholder')}
-              className="h-12 text-base w-full"
+              className="h-11 sm:h-12 text-sm sm:text-base w-full"
               required
             />
             <Input
@@ -126,14 +126,14 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
               value={formData.company}
               onChange={e => setFormData(prev => ({ ...prev, company: e.target.value }))}
               placeholder={t('form.companyPlaceholder')}
-              className="h-12 text-base w-full"
+              className="h-11 sm:h-12 text-sm sm:text-base w-full"
             />
             <Input
               type="email"
               value={formData.email}
               onChange={e => setFormData(prev => ({ ...prev, email: e.target.value }))}
               placeholder={t('form.emailPlaceholder')}
-              className="h-12 text-base w-full"
+              className="h-11 sm:h-12 text-sm sm:text-base w-full"
               required
             />
             <Input
@@ -141,14 +141,14 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
               value={formData.phone}
               onChange={e => setFormData(prev => ({ ...prev, phone: e.target.value }))}
               placeholder="WhatsApp"
-              className="h-12 text-base w-full"
+              className="h-11 sm:h-12 text-sm sm:text-base w-full"
               required
             />
             <Select
               value={formData.siteType}
               onValueChange={val => setFormData(prev => ({ ...prev, siteType: val }))}
             >
-              <SelectTrigger className="h-12 text-base w-full">
+              <SelectTrigger className="h-11 sm:h-12 text-sm sm:text-base w-full">
                 <SelectValue placeholder={t('form.siteTypePlaceholder')} />
               </SelectTrigger>
               <SelectContent>
@@ -161,7 +161,7 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
               value={formData.extraService}
               onValueChange={val => setFormData(prev => ({ ...prev, extraService: val }))}
             >
-              <SelectTrigger className="h-12 text-base w-full">
+              <SelectTrigger className="h-11 sm:h-12 text-sm sm:text-base w-full">
                 <SelectValue placeholder={t('form.extraPlaceholder')} />
               </SelectTrigger>
               <SelectContent>
@@ -174,13 +174,13 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
               value={formData.details}
               onChange={e => setFormData(prev => ({ ...prev, details: e.target.value }))}
               placeholder={t('form.detailsPlaceholder')}
-              className="text-base min-h-[80px] w-full"
-              rows={3}
+              className="text-sm sm:text-base min-h-[60px] sm:min-h-[80px] w-full"
+              rows={2}
             />
-            <div className="sticky bottom-0 bg-white pt-3 -mx-5 px-5 sm:-mx-6 sm:px-6 pb-1">
+            <div className="sticky bottom-0 bg-white pt-2 pb-safe">
               <Button
                 type="submit"
-                className="w-full h-14 text-lg font-bold bg-orange-500 hover:bg-orange-600 text-white rounded-full"
+                className="w-full h-12 sm:h-14 text-base sm:text-lg font-bold bg-orange-500 hover:bg-orange-600 text-white rounded-full"
               >
                 <MessageCircle className="mr-2 w-5 h-5" />
                 {t('form.submit')}
