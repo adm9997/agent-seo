@@ -489,20 +489,8 @@ const Index = () => {
         <LazySection rootMargin="50px" id="sobre">
           <section className="py-16 sm:py-20 md:py-24 lg:py-28 px-5 sm:px-6 lg:px-10 bg-gradient-to-br from-blue-50/60 to-white">
             <div className="max-w-[1280px] mx-auto">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-24 items-center">
-                <div className="order-2 lg:order-1">
-                  <div className="relative max-w-md mx-auto lg:max-w-none">
-                    <img src="/lovable-uploads/53aa7cce-712b-4e90-bf81-b81e367f11ed.png" alt="Isabelle Almeida Cardoso - IAC Marketing" className="rounded-3xl shadow-2xl w-full object-cover" width={480} height={600} loading="lazy" decoding="async" />
-                    <div className="absolute -bottom-6 -right-6 bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-5 sm:p-6 text-white shadow-xl">
-                      <div className="text-center">
-                        <div className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em]">200+</div>
-                        <div className="text-blue-200 text-xs sm:text-sm font-medium">{t('about.delivered')}</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="space-y-8 order-1 lg:order-2 text-center lg:text-left">
+              <div className="max-w-3xl mx-auto">
+                <div className="space-y-8 text-center lg:text-left">
                   <div>
                     <h2 className="text-[1.75rem] sm:text-[2rem] md:text-[2.5rem] font-light text-gray-900 mb-6 tracking-[-0.03em] leading-[1.1]">
                       {t('about.title')} <span className="text-blue-600 font-normal">{t('about.titleHighlight')}</span>
