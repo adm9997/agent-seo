@@ -20,6 +20,7 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
   const { t } = useLanguage();
   const [formData, setFormData] = useState({
     name: '',
+    company: '',
     email: '',
     phone: '',
     siteType: '',
@@ -59,23 +60,26 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
       description: t('form.successDesc')
     });
 
+    const companyPart = formData.company ? ` ${t('form.whatsapp.fromCompany')} ${formData.company}` : '';
     const parts = [
-      `🚀 *${t('form.whatsappHeader')}*`,
+      `${t('form.whatsapp.greeting')} ${formData.name}${companyPart}.`,
       ``,
-      `👤 *${t('form.namePlaceholder')}:* ${formData.name}`,
-      `📧 *${t('form.emailPlaceholder')}:* ${formData.email}`,
-      `📱 *WhatsApp:* ${formData.phone}`,
+      `${t('form.whatsapp.wantQuote')}`,
     ];
-    if (formData.siteType) parts.push(`🌐 *${t('form.siteTypePlaceholder')}:* ${formData.siteType}`);
-    if (formData.extraService) parts.push(`📌 *${t('form.extraPlaceholder')}:* ${formData.extraService}`);
-    if (formData.details) parts.push(`💬 *${t('form.detailsPlaceholder')}:* ${formData.details}`);
-    parts.push(``, `_${t('form.sentFrom')}_`);
+    if (formData.siteType) parts.push(`🌐 ${t('form.siteTypePlaceholder')}: ${formData.siteType}`);
+    if (formData.extraService) parts.push(`📌 ${t('form.extraPlaceholder')}: ${formData.extraService}`);
+    if (formData.details) parts.push(`💬 ${formData.details}`);
+    parts.push(
+      ``,
+      `📱 WhatsApp: ${formData.phone}`,
+      `📧 E-mail: ${formData.email}`,
+    );
 
     const message = parts.join('\n');
     const whatsappUrl = `https://wa.me/5511952137004?text=${encodeURIComponent(message)}`;
 
     onSubmit({ name: formData.name, email: formData.email, phone: formData.phone });
-    setFormData({ name: '', email: '', phone: '', siteType: '', extraService: '', details: '' });
+    setFormData({ name: '', company: '', email: '', phone: '', siteType: '', extraService: '', details: '' });
 
     setTimeout(() => {
       window.open(whatsappUrl, '_blank');
@@ -83,7 +87,7 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
   };
 
   const handleClose = () => {
-    setFormData({ name: '', email: '', phone: '', siteType: '', extraService: '', details: '' });
+    setFormData({ name: '', company: '', email: '', phone: '', siteType: '', extraService: '', details: '' });
     onClose();
   };
 
@@ -116,6 +120,13 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
               placeholder={t('form.namePlaceholder')}
               className="h-12 text-base w-full"
               required
+            />
+            <Input
+              type="text"
+              value={formData.company}
+              onChange={e => setFormData(prev => ({ ...prev, company: e.target.value }))}
+              placeholder={t('form.companyPlaceholder')}
+              className="h-12 text-base w-full"
             />
             <Input
               type="email"
