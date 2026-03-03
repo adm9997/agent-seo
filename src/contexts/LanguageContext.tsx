@@ -43,41 +43,13 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     if (saved && SUPPORTED_LOCALES.includes(saved as Locale)) {
       return saved as Locale;
     }
-    // 2. Check sessionStorage for cached geolocation
-    const cached = sessionStorage.getItem('user_locale');
-    if (cached && SUPPORTED_LOCALES.includes(cached as Locale)) {
-      return cached as Locale;
-    }
-    // 3. Accept-Language detection (sync, no flicker)
-    return detectBrowserLocale();
+    // 2. Default to Portuguese
+    return 'pt';
   });
 
   // Set <html lang> to pt-BR always
   useEffect(() => {
     document.documentElement.lang = 'pt-BR';
-  }, []);
-
-  // Async IP-based fallback (runs once, doesn't block render)
-  useEffect(() => {
-    const saved = localStorage.getItem('user_locale_preference');
-    const cached = sessionStorage.getItem('user_locale');
-    if (saved || cached) return; // Already have a preference
-
-    const controller = new AbortController();
-    fetch('https://api.ipinfo.io/lite?token=60c661db2a4017', {
-      signal: controller.signal,
-    })
-      .then(r => r.text())
-      .then(text => {
-        const country = text.trim() || 'US';
-        const detectedLocale = getLocaleFromCountry(country);
-        sessionStorage.setItem('user_locale', detectedLocale);
-        sessionStorage.setItem('user_country', country);
-        setLocaleState(detectedLocale);
-      })
-      .catch(() => {});
-
-    return () => controller.abort();
   }, []);
 
   const setLocale = useCallback((newLocale: Locale) => {
