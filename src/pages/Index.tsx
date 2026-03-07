@@ -186,7 +186,7 @@ const Index = () => {
 
           <div ref={mobileWrapperRef} className="fixed top-0 left-0 w-full z-50 flex flex-col">
             {/* Urgency Banner */}
-            <UrgencyBanner />
+            
 
             {/* Mobile Header */}
             <nav className={`w-full transition-all duration-300 ${
