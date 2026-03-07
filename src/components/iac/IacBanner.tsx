@@ -55,7 +55,7 @@ const IacBanner: React.FC<IacBannerProps> = ({ onCtaClick }) => {
 
   const handleClose = useCallback(() => {
     setVisible(false);
-    document.body.style.paddingTop = '';
+    document.documentElement.style.setProperty('--iac-banner-height', '0px');
     localStorage.setItem(IAC_CONFIG.bannerDismissKey, Date.now().toString());
   }, []);
 
