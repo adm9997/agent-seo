@@ -56,9 +56,10 @@ const Index = () => {
   }, []);
 
   const { handleWhatsAppRedirect } = useFormSubmissionContext();
+  const { openLeadModal } = useIacModal();
   
   const openWhatsApp = () => {
-    handleWhatsAppRedirect();
+    openLeadModal();
     setIsMobileMenuOpen(false);
   };
 
