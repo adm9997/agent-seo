@@ -258,7 +258,7 @@ const Contato = () => {
             <Button 
               size="lg" 
               className="bg-white text-blue-600 hover:bg-gray-100 font-semibold px-8 py-5"
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              onClick={openLeadModal}
             >
               Solicitar Proposta
               <ArrowRight className="ml-2 w-5 h-5" />
