@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowRight, Clock, CheckCircle, Zap, TrendingUp, Globe, Star, MapPin, Users, Target, Award, Menu, X, PenTool, Instagram, Search, FileText, BarChart3, MessageSquare } from 'lucide-react';
 
 import LanguageSelector from '../components/LanguageSelector';
-import UrgencyBanner from '../components/UrgencyBanner';
+
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import LazySection from '../components/LazySection';
 import { prefetchResource } from '../utils/performance';
