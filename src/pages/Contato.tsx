@@ -5,8 +5,10 @@ import { MapPin, Phone, Mail, Clock, MessageCircle, ArrowRight } from 'lucide-re
 import { Helmet } from 'react-helmet';
 import ContactForm from '../components/ContactForm';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useIacModal } from '@/components/iac/IacConversionKit';
 
 const Contato = () => {
+  const { openLeadModal } = useIacModal();
   return (
     <>
       <Helmet>
