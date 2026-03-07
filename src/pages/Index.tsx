@@ -13,6 +13,7 @@ import LazySection from '../components/LazySection';
 import { prefetchResource } from '../utils/performance';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useFormSubmissionContext } from '@/contexts/FormSubmissionContext';
+import { useIacModal } from '@/components/iac/IacConversionKit';
 
 const ContactForm = lazy(() => import('../components/ContactForm'));
 
