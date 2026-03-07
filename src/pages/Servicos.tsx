@@ -15,7 +15,7 @@ const Servicos = () => {
   };
   
   const scrollToContact = () => {
-    window.location.href = '/contato';
+    openLeadModal();
   };
 
   return (
