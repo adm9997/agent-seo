@@ -184,7 +184,7 @@ const Index = () => {
             />
           )}
 
-          <div ref={mobileWrapperRef} className="fixed top-0 left-0 w-full z-50 flex flex-col">
+          <div ref={mobileWrapperRef} className="fixed left-0 w-full z-50 flex flex-col" style={{ top: 'var(--iac-banner-height, 0px)' }}>
             {/* Urgency Banner */}
             
 
