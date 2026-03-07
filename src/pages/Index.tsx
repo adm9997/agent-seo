@@ -251,7 +251,7 @@ const Index = () => {
       )}
 
       {/* Desktop spacer for fixed header */}
-      {isDesktop && <div className="h-16" />}
+      {isDesktop && <div style={{ height: 'calc(64px + var(--iac-banner-height, 0px))' }} />}
 
       {/* ===================== MAIN CONTENT ===================== */}
       <div>
