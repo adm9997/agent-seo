@@ -4,8 +4,10 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, Award, Users, Globe, Target, TrendingUp, Clock, CheckCircle } from 'lucide-react';
 import { Helmet } from 'react-helmet';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useIacModal } from '@/components/iac/IacConversionKit';
 
 const Sobre = () => {
+  const { openLeadModal } = useIacModal();
   return (
     <>
       <Helmet>
@@ -242,7 +244,7 @@ const Sobre = () => {
             <p className="text-lg text-blue-100 mb-10 leading-relaxed">
               Vamos conversar sobre como podemos transformar sua presença digital
             </p>
-            <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100 font-semibold px-8 py-5">
+            <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100 font-semibold px-8 py-5" onClick={openLeadModal}>
               Falar com Nossa Equipe
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>

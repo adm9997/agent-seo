@@ -4,18 +4,18 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, TrendingUp, Globe, Target, Users, BarChart3, Star, Clock, Phone, Utensils, Heart, ShoppingBag, Car, Home } from 'lucide-react';
 import { Helmet } from 'react-helmet';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useFormSubmissionContext } from '@/contexts/FormSubmissionContext';
+import { useIacModal } from '@/components/iac/IacConversionKit';
 
 const Servicos = () => {
   const { t } = useLanguage();
-  const { handleWhatsAppRedirect } = useFormSubmissionContext();
+  const { openLeadModal } = useIacModal();
   
   const openWhatsApp = () => {
-    handleWhatsAppRedirect();
+    openLeadModal();
   };
   
   const scrollToContact = () => {
-    window.location.href = '/contato';
+    openLeadModal();
   };
 
   return (
