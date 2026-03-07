@@ -4,8 +4,10 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, Award, Users, Globe, Target, TrendingUp, Clock, CheckCircle } from 'lucide-react';
 import { Helmet } from 'react-helmet';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useIacModal } from '@/components/iac/IacConversionKit';
 
 const Sobre = () => {
+  const { openLeadModal } = useIacModal();
   return (
     <>
       <Helmet>
