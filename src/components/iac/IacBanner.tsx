@@ -109,7 +109,7 @@ const IacBanner: React.FC<IacBannerProps> = ({ onCtaClick }) => {
         <span className="iac-shake" style={{ fontSize: 16, flexShrink: 0 }}>🔥</span>
 
         {/* Main text */}
-        <span style={{ whiteSpace: 'nowrap', fontWeight: 600, fontSize: 12, flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+        <span style={{ whiteSpace: 'nowrap', fontWeight: 600, fontSize: 11, flexShrink: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
           🔥 CONDIÇÃO ESPECIAL · Últimas 2 vagas · Entrega em 24h · 10% OFF
         </span>
 

@@ -224,7 +224,7 @@ const IacLeadModal: React.FC<IacLeadModalProps> = ({ isOpen, onClose }) => {
             <label style={{ display: 'block', fontSize: 11, color: 'rgba(255,255,255,0.42)', textTransform: 'uppercase', marginBottom: 6, letterSpacing: '0.5px' }}>
               WHATSAPP
             </label>
-            <div style={{ display: 'flex', gap: 8, marginBottom: 20 }}>
+            <div style={{ display: 'flex', gap: 8, marginBottom: 20, width: '100%' }}>
               <select
                 value={countryCode}
                 onChange={e => setCountryCode(e.target.value)}
