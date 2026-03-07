@@ -44,10 +44,12 @@ const IacBanner: React.FC<IacBannerProps> = ({ onCtaClick }) => {
   useEffect(() => {
     if (visible && bannerRef.current) {
       const h = bannerRef.current.offsetHeight;
-      document.body.style.paddingTop = `${h}px`;
+      document.documentElement.style.setProperty('--iac-banner-height', `${h}px`);
+    } else {
+      document.documentElement.style.setProperty('--iac-banner-height', '0px');
     }
     return () => {
-      document.body.style.paddingTop = '';
+      document.documentElement.style.setProperty('--iac-banner-height', '0px');
     };
   }, [visible]);
 
