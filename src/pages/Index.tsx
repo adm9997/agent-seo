@@ -137,7 +137,6 @@ const Index = () => {
       {/* ===================== DESKTOP HORIZONTAL HEADER ===================== */}
       {isDesktop && (
         <header className="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-xl border-b border-gray-100">
-          <UrgencyBanner />
           <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
             <div className="flex items-center justify-between h-16">
               {/* Logo */}
