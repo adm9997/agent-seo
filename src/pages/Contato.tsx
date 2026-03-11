@@ -5,10 +5,8 @@ import { MapPin, Phone, Mail, Clock, MessageCircle, ArrowRight } from 'lucide-re
 import { Helmet } from 'react-helmet';
 import ContactForm from '../components/ContactForm';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useIacModal } from '@/components/iac/IacConversionKit';
 
 const Contato = () => {
-  const { openLeadModal } = useIacModal();
   return (
     <>
       <Helmet>
@@ -258,7 +256,7 @@ const Contato = () => {
             <Button 
               size="lg" 
               className="bg-white text-blue-600 hover:bg-gray-100 font-semibold px-8 py-5"
-              onClick={openLeadModal}
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             >
               Solicitar Proposta
               <ArrowRight className="ml-2 w-5 h-5" />

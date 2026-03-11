@@ -5,9 +5,10 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import MobilePerformanceOptimizer from "@/components/MobilePerformanceOptimizer";
+import WhatsAppFloatingButton from "@/components/WhatsAppFloatingButton";
+import WhatsAppModal from "@/components/WhatsAppModal";
 import { LanguageProvider } from "@/contexts/LanguageContext";
-import { FormSubmissionProvider } from "@/contexts/FormSubmissionContext";
-import { IacConversionKit } from "@/components/iac/IacConversionKit";
+import { FormSubmissionProvider, useFormSubmissionContext } from "@/contexts/FormSubmissionContext";
 import HreflangTags from "@/components/HreflangTags";
 
 import { Suspense, lazy } from "react";
@@ -22,15 +23,21 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
 
+const GlobalWhatsAppModal = () => {
+  const { isModalOpen, closeModal, handleModalSubmit } = useFormSubmissionContext();
+  return <WhatsAppModal isOpen={isModalOpen} onClose={closeModal} onSubmit={handleModalSubmit} />;
+};
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <LanguageProvider>
       <FormSubmissionProvider>
-      <IacConversionKit>
       <MobilePerformanceOptimizer />
       <Toaster />
       <Sonner />
+      <WhatsAppFloatingButton />
+      <GlobalWhatsAppModal />
       
       <BrowserRouter>
         <HreflangTags />
@@ -56,7 +63,6 @@ const App = () => (
         </Routes>
         </Suspense>
       </BrowserRouter>
-      </IacConversionKit>
       </FormSubmissionProvider>
       </LanguageProvider>
     </TooltipProvider>

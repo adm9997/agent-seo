@@ -7,13 +7,12 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowRight, Clock, CheckCircle, Zap, TrendingUp, Globe, Star, MapPin, Users, Target, Award, Menu, X, PenTool, Instagram, Search, FileText, BarChart3, MessageSquare } from 'lucide-react';
 
 import LanguageSelector from '../components/LanguageSelector';
-
+import UrgencyBanner from '../components/UrgencyBanner';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import LazySection from '../components/LazySection';
 import { prefetchResource } from '../utils/performance';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useFormSubmissionContext } from '@/contexts/FormSubmissionContext';
-import { useIacModal } from '@/components/iac/IacConversionKit';
 
 const ContactForm = lazy(() => import('../components/ContactForm'));
 
@@ -56,10 +55,9 @@ const Index = () => {
   }, []);
 
   const { handleWhatsAppRedirect } = useFormSubmissionContext();
-  const { openLeadModal } = useIacModal();
   
   const openWhatsApp = () => {
-    openLeadModal();
+    handleWhatsAppRedirect();
     setIsMobileMenuOpen(false);
   };
 
@@ -136,7 +134,8 @@ const Index = () => {
 
       {/* ===================== DESKTOP HORIZONTAL HEADER ===================== */}
       {isDesktop && (
-        <header className="fixed left-0 w-full z-50 bg-white/95 backdrop-blur-xl border-b border-gray-100" style={{ top: 'var(--iac-banner-height, 0px)' }}>
+        <header className="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-xl border-b border-gray-100">
+          <UrgencyBanner />
           <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
             <div className="flex items-center justify-between h-16">
               {/* Logo */}
@@ -184,9 +183,9 @@ const Index = () => {
             />
           )}
 
-          <div ref={mobileWrapperRef} className="fixed left-0 w-full z-50 flex flex-col" style={{ top: 'var(--iac-banner-height, 0px)' }}>
+          <div ref={mobileWrapperRef} className="fixed top-0 left-0 w-full z-50 flex flex-col">
             {/* Urgency Banner */}
-            
+            <UrgencyBanner />
 
             {/* Mobile Header */}
             <nav className={`w-full transition-all duration-300 ${
@@ -251,7 +250,7 @@ const Index = () => {
       )}
 
       {/* Desktop spacer for fixed header */}
-      {isDesktop && <div style={{ height: 'calc(64px + var(--iac-banner-height, 0px))' }} />}
+      {isDesktop && <div className="h-16" />}
 
       {/* ===================== MAIN CONTENT ===================== */}
       <div>
