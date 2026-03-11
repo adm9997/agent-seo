@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import MobilePerformanceOptimizer from "@/components/MobilePerformanceOptimizer";
 import WhatsAppFloatingButton from "@/components/WhatsAppFloatingButton";
 import WhatsAppModal from "@/components/WhatsAppModal";
+import ConversionSystem from "@/components/conversion/ConversionSystem";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { FormSubmissionProvider, useFormSubmissionContext } from "@/contexts/FormSubmissionContext";
 import HreflangTags from "@/components/HreflangTags";
