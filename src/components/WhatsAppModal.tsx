@@ -118,7 +118,7 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
               value={formData.name}
               onChange={e => setFormData(prev => ({ ...prev, name: e.target.value }))}
               placeholder={t('form.namePlaceholder')}
-              className="h-11 sm:h-12 text-sm sm:text-base w-full"
+              className="h-10 sm:h-12 text-sm sm:text-base w-full"
               required
             />
             <Input
@@ -126,14 +126,14 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
               value={formData.company}
               onChange={e => setFormData(prev => ({ ...prev, company: e.target.value }))}
               placeholder={t('form.companyPlaceholder')}
-              className="h-11 sm:h-12 text-sm sm:text-base w-full"
+              className="h-10 sm:h-12 text-sm sm:text-base w-full"
             />
             <Input
               type="email"
               value={formData.email}
               onChange={e => setFormData(prev => ({ ...prev, email: e.target.value }))}
               placeholder={t('form.emailPlaceholder')}
-              className="h-11 sm:h-12 text-sm sm:text-base w-full"
+              className="h-10 sm:h-12 text-sm sm:text-base w-full"
               required
             />
             <Input
@@ -141,7 +141,7 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
               value={formData.phone}
               onChange={e => setFormData(prev => ({ ...prev, phone: e.target.value }))}
               placeholder="WhatsApp"
-              className="h-11 sm:h-12 text-sm sm:text-base w-full"
+              className="h-10 sm:h-12 text-sm sm:text-base w-full"
               required
             />
             <Select
