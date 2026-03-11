@@ -633,12 +633,12 @@ section, div, main, article, aside, header, footer {
   word-wrap: break-word;
 }
 
-/* Elementos de texto que podem quebrar layout */
+/* Elementos de texto - no broken words */
 h1, h2, h3, h4, h5, h6, p, span, a {
   max-width: 100% !important;
-  overflow-wrap: break-word !important;
-  word-wrap: break-word !important;
-  hyphens: auto;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  hyphens: none;
 }
 
 /* Media objects */
