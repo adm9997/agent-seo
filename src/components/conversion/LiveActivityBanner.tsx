@@ -21,8 +21,8 @@ const LiveActivityBanner = () => {
     : `🚀 ${count} empresas estão solicitando orçamentos de sites agora`;
 
   return (
-    <div className="fixed bottom-6 right-20 z-[54] max-w-[300px] animate-fade-in">
-      <div className="bg-blue-600 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap">
+    <div className="fixed bottom-20 sm:bottom-6 right-16 sm:right-20 z-[54] max-w-[260px] sm:max-w-[300px] animate-fade-in">
+      <div className="bg-blue-600 text-white text-[11px] sm:text-xs font-medium px-3 sm:px-4 py-2 sm:py-2.5 rounded-full shadow-lg">
         {text}
       </div>
     </div>

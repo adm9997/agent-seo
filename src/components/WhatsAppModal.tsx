@@ -95,7 +95,7 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
 
   return (
     <div className="fixed inset-0 bg-black/60 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-hidden">
-      <Card className="w-full max-w-lg border-0 shadow-2xl rounded-t-2xl sm:rounded-2xl max-h-[85vh] sm:max-h-[90vh] flex flex-col mx-0 sm:mx-4" style={{ boxSizing: 'border-box' }}>
+      <Card className="w-full max-w-lg border-0 shadow-2xl rounded-t-2xl sm:rounded-2xl max-h-[60vh] sm:max-h-[85vh] flex flex-col mx-0 sm:mx-4" style={{ boxSizing: 'border-box' }}>
         <CardHeader className="relative pb-3 pt-5 px-4 sm:px-6 shrink-0 bg-white z-10 border-b border-gray-100 rounded-t-2xl">
           <button
             onClick={handleClose}
@@ -111,14 +111,14 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
             {t('form.subtitle')}
           </p>
         </CardHeader>
-        <CardContent className="px-4 sm:px-6 pb-4 pt-3 overflow-y-auto flex-1">
-          <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
+        <CardContent className="px-4 sm:px-6 pb-4 pt-2 overflow-y-auto flex-1">
+          <form onSubmit={handleSubmit} className="space-y-2.5 sm:space-y-4">
             <Input
               type="text"
               value={formData.name}
               onChange={e => setFormData(prev => ({ ...prev, name: e.target.value }))}
               placeholder={t('form.namePlaceholder')}
-              className="h-11 sm:h-12 text-sm sm:text-base w-full"
+              className="h-10 sm:h-12 text-sm sm:text-base w-full"
               required
             />
             <Input
@@ -126,14 +126,14 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
               value={formData.company}
               onChange={e => setFormData(prev => ({ ...prev, company: e.target.value }))}
               placeholder={t('form.companyPlaceholder')}
-              className="h-11 sm:h-12 text-sm sm:text-base w-full"
+              className="h-10 sm:h-12 text-sm sm:text-base w-full"
             />
             <Input
               type="email"
               value={formData.email}
               onChange={e => setFormData(prev => ({ ...prev, email: e.target.value }))}
               placeholder={t('form.emailPlaceholder')}
-              className="h-11 sm:h-12 text-sm sm:text-base w-full"
+              className="h-10 sm:h-12 text-sm sm:text-base w-full"
               required
             />
             <Input
@@ -141,7 +141,7 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
               value={formData.phone}
               onChange={e => setFormData(prev => ({ ...prev, phone: e.target.value }))}
               placeholder="WhatsApp"
-              className="h-11 sm:h-12 text-sm sm:text-base w-full"
+              className="h-10 sm:h-12 text-sm sm:text-base w-full"
               required
             />
             <Select
@@ -174,8 +174,8 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
               value={formData.details}
               onChange={e => setFormData(prev => ({ ...prev, details: e.target.value }))}
               placeholder={t('form.detailsPlaceholder')}
-              className="text-sm sm:text-base min-h-[60px] sm:min-h-[80px] w-full"
-              rows={2}
+              className="text-sm sm:text-base min-h-[50px] sm:min-h-[80px] w-full"
+              rows={1}
             />
             <div className="sticky bottom-0 bg-white pt-2 pb-safe">
               <p className="text-center text-xs text-green-700 font-medium mb-2">
