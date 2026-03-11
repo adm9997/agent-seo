@@ -36,11 +36,11 @@ img, video, iframe, canvas, svg {
   max-width: 100%;
 }
 
-/* Prevenir texto longo que quebra layout */
+/* Global text alignment fix - no broken words */
 p, span, div, h1, h2, h3, h4, h5, h6 {
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-  hyphens: auto;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
 }
 
 /* Definition of the design system. All colors, gradients, fonts, etc should be defined here. */
@@ -142,8 +142,9 @@ p, span, div, h1, h2, h3, h4, h5, h6 {
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-sans;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }
@@ -495,9 +496,9 @@ table {
   /* Safe responsive text that won't break on mobile */
   .responsive-text {
     @apply leading-relaxed tracking-normal;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-    hyphens: auto;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
   }
   
   /* Navigation specific styles */
@@ -633,12 +634,12 @@ section, div, main, article, aside, header, footer {
   word-wrap: break-word;
 }
 
-/* Elementos de texto que podem quebrar layout */
+/* Elementos de texto - no broken words */
 h1, h2, h3, h4, h5, h6, p, span, a {
   max-width: 100% !important;
-  overflow-wrap: break-word !important;
-  word-wrap: break-word !important;
-  hyphens: auto;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  hyphens: none;
 }
 
 /* Media objects */

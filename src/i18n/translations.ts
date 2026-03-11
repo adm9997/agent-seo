@@ -183,6 +183,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     'form.extra.whatsapp': 'Automação WhatsApp com I.A.',
     'form.extra.media': 'Produção de Mídia',
     'form.extra.content': 'Marketing de Conteúdo',
+    'form.urgency': 'Receba seu orçamento via WhatsApp em 3 minutos.',
 
     // Contact Form
     'contact.title': 'Solicitar Proposta',
@@ -368,6 +369,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     'form.extra.whatsapp': 'WhatsApp Automation with AI',
     'form.extra.media': 'Media Production',
     'form.extra.content': 'Content Marketing',
+    'form.urgency': 'Receive your website quote via WhatsApp in 3 minutes.',
 
     'contact.title': 'Request a Proposal',
 
@@ -550,6 +552,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     'form.extra.whatsapp': 'Automatización WhatsApp con I.A.',
     'form.extra.media': 'Producción de Medios',
     'form.extra.content': 'Marketing de Contenido',
+    'form.urgency': 'Recibe tu presupuesto vía WhatsApp en 3 minutos.',
 
     'contact.title': 'Solicitar Propuesta',
 
@@ -732,6 +735,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     'form.extra.whatsapp': 'Automatisation WhatsApp avec I.A.',
     'form.extra.media': 'Production Média',
     'form.extra.content': 'Marketing de Contenu',
+    'form.urgency': 'Recevez votre devis via WhatsApp en 3 minutes.',
 
     'contact.title': 'Demander un Devis',
 
