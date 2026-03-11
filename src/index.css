@@ -142,8 +142,9 @@ p, span, div, h1, h2, h3, h4, h5, h6 {
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-sans;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }
