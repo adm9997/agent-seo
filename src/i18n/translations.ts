@@ -183,6 +183,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     'form.extra.whatsapp': 'Automação WhatsApp com I.A.',
     'form.extra.media': 'Produção de Mídia',
     'form.extra.content': 'Marketing de Conteúdo',
+    'form.urgency': 'Receba seu orçamento via WhatsApp em 3 minutos.',
 
     // Contact Form
     'contact.title': 'Solicitar Proposta',
