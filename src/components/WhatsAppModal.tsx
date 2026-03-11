@@ -174,8 +174,8 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
               value={formData.details}
               onChange={e => setFormData(prev => ({ ...prev, details: e.target.value }))}
               placeholder={t('form.detailsPlaceholder')}
-              className="text-sm sm:text-base min-h-[60px] sm:min-h-[80px] w-full"
-              rows={2}
+              className="text-sm sm:text-base min-h-[50px] sm:min-h-[80px] w-full"
+              rows={1}
             />
             <div className="sticky bottom-0 bg-white pt-2 pb-safe">
               <p className="text-center text-xs text-green-700 font-medium mb-2">
