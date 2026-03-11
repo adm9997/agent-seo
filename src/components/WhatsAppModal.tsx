@@ -111,8 +111,8 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
             {t('form.subtitle')}
           </p>
         </CardHeader>
-        <CardContent className="px-4 sm:px-6 pb-4 pt-3 overflow-y-auto flex-1">
-          <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
+        <CardContent className="px-4 sm:px-6 pb-4 pt-2 overflow-y-auto flex-1">
+          <form onSubmit={handleSubmit} className="space-y-2.5 sm:space-y-4">
             <Input
               type="text"
               value={formData.name}
