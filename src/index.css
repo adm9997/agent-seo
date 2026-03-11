@@ -495,9 +495,9 @@ table {
   /* Safe responsive text that won't break on mobile */
   .responsive-text {
     @apply leading-relaxed tracking-normal;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-    hyphens: auto;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
   }
   
   /* Navigation specific styles */
