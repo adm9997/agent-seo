@@ -64,10 +64,9 @@ const SocialProofNotifications = () => {
 
   return (
     <div
-      className={`fixed bottom-6 left-4 z-[55] max-w-[320px] transition-all duration-500 ${
+      className={`fixed bottom-20 sm:bottom-6 left-3 sm:left-4 z-[55] max-w-[280px] sm:max-w-[320px] transition-all duration-500 ${
         visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
       }`}
-      style={{ maxWidth: '320px' }}
     >
       <div className="bg-white rounded-xl shadow-xl border border-gray-100 p-4 flex items-start gap-3">
         <div className="relative shrink-0">

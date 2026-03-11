@@ -95,7 +95,7 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
 
   return (
     <div className="fixed inset-0 bg-black/60 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-hidden">
-      <Card className="w-full max-w-lg border-0 shadow-2xl rounded-t-2xl sm:rounded-2xl max-h-[85vh] sm:max-h-[90vh] flex flex-col mx-0 sm:mx-4" style={{ boxSizing: 'border-box' }}>
+      <Card className="w-full max-w-lg border-0 shadow-2xl rounded-t-2xl sm:rounded-2xl max-h-[70vh] sm:max-h-[85vh] flex flex-col mx-0 sm:mx-4" style={{ boxSizing: 'border-box' }}>
         <CardHeader className="relative pb-3 pt-5 px-4 sm:px-6 shrink-0 bg-white z-10 border-b border-gray-100 rounded-t-2xl">
           <button
             onClick={handleClose}

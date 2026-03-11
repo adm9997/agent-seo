@@ -20,7 +20,7 @@ const WhatsAppProactivePrompt = () => {
   const isPt = locale === 'pt' || locale === 'es';
 
   return (
-    <div className="fixed bottom-[5.5rem] right-6 z-[56] max-w-[260px] animate-fade-in">
+    <div className="fixed bottom-[5rem] sm:bottom-[5.5rem] right-4 sm:right-6 z-[56] max-w-[240px] sm:max-w-[260px] animate-fade-in">
       <div className="bg-white rounded-xl shadow-xl border border-gray-100 p-3.5 relative">
         <button
           onClick={() => { setDismissed(true); setVisible(false); }}
