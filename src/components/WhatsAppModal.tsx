@@ -178,6 +178,9 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
               rows={2}
             />
             <div className="sticky bottom-0 bg-white pt-2 pb-safe">
+              <p className="text-center text-xs text-green-700 font-medium mb-2">
+                🚀 {t('form.urgency') || 'Receba seu orçamento via WhatsApp em 3 minutos.'}
+              </p>
               <Button
                 type="submit"
                 className="w-full h-12 sm:h-14 text-base sm:text-lg font-bold bg-orange-500 hover:bg-orange-600 text-white rounded-full"

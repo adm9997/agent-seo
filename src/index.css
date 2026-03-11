@@ -36,11 +36,11 @@ img, video, iframe, canvas, svg {
   max-width: 100%;
 }
 
-/* Prevenir texto longo que quebra layout */
+/* Global text alignment fix - no broken words */
 p, span, div, h1, h2, h3, h4, h5, h6 {
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-  hyphens: auto;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
 }
 
 /* Definition of the design system. All colors, gradients, fonts, etc should be defined here. */

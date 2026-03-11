@@ -39,6 +39,7 @@ const App = () => (
       <Sonner />
       <WhatsAppFloatingButton />
       <GlobalWhatsAppModal />
+      <ConversionSystem />
       
       <BrowserRouter>
         <HreflangTags />
