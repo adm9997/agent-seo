@@ -11,6 +11,7 @@ import ConversionSystem from "@/components/conversion/ConversionSystem";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { FormSubmissionProvider, useFormSubmissionContext } from "@/contexts/FormSubmissionContext";
 import HreflangTags from "@/components/HreflangTags";
+import CookieBanner from "@/components/CookieBanner";
 
 import { Suspense, lazy } from "react";
 
@@ -21,6 +22,10 @@ const Contato = lazy(() => import("./pages/Contato"));
 const ImageGenerator = lazy(() => import("./pages/ImageGenerator"));
 const Quiz = lazy(() => import("./pages/Quiz"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const PoliticaPrivacidade = lazy(() => import("./pages/PoliticaPrivacidade"));
+const TermosDeUso = lazy(() => import("./pages/TermosDeUso"));
+const Blog = lazy(() => import("./pages/Blog"));
+const BlogPost = lazy(() => import("./pages/BlogPost"));
 
 const queryClient = new QueryClient();
 
