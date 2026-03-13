@@ -29,13 +29,33 @@ const ContactForm = () => {
       return;
     }
 
-    // Success message
+    // Monta mensagem formatada para WhatsApp
+    const nome = formData.name || '';
+    const email = formData.email || '';
+    const telefone = formData.phone || '';
+    const mensagem = formData.message || '';
+
+    const linhas = [
+      'Olá! Vim pelo site da IAC Marketing Digital.',
+      '',
+      `*Nome:* ${nome}`,
+      `*E-mail:* ${email}`,
+      telefone ? `*Telefone:* ${telefone}` : null,
+      mensagem ? `*Mensagem:* ${mensagem}` : null,
+    ].filter(Boolean);
+
+    const urlWhatsApp = `https://wa.me/5511952137004?text=${encodeURIComponent(linhas.join('\n'))}`;
+
+    // Abre WhatsApp em nova aba
+    window.open(urlWhatsApp, '_blank', 'noopener,noreferrer');
+
+    // Exibe sucesso
     toast({
-      title: "Mensagem enviada! 🚀",
-      description: "Recebemos seus dados. Entraremos em contato em breve!"
+      title: "Recebemos sua mensagem! 🚀",
+      description: "O WhatsApp foi aberto com seus dados."
     });
 
-    // Reset form
+    // Limpa os campos
     setFormData({
       name: '',
       email: '',
