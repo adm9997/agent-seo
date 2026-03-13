@@ -114,8 +114,8 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-white overflow-x-hidden">
       <Helmet>
-        <title>{t('hero.title1')} {t('hero.title2')} | IAC Marketing Digital</title>
-        <meta name="description" content={t('diff.subtitle')} />
+        <title>IAC Marketing Digital | Sites Profissionais de Alta Conversão</title>
+        <meta name="description" content="Sites profissionais e landing pages de alta conversão entregues em tempo recorde. Transforme visitantes em clientes com a IAC Marketing." />
         <link rel="canonical" href="https://iacmarketing.digital/" />
         <meta property="og:title" content={`${t('hero.title1')} ${t('hero.title2')} | IAC Marketing Digital`} />
         <meta property="og:description" content={t('diff.subtitle')} />
