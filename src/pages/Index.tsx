@@ -155,6 +155,7 @@ const Index = () => {
                     {label}
                   </button>
                 ))}
+                <Link to="/blog" className="text-gray-500 hover:text-gray-900 transition-colors text-[14px] font-medium">Blog</Link>
               </nav>
 
               {/* Right side */}
