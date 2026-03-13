@@ -45,9 +45,9 @@ const App = () => (
       <WhatsAppFloatingButton />
       <GlobalWhatsAppModal />
       <ConversionSystem />
-      <CookieBanner />
       
       <BrowserRouter>
+        <CookieBanner />
         <HreflangTags />
         <Suspense fallback={<div className="min-h-screen" />}>
         <Routes>
