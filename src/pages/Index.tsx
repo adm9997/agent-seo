@@ -233,6 +233,14 @@ const Index = () => {
                     </button>
                   ))}
 
+                  <Link
+                    to="/blog"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="w-full text-center px-4 py-3 text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-xl font-medium text-[15px]"
+                  >
+                    Blog
+                  </Link>
+
                   <LanguageSelector />
 
                   <Button
