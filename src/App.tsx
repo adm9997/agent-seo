@@ -45,6 +45,7 @@ const App = () => (
       <WhatsAppFloatingButton />
       <GlobalWhatsAppModal />
       <ConversionSystem />
+      <CookieBanner />
       
       <BrowserRouter>
         <HreflangTags />
