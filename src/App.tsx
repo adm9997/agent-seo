@@ -11,6 +11,7 @@ import ConversionSystem from "@/components/conversion/ConversionSystem";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { FormSubmissionProvider, useFormSubmissionContext } from "@/contexts/FormSubmissionContext";
 import HreflangTags from "@/components/HreflangTags";
+import CookieBanner from "@/components/CookieBanner";
 
 import { Suspense, lazy } from "react";
 
@@ -21,6 +22,10 @@ const Contato = lazy(() => import("./pages/Contato"));
 const ImageGenerator = lazy(() => import("./pages/ImageGenerator"));
 const Quiz = lazy(() => import("./pages/Quiz"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const PoliticaPrivacidade = lazy(() => import("./pages/PoliticaPrivacidade"));
+const TermosDeUso = lazy(() => import("./pages/TermosDeUso"));
+const Blog = lazy(() => import("./pages/Blog"));
+const BlogPost = lazy(() => import("./pages/BlogPost"));
 
 const queryClient = new QueryClient();
 
@@ -40,6 +45,7 @@ const App = () => (
       <WhatsAppFloatingButton />
       <GlobalWhatsAppModal />
       <ConversionSystem />
+      <CookieBanner />
       
       <BrowserRouter>
         <HreflangTags />
@@ -50,6 +56,10 @@ const App = () => (
           <Route path="/sobre" element={<Sobre />} />
           <Route path="/contato" element={<Contato />} />
           <Route path="/quiz" element={<Quiz />} />
+          <Route path="/politica-de-privacidade" element={<PoliticaPrivacidade />} />
+          <Route path="/termos-de-uso" element={<TermosDeUso />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
           
           {/* Backward compatibility - redirect old language-prefixed URLs */}
           <Route path="/pt/*" element={<Navigate to="/" replace />} />

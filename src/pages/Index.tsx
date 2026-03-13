@@ -114,8 +114,8 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-white overflow-x-hidden">
       <Helmet>
-        <title>{t('hero.title1')} {t('hero.title2')} | IAC Marketing Digital</title>
-        <meta name="description" content={t('diff.subtitle')} />
+        <title>IAC Marketing Digital | Sites Profissionais de Alta Conversão</title>
+        <meta name="description" content="Sites profissionais e landing pages de alta conversão entregues em tempo recorde. Transforme visitantes em clientes com a IAC Marketing." />
         <link rel="canonical" href="https://iacmarketing.digital/" />
         <meta property="og:title" content={`${t('hero.title1')} ${t('hero.title2')} | IAC Marketing Digital`} />
         <meta property="og:description" content={t('diff.subtitle')} />
@@ -155,6 +155,7 @@ const Index = () => {
                     {label}
                   </button>
                 ))}
+                <Link to="/blog" className="text-gray-500 hover:text-gray-900 transition-colors text-[14px] font-medium">Blog</Link>
               </nav>
 
               {/* Right side */}
@@ -231,6 +232,14 @@ const Index = () => {
                       {label}
                     </button>
                   ))}
+
+                  <Link
+                    to="/blog"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="w-full text-center px-4 py-3 text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-xl font-medium text-[15px]"
+                  >
+                    Blog
+                  </Link>
 
                   <LanguageSelector />
 
@@ -651,10 +660,18 @@ const Index = () => {
               <div className="text-center sm:text-left">
                 <h4 className="font-semibold mb-6 text-xs uppercase tracking-[0.15em] text-gray-400">{t('footer.contact')}</h4>
                 <ul className="space-y-4 text-gray-400 text-[15px]">
-                  <li>Telefone: +55 (11) 95213-7004</li>
+                  <li>📧 <a href="mailto:suport@iacmarketing.digital" className="hover:text-gray-200 transition-colors">suport@iacmarketing.digital</a></li>
+                  <li>📱 <a href="https://wa.me/5511952137004" target="_blank" rel="noopener noreferrer" className="hover:text-gray-200 transition-colors">+55 11 95213-7004</a></li>
                   <li>{t('footer.delivery24h')}</li>
                   <li>{t('footer.internationalService')}</li>
-                  <li>{t('footer.fullSupport')}</li>
+                </ul>
+                <h4 className="font-semibold mt-8 mb-4 text-xs uppercase tracking-[0.15em] text-gray-400">Links</h4>
+                <ul className="space-y-3 text-gray-400 text-[15px]">
+                  <li><Link to="/sobre" className="hover:text-gray-200 transition-colors">Sobre</Link></li>
+                  <li><Link to="/contato" className="hover:text-gray-200 transition-colors">Contato</Link></li>
+                  <li><Link to="/blog" className="hover:text-gray-200 transition-colors">Blog</Link></li>
+                  <li><Link to="/politica-de-privacidade" className="hover:text-gray-200 transition-colors">Política de Privacidade</Link></li>
+                  <li><Link to="/termos-de-uso" className="hover:text-gray-200 transition-colors">Termos de Uso</Link></li>
                 </ul>
               </div>
             </div>
