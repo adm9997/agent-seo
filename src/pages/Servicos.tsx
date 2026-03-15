@@ -30,6 +30,11 @@ const Servicos = () => {
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://iacmarketing.digital/servicos" />
         <link rel="canonical" href="https://iacmarketing.digital/servicos" />
+        <meta property="og:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Serviços de Criação de Sites e Marketing Digital | IAC" />
+        <meta name="twitter:description" content="Sites profissionais em 24h, Google Ads, Meta Ads e Google Meu Negócio. Soluções completas de marketing digital." />
+        <meta name="twitter:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
         <script type="application/ld+json">
           {`{
             "@context": "https://schema.org",
