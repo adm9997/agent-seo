@@ -26,6 +26,11 @@ const Blog = () => {
         <title>Blog — Marketing Digital, SEO e Criação de Sites | IAC</title>
         <meta name="description" content="Artigos sobre marketing digital, SEO, criação de sites e estratégias para crescer online. Conteúdo gratuito e atualizado." />
         <link rel="canonical" href="https://iacmarketing.digital/blog" />
+        <meta property="og:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Blog — Marketing Digital, SEO e Criação de Sites | IAC" />
+        <meta name="twitter:description" content="Artigos práticos sobre marketing digital, SEO e criação de sites. Conteúdo gratuito para empresas crescerem online." />
+        <meta name="twitter:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
         <meta property="og:title" content="Blog — IAC Marketing Digital" />
         <meta property="og:description" content="Artigos sobre marketing digital, SEO, criação de sites e estratégias para crescer online." />
         <meta property="og:url" content="https://iacmarketing.digital/blog" />
