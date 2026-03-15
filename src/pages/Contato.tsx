@@ -10,11 +10,11 @@ const Contato = () => {
   return (
     <>
       <Helmet>
-        <title>Contato IAC Marketing | Fale Conosco Agora</title>
+        <title>Contato IAC Marketing | Fale com a IAC Marketing Digital Agora</title>
         <meta name="description" content="Entre em contato com a IAC Marketing Digital. Atendimento via telefone e email. Solicite sua proposta personalizada para criação de sites e marketing digital." />
         <meta name="keywords" content="contato iac marketing, falar com iac marketing, proposta criação de site, marketing digital" />
         <meta name="robots" content="index, follow" />
-        <meta property="og:title" content="Contato IAC Marketing | Fale Conosco Agora" />
+        <meta property="og:title" content="Contato IAC Marketing | Fale com a IAC Marketing Digital Agora" />
         <meta property="og:description" content="Entre em contato com a IAC Marketing Digital. Solicite sua proposta personalizada." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://iacmarketing.digital/contato" />
@@ -40,7 +40,7 @@ const Contato = () => {
           <div className="max-w-5xl mx-auto">
             <div className="text-center">
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-6 tracking-tight leading-[1.1]">
-                Fale Conosco
+                Fale com a IAC Marketing Digital
               </h1>
               <p className="text-base sm:text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
                 Estamos prontos para transformar sua presença digital. Entre em contato e receba uma proposta 
