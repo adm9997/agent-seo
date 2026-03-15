@@ -13,7 +13,7 @@ const TermosDeUso = () => {
         <meta property="og:description" content="Termos e condições de uso do site iacmarketing.digital." />
         <meta property="og:url" content="https://iacmarketing.digital/termos-de-uso" />
         <meta property="og:type" content="website" />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="noindex, follow" />
       </Helmet>
 
       <div className="min-h-screen bg-white">
