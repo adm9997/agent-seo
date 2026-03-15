@@ -18,6 +18,11 @@ const Sobre = () => {
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://iacmarketing.digital/sobre" />
         <link rel="canonical" href="https://iacmarketing.digital/sobre" />
+        <meta property="og:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Sobre a IAC Marketing | Agência de Marketing Digital" />
+        <meta name="twitter:description" content="Conheça a IAC Marketing: +200 sites criados em 5 países, especialistas em criação de sites e marketing digital." />
+        <meta name="twitter:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
         <script type="application/ld+json">
           {`{
             "@context": "https://schema.org",
