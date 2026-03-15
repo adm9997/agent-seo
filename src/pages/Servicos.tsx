@@ -53,7 +53,7 @@ const Servicos = () => {
           <div className="max-w-5xl mx-auto">
             <div className="text-center">
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-6 tracking-tight leading-[1.1]">
-                Nossos Serviços
+                Serviços de Criação de Sites e Marketing Digital
               </h1>
               <p className="text-base sm:text-lg text-gray-500 max-w-3xl mx-auto leading-relaxed">
                 {t('services.subtitle.long')}
