@@ -117,14 +117,14 @@ const Index = () => {
         <title>IAC Marketing Digital | Sites Profissionais de Alta Conversão</title>
         <meta name="description" content="Sites profissionais e landing pages de alta conversão entregues em tempo recorde. Transforme visitantes em clientes com a IAC Marketing." />
         <link rel="canonical" href="https://iacmarketing.digital/" />
-        <meta property="og:title" content={`${t('hero.title1')} ${t('hero.title2')} | IAC Marketing Digital`} />
-        <meta property="og:description" content={t('diff.subtitle')} />
+        <meta property="og:title" content="IAC Marketing Digital | Sites Profissionais em 24h" />
+        <meta property="og:description" content="Sites profissionais e landing pages de alta conversão. SEO, Google Ads e marketing digital para empresas no Brasil e exterior. Entrega em até 24 horas." />
         <meta property="og:url" content="https://iacmarketing.digital/" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={`${t('hero.title1')} | IAC Marketing Digital`} />
-        <meta name="twitter:description" content={t('diff.subtitle')} />
+        <meta name="twitter:title" content="IAC Marketing Digital | Sites Profissionais em 24h" />
+        <meta name="twitter:description" content="Sites profissionais que geram resultados reais. Design moderno, carregamento rápido e entrega em até 24 horas." />
         <meta name="twitter:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
         <meta name="robots" content="index, follow" />
         <meta name="author" content="IAC Marketing" />
