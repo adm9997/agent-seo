@@ -13,7 +13,7 @@ const PoliticaPrivacidade = () => {
         <meta property="og:description" content="Política de privacidade da IAC Marketing Digital conforme a LGPD." />
         <meta property="og:url" content="https://iacmarketing.digital/politica-de-privacidade" />
         <meta property="og:type" content="website" />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="noindex, follow" />
       </Helmet>
 
       <div className="min-h-screen bg-white">
