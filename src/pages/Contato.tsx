@@ -19,6 +19,11 @@ const Contato = () => {
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://iacmarketing.digital/contato" />
         <link rel="canonical" href="https://iacmarketing.digital/contato" />
+        <meta property="og:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Fale com a IAC Marketing Digital | Contato" />
+        <meta name="twitter:description" content="Entre em contato com a IAC Marketing Digital. Solicite orçamento para criação de site ou marketing digital. Atendimento via WhatsApp!" />
+        <meta name="twitter:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
         <script type="application/ld+json">
           {`{
             "@context": "https://schema.org",
