@@ -113,6 +113,11 @@ const BlogPost = () => {
         <meta property="og:description" content={article.metaDescription} />
         <meta property="og:url" content={`https://iacmarketing.digital/blog/${article.slug}`} />
         <meta property="og:type" content="article" />
+        <meta property="og:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={article.title + " | IAC Marketing Digital"} />
+        <meta name="twitter:description" content={article.metaDescription} />
+        <meta name="twitter:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
         <meta name="robots" content="index, follow" />
         <script type="application/ld+json">{JSON.stringify(schemaArticle)}</script>
       </Helmet>
