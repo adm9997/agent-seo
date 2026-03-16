@@ -1,4 +1,12 @@
 Options -MultiViews
 RewriteEngine On
+
+# 301 redirect — old language-prefixed URLs to root
+RewriteRule ^(pt|en|es|fr)(/.*)?$ / [R=301,L]
+
+# 301 redirect — /agente-ia to root
+RewriteRule ^agente-ia(/.*)?$ / [R=301,L]
+
+# SPA fallback — serve index.html for all non-file routes
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^ index.html [QSA,L]
