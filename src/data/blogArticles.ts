@@ -433,9 +433,7 @@ Qualidade supera quantidade — um artigo excepcional por semana gera mais resul
 
 Marketing de conteúdo é o investimento de marketing com melhor retorno de longo prazo. Os resultados mais expressivos aparecem entre 6 e 12 meses — mas quem começa hoje está construindo um ativo que vai trabalhar pelo negócio por anos.`
   }
-];
-
-export const blogCategories = ['Todos', 'SEO', 'Sites', 'Marketing', 'Analytics', 'Conversão'  {
+    {
     id: 11,
     slug: 'trafego-pago-vs-trafego-organico-qual-melhor-para-seu-negocio',
     title: 'Tráfego Pago vs Tráfego Orgânico: Qual é Melhor Para o Seu Negócio em 2026?',
@@ -1138,4 +1136,6 @@ O mais importante não é a ferramenta: é saber o que fazer com os dados que el
 Fale com a nossa equipa e descubra como podemos fazer o seu negócio crescer online — da estratégia SEO à execução técnica, passando pela criação de conteúdo que converte.
     `,
   },
+
 ];
+export const blogCategories = ['Todos', 'SEO', 'Sites', 'Marketing', 'Analytics', 'Conversão', 'Tráfego Pago'] as const;
