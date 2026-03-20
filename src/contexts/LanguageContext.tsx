@@ -17,7 +17,7 @@ interface LanguageContextType {
 }
 
 const LanguageContext = createContext<LanguageContextType>({
-  locale: 'en',
+  locale: 'pt',
   setLocale: () => {},
   t: (key: string) => key,
 });
@@ -33,24 +33,45 @@ function detectBrowserLocale(): Locale {
     if (code === 'fr') return 'fr';
     if (code === 'en') return 'en';
   }
-  return 'en';
+  return 'pt';
+}
+
+async function detectGeoLocale(): Promise<Locale> {
+  try {
+    const res = await fetch('https://ipapi.co/json/', { signal: AbortSignal.timeout(3000) });
+    if (!res.ok) throw new Error('geo fetch failed');
+    const data = await res.json();
+    const country: string = data.country_code || '';
+    return getLocaleFromCountry(country);
+  } catch {
+    return detectBrowserLocale();
+  }
 }
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [locale, setLocaleState] = useState<Locale>(() => {
-    // 1. Check localStorage for manual preference
+    // Use saved manual preference if exists
     const saved = localStorage.getItem('user_locale_preference');
     if (saved && SUPPORTED_LOCALES.includes(saved as Locale)) {
       return saved as Locale;
     }
-    // 2. Default to Portuguese
-    return 'pt';
+    return 'pt'; // default while geo detection runs
   });
 
-  // Set <html lang> to pt-BR always
   useEffect(() => {
-    document.documentElement.lang = 'pt-BR';
+    // Only run geo detection if user has no saved preference
+    const saved = localStorage.getItem('user_locale_preference');
+    if (saved && SUPPORTED_LOCALES.includes(saved as Locale)) return;
+
+    detectGeoLocale().then((geoLocale) => {
+      setLocaleState(geoLocale);
+    });
   }, []);
+
+  // Sync <html lang> with active locale
+  useEffect(() => {
+    document.documentElement.lang = LOCALE_TO_HTML_LANG[locale];
+  }, [locale]);
 
   const setLocale = useCallback((newLocale: Locale) => {
     if (SUPPORTED_LOCALES.includes(newLocale)) {
