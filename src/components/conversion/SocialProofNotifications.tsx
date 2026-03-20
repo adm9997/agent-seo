@@ -68,16 +68,16 @@ const SocialProofNotifications = () => {
         visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
       }`}
     >
-      <div className="bg-white rounded-xl shadow-xl border border-gray-100 p-4 flex items-start gap-3">
+      <div className="bg-[#141412] border border-white/10 rounded-xl shadow-xl p-4 flex items-start gap-3">
         <div className="relative shrink-0">
-          <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
-            <span className="text-blue-700 font-semibold text-xs">{initials}</span>
+          <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: 'rgba(200,240,60,0.15)' }}>
+            <span className="font-semibold text-xs" style={{ color: '#c8f03c' }}>{initials}</span>
           </div>
-          <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-green-500 rounded-full border-2 border-white" />
+          <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2" style={{ backgroundColor: '#c8f03c', borderColor: '#141412' }} />
         </div>
         <div className="min-w-0">
-          <p className="text-gray-800 text-sm font-medium leading-snug">{message}</p>
-          <p className="text-gray-400 text-xs mt-1">
+          <p className="text-white/80 text-sm font-medium leading-snug">{message}</p>
+          <p className="text-white/30 text-xs mt-1">
             {locale === 'en' ? 'Just now' : 'Agora mesmo'}
           </p>
         </div>

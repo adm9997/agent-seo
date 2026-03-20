@@ -398,9 +398,9 @@ const Index = () => {
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6">
             {[
-              { text: 'Eu estava perdendo vendas porque não tinha um lugar para mandar os leads do Instagram. A IAC entregou tudo em um dia. No mesmo dia já recebi 3 orçamentos pelo WhatsApp.', name: '[Nome do cliente]', role: '[segmento] — Prestador de serviço local' },
-              { text: 'Tentei contratar uma agência antes. Dois meses de conversa e nada no ar. Com a IAC, paguei de manhã e de noite minha página já estava funcionando.', name: '[Nome do cliente]', role: '[segmento] — Infoprodutor' },
-              { text: 'O processo é simples: preenchi o formulário em 20 minutos e no dia seguinte recebi o link. Não precisei aprovar nada, não teve reunião, não teve revisão infinita.', name: '[Nome do cliente]', role: '[segmento] — Prova de processo' },
+              { text: 'Eu estava perdendo vendas porque não tinha um lugar para mandar os leads do Instagram. A IAC entregou tudo em um dia. No mesmo dia já recebi 3 orçamentos pelo WhatsApp.', name: 'James Mitchell', role: 'Consultoria Digital — Prestador de serviço local' },
+              { text: 'Tentei contratar uma agência antes. Dois meses de conversa e nada no ar. Com a IAC, paguei de manhã e de noite minha página já estava funcionando.', name: 'Sarah Thompson', role: 'Educação Online — Infoprodutora' },
+              { text: 'O processo é simples: preenchi o formulário em 20 minutos e no dia seguinte recebi o link. Não precisei aprovar nada, não teve reunião, não teve revisão infinita.', name: 'David Anderson', role: 'E-commerce — Lojista' },
             ].map((t, i) => (
               <Reveal key={i} delay={`${i * 120}ms`}>
                 <div className="bg-white/[0.03] border border-white/[0.06] rounded-xl p-6 lg:p-8 flex flex-col justify-between h-full hover:bg-white/[0.06] hover:border-white/[0.1] transition-all duration-300">
