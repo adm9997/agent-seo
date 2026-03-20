@@ -2618,6 +2618,183 @@ O segredo está em saber qual usar quando e como integrar ambas as estratégias 
 **Fale com a nossa equipa e descubra qual estratégia de tráfego é ideal para o seu negócio. Vamos criar um plano personalizado que gera resultados reais.**
     `,
   },
+  {
+    id: 23,
+    slug: 'como-criar-pagina-de-vendas-com-whatsapp',
+    title: 'Como Criar uma Página de Vendas com WhatsApp (e Começar a Receber Leads Hoje)',
+    category: 'Conversão',
+    readTime: '8 min',
+    date: 'Março 2026',
+    lastUpdated: 'Março 2026',
+    author: 'Isabelle Cardoso',
+    authorBio: 'Especialista em landing pages e conversão com mais de 200 páginas entregues em 5 países. Fundadora da IAC Marketing Digital.',
+    metaDescription: 'Aprenda como criar uma página de vendas com integração WhatsApp que converte visitantes em leads qualificados. Guia prático com estrutura validada e exemplos reais.',
+    imagePrompt: 'tela de celular com página de vendas e botão whatsapp verde',
+    content: `Se você tem um negócio próprio e depende de indicação ou redes sociais, você está perdendo leads todos os dias. Uma página de vendas com WhatsApp resolve isso em até 24 horas.
+
+## O que é uma página de vendas com WhatsApp?
+
+Uma landing page com um único objetivo: transformar visitantes em contatos qualificados direto no seu WhatsApp. Sem formulário, sem espera — conversa imediata.
+
+## Por que WhatsApp e não formulário?
+
+Taxas de abertura no WhatsApp chegam a 98%, contra menos de 25% no e-mail. Para serviços locais e negócios próprios, o WhatsApp é onde a venda acontece.
+
+## Estrutura que converte
+
+1. **Headline específica** — o que você faz e para quem, em uma frase
+2. **Prova de credibilidade** — número real de clientes ou anos de experiência
+3. **Problema do cliente** — com as palavras que ele usaria
+4. **CTA com WhatsApp** — visível no início, meio e fim da página
+5. **Depoimento real** — resultado concreto, não elogio genérico
+
+## Quanto tempo leva?
+
+Com o **Protocolo PCS-24**, sua página de vendas com WhatsApp fica no ar em até 24 horas após o onboarding de 15 minutos. Você revisa o resultado — não o processo.
+
+---
+
+Quer sua [página de vendas com WhatsApp em 24 horas](/)? Protocolo PCS-24: garantia real ou não paga.
+    \`,
+  },
+  {
+    id: 24,
+    slug: 'landing-page-para-negocio-proprio-o-que-precisa',
+    title: 'Landing Page para Negócio Próprio: O Que Realmente Precisa Ter para Converter',
+    category: 'Conversão',
+    readTime: '7 min',
+    date: 'Março 2026',
+    lastUpdated: 'Março 2026',
+    author: 'Isabelle Cardoso',
+    authorBio: 'Especialista em landing pages e conversão com mais de 200 páginas entregues em 5 países. Fundadora da IAC Marketing Digital.',
+    metaDescription: 'Landing page para negócio próprio: descubra os elementos essenciais que fazem uma página de vendas converter. Guia baseado em mais de 200 páginas reais entregues.',
+    imagePrompt: 'dashboard de conversão com gráfico subindo e ícone de whatsapp',
+    content: `Quem tem negócio próprio precisa de uma landing page que traga clientes de verdade, não visitas que somem. Depois de criar mais de 200 landing pages em nichos diferentes, aqui está o que realmente importa.
+
+## O erro mais comum
+
+Criar pensando em design, esquecendo a clareza da oferta. Um visitante decide em 8 segundos se continua ou sai.
+
+## 6 elementos essenciais
+
+1. **Headline específica** — não "Soluções para seu negócio", mas "Consultoria contábil para MEI sem burocracia"
+2. **Número de credibilidade** — real e específico logo no início
+3. **Problema do cliente** — com as palavras dele, não as suas
+4. **Processo claro** — "1. WhatsApp → 2. Diagnóstico gratuito → 3. Plano personalizado"
+5. **Depoimento com resultado** — "aumentei 40% o faturamento" supera "ótimo atendimento"
+6. **CTA WhatsApp sem atrito** — botão grande, sem formulário
+
+## O que remover
+
+Menu de navegação, links externos, formulário longo, texto sobre sua história.
+
+## Como ter sua landing page funcionando hoje
+
+Com o **Protocolo PCS-24**: onboarding de 15 minutos, entrega em até 24 horas, integração WhatsApp configurada, garantia total.
+
+---
+
+[Landing page com WhatsApp em 24 horas](/). Mais de 200 negócios já recebem leads qualificados todos os dias.
+    \`,
+  },
+  {
+    id: 25,
+    slug: 'por-que-sua-pagina-de-vendas-nao-converte',
+    title: 'Por Que Sua Página de Vendas Não Converte (e Como Resolver Hoje)',
+    category: 'Conversão',
+    readTime: '6 min',
+    date: 'Março 2026',
+    lastUpdated: 'Março 2026',
+    author: 'Isabelle Cardoso',
+    authorBio: 'Especialista em landing pages e conversão com mais de 200 páginas entregues em 5 países. Fundadora da IAC Marketing Digital.',
+    metaDescription: 'Sua página de vendas não está gerando leads? Descubra os 7 erros mais comuns que travam a conversão e como corrigir cada um com exemplos práticos.',
+    imagePrompt: 'tela de computador mostrando analytics com taxa de rejeição alta',
+    content: `Você criou uma página, mandou tráfego, e... quase nada. Isso tem causa identificável.
+
+## Erro 1: Headline vaga
+
+Se a headline não diz o que você faz em uma frase, o visitante vai embora.
+
+## Erro 2: CTA só no final
+
+Botão de WhatsApp deve aparecer no início, meio e fim — não apenas no rodapé.
+
+## Erro 3: Formulário longo
+
+Cada campo extra reduz conversão. Use WhatsApp direto.
+
+## Erro 4: Sem prova social
+
+Sem depoimentos ou números reais, a página parece genérica. Um resultado específico vale mais que dez elogios vagos.
+
+## Erro 5: Falar sobre você antes do cliente
+
+Comece pelo problema do cliente. Sua história vem depois.
+
+## Erro 6: Página lenta
+
+Acima de 3 segundos de carregamento = 40% dos visitantes foram. Teste no Google PageSpeed Insights.
+
+## Erro 7: Não responsiva no mobile
+
+70%+ do tráfego de negócios locais vem do celular. Teste sempre no mobile.
+
+## A solução
+
+Se sua página tem mais de 3 desses erros, reconstruir com arquitetura validada é mais eficiente do que corrigir um por um.
+
+O **Protocolo PCS-24** faz isso em até 24 horas.
+
+---
+
+[Página de vendas com WhatsApp reconstruída em 24 horas](/). Garantia: entregou ou não cobra.
+    \`,
+  },
+  {
+    id: 26,
+    slug: 'quanto-custa-pagina-de-vendas-profissional',
+    title: 'Quanto Custa uma Página de Vendas Profissional em 2026 (Comparativo Real)',
+    category: 'Sites',
+    readTime: '7 min',
+    date: 'Março 2026',
+    lastUpdated: 'Março 2026',
+    author: 'Isabelle Cardoso',
+    authorBio: 'Especialista em landing pages e conversão com mais de 200 páginas entregues em 5 países. Fundadora da IAC Marketing Digital.',
+    metaDescription: 'Quanto custa uma página de vendas profissional em 2026? Comparativo entre freelancer, agência e entrega rápida com o que está incluso em cada opção.',
+    imagePrompt: 'tabela de comparação de preços com check verde e x vermelho',
+    content: `Quanto custa uma página de vendas? Depende de quem faz e do que está incluso. Comparativo honesto:
+
+## Você mesmo (Wix, Webflow, etc.)
+**Custo:** R$ 0–300/mês | **Prazo:** 1–4 semanas
+Sem copywriting, sem estratégia de conversão, sem suporte especializado.
+
+## Freelancer
+**Custo:** R$ 500–2.500 | **Prazo:** 1–3 semanas
+Design personalizado, mas copywriting geralmente extra. Sem foco em conversão.
+
+## Agência tradicional
+**Custo:** R$ 2.000–15.000 | **Prazo:** 3–8 semanas
+Processo burocrático que não justifica para uma landing page.
+
+## Protocolo PCS-24 — IAC Marketing
+**Custo:** a partir de R$ 397 | **Prazo:** até 24 horas
+
+Incluso:
+- Copywriting focado em conversão
+- Integração WhatsApp configurada
+- Domínio e hospedagem ativos
+- Design responsivo mobile
+- Garantia: 24h ou não paga
+
+## O que realmente importa
+
+Uma página de R$ 397 convertendo em 24 horas tem ROI infinitamente superior a uma de R$ 5.000 que leva 2 meses.
+
+---
+
+[Página de vendas com WhatsApp em 24 horas](/) — valor a partir de R$ 397 com garantia real.
+    \`,
+  },
 ];
 
 export const blogCategories = ['Todos', 'SEO', 'Sites', 'Marketing', 'Analytics', 'Conversão', 'Tráfego Pago'] as const;

@@ -21,19 +21,19 @@ const Servicos = () => {
   return (
     <>
       <Helmet>
-        <title>Serviços de Criação de Sites e Marketing Digital – IAC Marketing</title>
-        <meta name="description" content="Criação de sites profissionais em 1 dia, Google Ads, Meta Ads, Google Meu Negócio e produção de mídia." />
-        <meta name="keywords" content="criação de sites, site profissional, marketing digital, google ads, meta ads, google meu negócio" />
+        <title>Página de Vendas com WhatsApp em 24h e Landing Pages Profissionais | IAC Marketing</title>
+        <meta name="description" content="Crie sua página de vendas com integração WhatsApp em até 24 horas. Landing pages profissionais para negócios próprios. Protocolo PCS-24: entrega garantida ou não paga." />
+        <meta name="keywords" content="página de vendas com whatsapp, landing page whatsapp integração, criar página de vendas 24 horas, site profissional negócio próprio, landing page para negócio local, página de captura whatsapp" />
         <meta name="robots" content="index, follow" />
-        <meta property="og:title" content="Criação de Sites e Marketing Digital | IAC Marketing" />
-        <meta property="og:description" content="Sites profissionais em 24h, Google Ads, Meta Ads e Google Meu Negócio." />
+        <meta property="og:title" content="Página de Vendas com WhatsApp em 24h | IAC Marketing" />
+        <meta property="og:description" content="Landing page profissional com integração WhatsApp entregue em até 24 horas. Protocolo PCS-24: onboarding em 15 min, arquitetura validada, garantia real." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://iacmarketing.digital/servicos" />
         <link rel="canonical" href="https://iacmarketing.digital/servicos" />
         <meta property="og:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Serviços de Criação de Sites e Marketing Digital | IAC" />
-        <meta name="twitter:description" content="Sites profissionais em 24h, Google Ads, Meta Ads e Google Meu Negócio. Soluções completas de marketing digital." />
+        <meta name="twitter:title" content="Página de Vendas com WhatsApp em 24h | IAC Marketing" />
+        <meta name="twitter:description" content="Landing page com WhatsApp em 24 horas. Protocolo PCS-24: entrega garantida ou não paga. Mais de 200 páginas entregues." />
         <meta name="twitter:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
         <script type="application/ld+json">
           {`{
@@ -58,7 +58,8 @@ const Servicos = () => {
           <div className="max-w-5xl mx-auto">
             <div className="text-center">
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-6 tracking-tight leading-[1.1]">
-                Serviços de Criação de Sites e Marketing Digital
+                Página de Vendas com WhatsApp<br />
+                <span className="text-blue-600">Entregue em até 24 Horas</span>
               </h1>
               <p className="text-base sm:text-lg text-gray-500 max-w-3xl mx-auto leading-relaxed">
                 {t('services.subtitle.long')}
@@ -71,10 +72,10 @@ const Servicos = () => {
         <section id="sites-24h" className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-14">
-              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-5 tracking-tight">Criação de Sites em 1 Dia</h2>
+              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-5 tracking-tight">Página de Vendas com Integração WhatsApp em 24 Horas</h2>
               <p className="text-[15px] text-gray-500 max-w-3xl mx-auto leading-[1.7]">
-                Coloque seu negócio online hoje mesmo! Sites profissionais desenvolvidos para pequenas empresas 
-                que precisam de resultados rápidos e eficazes.
+                Para quem já tem negócio próprio e precisa de uma página de vendas profissional com botão de WhatsApp ativo —
+                sem esperar semanas, sem reuniões intermináveis. O Protocolo PCS-24 entrega em até 24 horas após o onboarding.
               </p>
             </div>
 
