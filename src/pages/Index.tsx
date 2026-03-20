@@ -55,7 +55,7 @@ const Index = () => {
   }, []);
 
   const { handleWhatsAppRedirect } = useFormSubmissionContext();
-  
+
   const openWhatsApp = () => {
     handleWhatsAppRedirect();
     setIsMobileMenuOpen(false);
@@ -69,47 +69,47 @@ const Index = () => {
     setTimeout(() => {
       const el = document.getElementById(id);
       if (!el) return;
-      const offset = isDesktop ? 20 : (mobileWrapperRef.current?.offsetHeight || 80);
+      const offset = isDesktop ? 20 : mobileWrapperRef.current?.offsetHeight || 80;
       const y = el.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top: y, behavior: 'smooth' });
     }, 100);
   }, [isDesktop]);
 
   const serviceCards = useMemo(() => [
-    { icon: TrendingUp, title: t('services.traffic.title'), desc: t('services.traffic.desc'), bgClass: 'bg-green-50', iconClass: 'text-green-600', hoverBg: 'group-hover:bg-green-600' },
-    { icon: Search, title: t('services.seo.title'), desc: t('services.seo.desc'), bgClass: 'bg-blue-50', iconClass: 'text-blue-600', hoverBg: 'group-hover:bg-blue-600' },
-    { icon: FileText, title: t('services.content.title'), desc: t('services.content.desc'), bgClass: 'bg-orange-50', iconClass: 'text-orange-600', hoverBg: 'group-hover:bg-orange-600' },
-    { icon: BarChart3, title: t('services.automation.title'), desc: t('services.automation.desc'), bgClass: 'bg-purple-50', iconClass: 'text-purple-600', hoverBg: 'group-hover:bg-purple-600' },
-    { icon: PenTool, title: t('services.media.title'), desc: t('services.media.desc'), bgClass: 'bg-red-50', iconClass: 'text-red-600', hoverBg: 'group-hover:bg-red-600' },
-    { icon: MessageSquare, title: t('services.whatsapp.title'), desc: t('services.whatsapp.desc'), bgClass: 'bg-emerald-50', iconClass: 'text-emerald-600', hoverBg: 'group-hover:bg-emerald-600' },
-  ], [t]);
+  { icon: TrendingUp, title: t('services.traffic.title'), desc: t('services.traffic.desc'), bgClass: 'bg-green-50', iconClass: 'text-green-600', hoverBg: 'group-hover:bg-green-600' },
+  { icon: Search, title: t('services.seo.title'), desc: t('services.seo.desc'), bgClass: 'bg-blue-50', iconClass: 'text-blue-600', hoverBg: 'group-hover:bg-blue-600' },
+  { icon: FileText, title: t('services.content.title'), desc: t('services.content.desc'), bgClass: 'bg-orange-50', iconClass: 'text-orange-600', hoverBg: 'group-hover:bg-orange-600' },
+  { icon: BarChart3, title: t('services.automation.title'), desc: t('services.automation.desc'), bgClass: 'bg-purple-50', iconClass: 'text-purple-600', hoverBg: 'group-hover:bg-purple-600' },
+  { icon: PenTool, title: t('services.media.title'), desc: t('services.media.desc'), bgClass: 'bg-red-50', iconClass: 'text-red-600', hoverBg: 'group-hover:bg-red-600' },
+  { icon: MessageSquare, title: t('services.whatsapp.title'), desc: t('services.whatsapp.desc'), bgClass: 'bg-emerald-50', iconClass: 'text-emerald-600', hoverBg: 'group-hover:bg-emerald-600' }],
+  [t]);
 
   const testimonials = useMemo(() => [
-    { initials: 'MC', name: t('testimonials.1.name'), role: t('testimonials.1.role'), text: t('testimonials.1.text'), bgClass: 'bg-blue-50', textClass: 'text-blue-600' },
-    { initials: 'JS', name: t('testimonials.2.name'), role: t('testimonials.2.role'), text: t('testimonials.2.text'), bgClass: 'bg-green-50', textClass: 'text-green-600' },
-    { initials: 'AR', name: t('testimonials.3.name'), role: t('testimonials.3.role'), text: t('testimonials.3.text'), bgClass: 'bg-purple-50', textClass: 'text-purple-600' },
-    { initials: 'CR', name: t('testimonials.4.name'), role: t('testimonials.4.role'), text: t('testimonials.4.text'), bgClass: 'bg-orange-50', textClass: 'text-orange-600' },
-  ], [t]);
+  { initials: 'MC', name: t('testimonials.1.name'), role: t('testimonials.1.role'), text: t('testimonials.1.text'), bgClass: 'bg-blue-50', textClass: 'text-blue-600' },
+  { initials: 'JS', name: t('testimonials.2.name'), role: t('testimonials.2.role'), text: t('testimonials.2.text'), bgClass: 'bg-green-50', textClass: 'text-green-600' },
+  { initials: 'AR', name: t('testimonials.3.name'), role: t('testimonials.3.role'), text: t('testimonials.3.text'), bgClass: 'bg-purple-50', textClass: 'text-purple-600' },
+  { initials: 'CR', name: t('testimonials.4.name'), role: t('testimonials.4.role'), text: t('testimonials.4.text'), bgClass: 'bg-orange-50', textClass: 'text-orange-600' }],
+  [t]);
 
   const faqItems = useMemo(() => Array.from({ length: 6 }, (_, i) => ({
     q: t(`faq.${i + 1}.q`),
-    a: t(`faq.${i + 1}.a`),
+    a: t(`faq.${i + 1}.a`)
   })), [t]);
 
   const featuredItems = useMemo(() => [
-    t('services.featured.item1'),
-    t('services.featured.item2'),
-    t('services.featured.item3'),
-    t('services.featured.item4'),
-    t('services.featured.item5'),
-  ], [t]);
+  t('services.featured.item1'),
+  t('services.featured.item2'),
+  t('services.featured.item3'),
+  t('services.featured.item4'),
+  t('services.featured.item5')],
+  [t]);
 
   const navItems = useMemo(() => [
-    { label: t('nav.services'), id: 'services' },
-    { label: t('nav.differentials'), id: 'diferencial' },
-    { label: t('nav.about'), id: 'sobre' },
-    { label: t('nav.contact'), id: 'contato' },
-  ], [t]);
+  { label: t('nav.services'), id: 'services' },
+  { label: t('nav.differentials'), id: 'diferencial' },
+  { label: t('nav.about'), id: 'sobre' },
+  { label: t('nav.contact'), id: 'contato' }],
+  [t]);
 
   return (
     <div className="min-h-screen bg-white overflow-x-hidden">
@@ -130,14 +130,14 @@ const Index = () => {
         <meta name="twitter:description" content="Protocolo PCS-24: página de vendas + WhatsApp ativa em 24 horas ou não paga. Mais de 200 páginas entregues em 5 países." />
         <meta name="twitter:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
         <meta name="robots" content="index, follow" />
-        <meta name="author" content="IAC Marketing Digital" />
+        <meta name="author" content="IAC Marketing — Isabelle Almeida Cardoso" />
       </Helmet>
       
       
 
       {/* ===================== DESKTOP HORIZONTAL HEADER ===================== */}
-      {isDesktop && (
-        <header className="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-xl border-b border-gray-100">
+      {isDesktop &&
+      <header className="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-xl border-b border-gray-100">
           <UrgencyBanner />
           <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
             <div className="flex items-center justify-between h-16">
@@ -149,15 +149,15 @@ const Index = () => {
 
               {/* Nav Links */}
               <nav className="flex items-center space-x-8">
-                {navItems.map(({ label, id }) => (
-                  <button
-                    key={id}
-                    onClick={() => scrollToSection(id)}
-                    className="text-gray-500 hover:text-gray-900 transition-colors text-[14px] font-medium"
-                  >
+                {navItems.map(({ label, id }) =>
+              <button
+                key={id}
+                onClick={() => scrollToSection(id)}
+                className="text-gray-500 hover:text-gray-900 transition-colors text-[14px] font-medium">
+                
                     {label}
                   </button>
-                ))}
+              )}
                 <Link to="/blog" className="text-gray-500 hover:text-gray-900 transition-colors text-[14px] font-medium">Blog</Link>
               </nav>
 
@@ -165,27 +165,27 @@ const Index = () => {
               <div className="flex items-center space-x-4 shrink-0">
                 <LanguageSelector />
                 <Button
-                  onClick={openWhatsApp}
-                  className="bg-blue-600 hover:bg-blue-700 text-sm font-semibold px-5 py-2.5 rounded-xl shadow-lg shadow-blue-600/20"
-                >
+                onClick={openWhatsApp}
+                className="bg-blue-600 hover:bg-blue-700 text-sm font-semibold px-5 py-2.5 rounded-xl shadow-lg shadow-blue-600/20">
+                
                   {t('nav.cta')}
                 </Button>
               </div>
             </div>
           </div>
         </header>
-      )}
+      }
 
       {/* ===================== MOBILE FIXED WRAPPER (Banner + Header) ===================== */}
-      {!isDesktop && (
-        <>
+      {!isDesktop &&
+      <>
           {/* Dark overlay when menu is open */}
-          {isMobileMenuOpen && (
-            <div
-              className="fixed inset-0 bg-black/50 z-40"
-              onClick={() => setIsMobileMenuOpen(false)}
-            />
-          )}
+          {isMobileMenuOpen &&
+        <div
+          className="fixed inset-0 bg-black/50 z-40"
+          onClick={() => setIsMobileMenuOpen(false)} />
+
+        }
 
           <div ref={mobileWrapperRef} className="fixed top-0 left-0 w-full z-50 flex flex-col">
             {/* Urgency Banner */}
@@ -193,10 +193,10 @@ const Index = () => {
 
             {/* Mobile Header */}
             <nav className={`w-full transition-all duration-300 ${
-              isScrolled
-                ? 'bg-white shadow-sm border-b border-gray-100/80'
-                : 'bg-white border-b border-gray-100'
-            }`}>
+          isScrolled ?
+          'bg-white shadow-sm border-b border-gray-100/80' :
+          'bg-white border-b border-gray-100'}`
+          }>
               <div className="flex flex-row items-center justify-between w-full h-[56px] px-4 bg-white" style={{ borderBottom: '1px solid rgba(0,0,0,0.08)', boxShadow: '0 1px 8px rgba(0,0,0,0.06)' }}>
                 {/* Logo */}
                 <Link to="/" className="flex flex-row items-center gap-2 shrink-0 min-w-0">
@@ -206,50 +206,50 @@ const Index = () => {
 
                 {/* Hamburger */}
                 <button
-                  onClick={toggleMobileMenu}
-                  className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors shrink-0 ml-2"
-                  aria-label="Toggle menu"
-                >
+                onClick={toggleMobileMenu}
+                className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors shrink-0 ml-2"
+                aria-label="Toggle menu">
+                
                   {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                 </button>
               </div>
 
               {/* Mobile Menu Dropdown */}
               <div
-                className={`bg-white border-t border-gray-100 px-6 flex flex-col items-center space-y-4 overflow-hidden transition-all duration-300 ease-out ${
-                  isMobileMenuOpen ? 'max-h-[70vh] py-5 opacity-100' : 'max-h-0 py-0 opacity-0 pointer-events-none'
-                }`}
-              >
-                  {navItems.map(({ label, id }, i) => (
-                    <button
-                      key={id}
-                      onClick={() => scrollToSection(id)}
-                      className="w-full text-center px-4 py-3 text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-xl font-medium text-[15px]"
-                      style={{
-                        transitionDelay: isMobileMenuOpen ? `${i * 50}ms` : '0ms',
-                        opacity: isMobileMenuOpen ? 1 : 0,
-                        transform: isMobileMenuOpen ? 'translateY(0)' : 'translateY(-8px)',
-                        transition: 'opacity 0.3s ease, transform 0.3s ease',
-                      }}
-                    >
+              className={`bg-white border-t border-gray-100 px-6 flex flex-col items-center space-y-4 overflow-hidden transition-all duration-300 ease-out ${
+              isMobileMenuOpen ? 'max-h-[70vh] py-5 opacity-100' : 'max-h-0 py-0 opacity-0 pointer-events-none'}`
+              }>
+              
+                  {navItems.map(({ label, id }, i) =>
+              <button
+                key={id}
+                onClick={() => scrollToSection(id)}
+                className="w-full text-center px-4 py-3 text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-xl font-medium text-[15px]"
+                style={{
+                  transitionDelay: isMobileMenuOpen ? `${i * 50}ms` : '0ms',
+                  opacity: isMobileMenuOpen ? 1 : 0,
+                  transform: isMobileMenuOpen ? 'translateY(0)' : 'translateY(-8px)',
+                  transition: 'opacity 0.3s ease, transform 0.3s ease'
+                }}>
+                
                       {label}
                     </button>
-                  ))}
+              )}
 
                   <Link
-                    to="/blog"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="w-full text-center px-4 py-3 text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-xl font-medium text-[15px]"
-                  >
+                to="/blog"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="w-full text-center px-4 py-3 text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-xl font-medium text-[15px]">
+                
                     Blog
                   </Link>
 
                   <LanguageSelector />
 
                   <Button
-                    onClick={openWhatsApp}
-                    className="w-full bg-blue-600 hover:bg-blue-700 text-sm font-semibold py-3 rounded-xl shadow-lg shadow-blue-600/20"
-                  >
+                onClick={openWhatsApp}
+                className="w-full bg-blue-600 hover:bg-blue-700 text-sm font-semibold py-3 rounded-xl shadow-lg shadow-blue-600/20">
+                
                     {t('nav.cta')}
                   </Button>
               </div>
@@ -259,7 +259,7 @@ const Index = () => {
           {/* Mobile spacer */}
           <div style={{ height: mobileSpacerHeight }} />
         </>
-      )}
+      }
 
       {/* Desktop spacer for fixed header */}
       {isDesktop && <div className="h-16" />}
@@ -294,11 +294,11 @@ const Index = () => {
                 </div>
                 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                  <Button 
-                    onClick={openWhatsApp} 
-                    size="lg" 
-                    className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-6 rounded-xl group w-full sm:w-auto font-semibold tracking-wide text-base shadow-xl shadow-blue-600/20 hover:shadow-blue-600/30 transition-all duration-300"
-                  >
+                  <Button
+                    onClick={openWhatsApp}
+                    size="lg"
+                    className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-6 rounded-xl group w-full sm:w-auto font-semibold tracking-wide text-base shadow-xl shadow-blue-600/20 hover:shadow-blue-600/30 transition-all duration-300">
+                    
                     {t('hero.cta')}
                     <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                   </Button>
@@ -453,22 +453,22 @@ const Index = () => {
                     <div className="text-white text-4xl sm:text-5xl font-semibold tracking-[-0.03em] mb-8">
                       {t('services.featured.price')}
                     </div>
-                    <Button 
-                      onClick={openWhatsApp} 
-                      size="lg" 
-                      className="bg-white text-blue-700 hover:bg-gray-50 font-semibold px-8 py-5 rounded-xl shadow-lg w-full sm:w-auto text-base"
-                    >
+                    <Button
+                      onClick={openWhatsApp}
+                      size="lg"
+                      className="bg-white text-blue-700 hover:bg-gray-50 font-semibold px-8 py-5 rounded-xl shadow-lg w-full sm:w-auto text-base">
+                      
                       {t('services.featured.cta')}
                       <ArrowRight className="ml-2 w-5 h-5" />
                     </Button>
                   </div>
                   <div className="space-y-4">
-                    {featuredItems.map((item) => (
-                      <div key={item} className="flex items-center space-x-3 text-white/90">
+                    {featuredItems.map((item) =>
+                    <div key={item} className="flex items-center space-x-3 text-white/90">
                         <CheckCircle className="w-5 h-5 text-green-300 flex-shrink-0" />
                         <span className="text-base font-medium">{item}</span>
                       </div>
-                    ))}
+                    )}
                   </div>
                 </div>
               </div>
@@ -482,8 +482,8 @@ const Index = () => {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-              {serviceCards.map(({ icon: Icon, title, desc, bgClass, iconClass, hoverBg }) => (
-                <Card key={title} className="group border-0 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1 rounded-2xl bg-white">
+              {serviceCards.map(({ icon: Icon, title, desc, bgClass, iconClass, hoverBg }) =>
+              <Card key={title} className="group border-0 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1 rounded-2xl bg-white">
                   <CardContent className="p-8 sm:p-10">
                     <div className={`${bgClass} w-14 h-14 rounded-2xl flex items-center justify-center mb-6 ${hoverBg} transition-colors duration-300`}>
                       <Icon className={`w-6 h-6 ${iconClass} group-hover:text-white transition-colors duration-300`} />
@@ -492,7 +492,7 @@ const Index = () => {
                     <p className="text-gray-500 text-[14px] leading-[1.7]">{desc}</p>
                   </CardContent>
                 </Card>
-              ))}
+              )}
             </div>
           </div>
         </section>
@@ -512,12 +512,12 @@ const Index = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
                 {[
-                  { icon: Clock, value: '24h', label: 'Entrega garantida', desc: 'Não entregou, não paga' },
-                  { icon: Target, value: '200+', label: 'Páginas entregues', desc: 'Com arquitetura validada' },
-                  { icon: Users, value: '15 min', label: 'Onboarding rápido', desc: 'Sem reuniões intermináveis' },
-                  { icon: Award, value: '100%', label: 'Foco em conversão', desc: 'WhatsApp ativo desde o 1º lead' },
-                ].map(({ icon: ItemIcon, value, label, desc }) => (
-                  <Card key={label} className="border-0 shadow-sm hover:shadow-xl transition-all duration-500 bg-white rounded-2xl text-center">
+                { icon: Clock, value: '24h', label: 'Entrega garantida', desc: 'Não entregou, não paga' },
+                { icon: Target, value: '200+', label: 'Páginas entregues', desc: 'Com arquitetura validada' },
+                { icon: Users, value: '15 min', label: 'Onboarding rápido', desc: 'Sem reuniões intermináveis' },
+                { icon: Award, value: '100%', label: 'Foco em conversão', desc: 'WhatsApp ativo desde o 1º lead' }].
+                map(({ icon: ItemIcon, value, label, desc }) =>
+                <Card key={label} className="border-0 shadow-sm hover:shadow-xl transition-all duration-500 bg-white rounded-2xl text-center">
                     <CardContent className="p-8">
                       <div className="bg-blue-50 w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5">
                         <ItemIcon className="w-7 h-7 text-blue-600" />
@@ -527,7 +527,7 @@ const Index = () => {
                       <div className="text-xs text-gray-400 mt-1">{desc}</div>
                     </CardContent>
                   </Card>
-                ))}
+                )}
               </div>
             </div>
           </section>
@@ -547,8 +547,8 @@ const Index = () => {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
-                {testimonials.map(({ initials, name, role, text, bgClass, textClass }) => (
-                  <Card key={name} className="border-0 shadow-sm hover:shadow-xl transition-all duration-500 bg-white rounded-2xl">
+                {testimonials.map(({ initials, name, role, text, bgClass, textClass }) =>
+                <Card key={name} className="border-0 shadow-sm hover:shadow-xl transition-all duration-500 bg-white rounded-2xl">
                     <CardContent className="p-8">
                       <div className="flex items-center mb-5">
                         {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 text-yellow-400 fill-current" />)}
@@ -567,7 +567,7 @@ const Index = () => {
                       </div>
                     </CardContent>
                   </Card>
-                ))}
+                )}
               </div>
             </div>
           </section>
@@ -587,14 +587,14 @@ const Index = () => {
               </div>
 
               <div className="max-w-3xl mx-auto space-y-5">
-                {faqItems.map(({ q, a }) => (
-                  <Card key={q} className="border-0 shadow-sm hover:shadow-md transition-all duration-300 rounded-2xl">
+                {faqItems.map(({ q, a }) =>
+                <Card key={q} className="border-0 shadow-sm hover:shadow-md transition-all duration-300 rounded-2xl">
                     <CardContent className="p-8 sm:p-10">
                       <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-4 tracking-[-0.01em]">{q}</h3>
                       <p className="text-[15px] text-gray-500 leading-[1.8]">{a}</p>
                     </CardContent>
                   </Card>
-                ))}
+                )}
               </div>
             </div>
           </section>
@@ -613,16 +613,16 @@ const Index = () => {
                   {t('footer.desc')}
                 </p>
                 <div className="flex justify-center sm:justify-start space-x-3 mb-10">
-                  {['🇧🇷', '🇵🇹', '🇪🇸', '🇺🇸'].map((flag) => (
-                    <div key={flag} className="bg-gray-800/80 p-2.5 rounded-xl"><span className="text-xl">{flag}</span></div>
-                  ))}
+                  {['🇧🇷', '🇵🇹', '🇪🇸', '🇺🇸'].map((flag) =>
+                  <div key={flag} className="bg-gray-800/80 p-2.5 rounded-xl"><span className="text-xl">{flag}</span></div>
+                  )}
                 </div>
                 
                 <div className="flex justify-center sm:justify-start">
-                  <a href="https://www.instagram.com/iacmarketingdigital" target="_blank" rel="noopener noreferrer" className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-5 py-3 rounded-xl flex items-center space-x-2.5 transition-all duration-300 hover:shadow-lg text-sm font-medium">
-                    <Instagram className="w-5 h-5 flex-shrink-0" />
-                    <span>@iacmarketingdigital</span>
-                  </a>
+                  
+
+
+                  
                 </div>
               </div>
               
@@ -662,8 +662,8 @@ const Index = () => {
         </footer>
 
       </div>{/* end main content wrapper */}
-    </div>
-  );
+    </div>);
+
 };
 
 export default Index;
