@@ -2171,6 +2171,9 @@ Fale com a nossa equipa e descubra como podemos ajudar o seu negócio a crescer 
     date: '20 Mar 2026',
     metaDescription: 'Descubra as diferenças entre tráfego orgânico e pago, vantagens, desvantagens e quando usar cada estratégia para crescer online.',
     imagePrompt: 'Infográfico comparativo com dois caminhos: um mostra crescimento gradual (SEO/orgânico em verde), outro mostra picos rápidos (Google Ads/pago em azul), com ícones de moeda, relógio e gráfico de tendência',
+    author: 'Isabelle Cardoso',
+    authorBio: 'Especialista em Marketing Digital com mais de 8 anos de experiência. Fundadora da IAC Marketing Digital.',
+    lastUpdated: 'Março 2026',
     content: `
 # Tráfego Orgânico vs Tráfego Pago: Qual a Diferença e Quando Usar Cada Um
 
