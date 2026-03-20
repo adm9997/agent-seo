@@ -2,33 +2,39 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://iacmarketing.digital/</loc>
-    <lastmod>2026-03-15</lastmod>
+    <lastmod>2026-03-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://iacmarketing.digital/servicos</loc>
-    <lastmod>2026-03-15</lastmod>
+    <lastmod>2026-03-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://iacmarketing.digital/sobre</loc>
-    <lastmod>2026-03-15</lastmod>
+    <lastmod>2026-03-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://iacmarketing.digital/contato</loc>
-    <lastmod>2026-03-15</lastmod>
+    <lastmod>2026-03-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://iacmarketing.digital/blog</loc>
-    <lastmod>2026-03-15</lastmod>
+    <lastmod>2026-03-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://iacmarketing.digital/quiz</loc>
+    <lastmod>2026-03-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://iacmarketing.digital/blog/seo-para-iniciantes</loc>
@@ -91,6 +97,30 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://iacmarketing.digital/blog/trafego-pago-vs-trafego-organico-qual-melhor-para-seu-negocio</loc>
+    <lastmod>2026-03-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://iacmarketing.digital/blog/meta-ads-2026-o-que-mudou-e-como-anunciar-com-menor-custo-por-lead</loc>
+    <lastmod>2026-03-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://iacmarketing.digital/blog/semrush-vs-ubersuggest-vs-ahrefs-qual-ferramenta-seo-vale-a-pena</loc>
+    <lastmod>2026-03-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://iacmarketing.digital/blog/trafego-organico-vs-trafego-pago-diferencas-quando-usar</loc>
+    <lastmod>2026-03-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://iacmarketing.digital/politica-de-privacidade</loc>
     <lastmod>2025-01-01</lastmod>
     <changefreq>yearly</changefreq>
@@ -102,87 +132,4 @@
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
-  <url>
-    <loc>https://iacmarketing.digital/quiz</loc>
-    <lastmod>2026-03-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://iacmarketing.digital/blog/trafego-pago-vs-trafego-organico-qual-melhor-para-seu-negocio</loc>
-    <lastmod>2026-03-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://iacmarketing.digital/blog/trafego-pago-vs-trafego-organico-qual-melhor-para-seu-negocio</loc>
-    <lastmod>2026-03-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://iacmarketing.digital/blog/meta-ads-2026-o-que-mudou-e-como-anunciar-com-menor-custo-por-lead</loc>
-    <lastmod>2026-03-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://iacmarketing.digital/blog/semrush-vs-ubersuggest-vs-ahrefs-qual-ferramenta-seo-vale-a-pena</loc>
-    <lastmod>2026-03-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://iacmarketing.digital/blog/trafego-organico-vs-trafego-pago</loc>
-    <lastmod>2026-03-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://iacmarketing.digital/blog/trafego-organico-vs-trafego-pago</loc>
-    <lastmod>2026-03-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://iacmarketing.digital/blog/trafego-organico-vs-trafego-pago</loc>
-    <lastmod>2026-03-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://iacmarketing.digital/blog/trafego-organico-vs-trafego-pago-diferencas-quando-usar</loc>
-    <lastmod>2026-03-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://iacmarketing.digital/blog/trafego-organico-vs-trafego-pago</loc>
-    <lastmod>2026-03-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://iacmarketing.digital/blog/trafego-organico-vs-trafego-pago</loc>
-    <lastmod>2026-03-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://iacmarketing.digital/blog/trafego-organico-vs-trafego-pago-diferencas-quando-usar</loc>
-    <lastmod>2026-03-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
 </urlset>

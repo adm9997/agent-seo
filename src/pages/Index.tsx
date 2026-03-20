@@ -114,20 +114,23 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-white overflow-x-hidden">
       <Helmet>
-        <title>IAC Marketing Digital | Sites Profissionais de Alta Conversão</title>
-        <meta name="description" content="Sites profissionais e landing pages de alta conversão entregues em tempo recorde. Transforme visitantes em clientes com a IAC Marketing." />
+        <title>Página de Vendas com WhatsApp em 24 Horas | IAC Marketing Digital</title>
+        <meta name="description" content="Crie sua página de vendas profissional com integração WhatsApp em até 24 horas. Protocolo PCS-24: onboarding em 15 min, arquitetura validada e entrega garantida ou não paga. Mais de 200 páginas entregues." />
         <link rel="canonical" href="https://iacmarketing.digital/" />
-        <meta property="og:title" content="IAC Marketing Digital | Sites Profissionais em 24h" />
-        <meta property="og:description" content="Sites profissionais e landing pages de alta conversão. SEO, Google Ads e marketing digital para empresas no Brasil e exterior. Entrega em até 24 horas." />
+        <meta name="keywords" content="página de vendas com whatsapp, landing page whatsapp 24 horas, criação de site em 24 horas, página de vendas rápida, site profissional em 1 dia, landing page integração whatsapp" />
+        <meta property="og:title" content="Página de Vendas com WhatsApp em 24 Horas | IAC Marketing" />
+        <meta property="og:description" content="Protocolo PCS-24: página de vendas + WhatsApp ativa em 24 horas ou não paga. Onboarding em 15 min, arquitetura validada, entrega garantida." />
         <meta property="og:url" content="https://iacmarketing.digital/" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="IAC Marketing Digital | Sites Profissionais em 24h" />
-        <meta name="twitter:description" content="Sites profissionais que geram resultados reais. Design moderno, carregamento rápido e entrega em até 24 horas." />
+        <meta name="twitter:title" content="Página de Vendas com WhatsApp em 24 Horas | IAC Marketing" />
+        <meta name="twitter:description" content="Protocolo PCS-24: página de vendas + WhatsApp ativa em 24 horas ou não paga. Mais de 200 páginas entregues em 5 países." />
         <meta name="twitter:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
         <meta name="robots" content="index, follow" />
-        <meta name="author" content="IAC Marketing" />
+        <meta name="author" content="IAC Marketing — Isabelle Almeida Cardoso" />
       </Helmet>
       
       
