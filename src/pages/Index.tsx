@@ -498,7 +498,7 @@ const Index = () => {
         </section>
 
         {/* Por que escolher Section */}
-        <LazySection rootMargin="50px" id="sobre">
+        <section id="sobre">
           <section className="py-16 sm:py-20 md:py-24 lg:py-28 px-5 sm:px-6 lg:px-10 bg-gradient-to-br from-blue-50/60 to-white">
             <div className="max-w-[1280px] mx-auto">
               <div className="text-center mb-14 sm:mb-20 max-w-3xl mx-auto">
