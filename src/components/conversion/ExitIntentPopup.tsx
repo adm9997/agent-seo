@@ -4,6 +4,13 @@ import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useFormSubmissionContext } from '@/contexts/FormSubmissionContext';
 
+const EXIT_COPY: Record<string, { title: string; body: string; cta: string }> = {
+  pt: { title: 'Antes de sair…', body: 'Quer um site profissional para o seu negócio?', cta: 'Solicitar Meu Orçamento' },
+  es: { title: 'Antes de salir…', body: '¿Quieres un sitio web profesional para tu negocio?', cta: 'Solicitar Mi Presupuesto' },
+  fr: { title: 'Avant de partir…', body: 'Vous souhaitez un site web professionnel pour votre entreprise ?', cta: 'Demander Mon Devis' },
+  en: { title: 'Before you leave…', body: 'Want a professional website for your business?', cta: 'Get My Website Quote' },
+};
+
 interface ExitIntentPopupProps {
   onShow: () => void;
   canShow: boolean;
@@ -47,7 +54,7 @@ const ExitIntentPopup = ({ onShow, canShow }: ExitIntentPopupProps) => {
 
   if (!visible) return null;
 
-  const isPt = locale === 'pt' || locale === 'es';
+  const copy = EXIT_COPY[locale] || EXIT_COPY.en;
 
   return (
     <div className="fixed inset-0 bg-black/50 z-[70] flex items-end sm:items-center justify-center p-0 sm:p-4">
@@ -55,20 +62,18 @@ const ExitIntentPopup = ({ onShow, canShow }: ExitIntentPopupProps) => {
         <button onClick={handleClose} className="absolute top-3 right-3 text-gray-400 hover:text-gray-600 p-1">
           <X className="w-5 h-5" />
         </button>
-        
+
         <div className="text-center">
           <div className="text-4xl mb-4">👋</div>
           <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3">
-            {isPt ? 'Antes de sair…' : 'Before you leave…'}
+            {copy.title}
           </h3>
           <p className="text-gray-500 text-sm sm:text-base mb-6 leading-relaxed">
-            {isPt
-              ? 'Quer um site profissional para o seu negócio?'
-              : 'Want a professional website for your business?'}
+            {copy.body}
           </p>
-          
+
           <Button onClick={handleCta} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl">
-            {isPt ? 'Solicitar Meu Orçamento' : 'Get My Website Quote'}
+            {copy.cta}
           </Button>
         </div>
       </div>

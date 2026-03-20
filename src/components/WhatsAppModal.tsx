@@ -28,19 +28,19 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
     details: '',
   });
 
-  const siteTypes = [
-    t('form.siteType.institutional'),
-    t('form.siteType.landing'),
-    t('form.siteType.ecommerce'),
-    t('form.siteType.blog'),
+  const siteTypes: { key: string; label: string }[] = [
+    { key: 'institutional', label: t('form.siteType.institutional') },
+    { key: 'landing', label: t('form.siteType.landing') },
+    { key: 'ecommerce', label: t('form.siteType.ecommerce') },
+    { key: 'blog', label: t('form.siteType.blog') },
   ];
 
-  const extraServices = [
-    t('form.extra.traffic'),
-    t('form.extra.seo'),
-    t('form.extra.whatsapp'),
-    t('form.extra.media'),
-    t('form.extra.content'),
+  const extraServices: { key: string; label: string }[] = [
+    { key: 'traffic', label: t('form.extra.traffic') },
+    { key: 'seo', label: t('form.extra.seo') },
+    { key: 'whatsapp', label: t('form.extra.whatsapp') },
+    { key: 'media', label: t('form.extra.media') },
+    { key: 'content', label: t('form.extra.content') },
   ];
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -66,8 +66,10 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
       ``,
       `${t('form.whatsapp.wantQuote')}`,
     ];
-    if (formData.siteType) parts.push(`🌐 ${t('form.siteTypePlaceholder')}: ${formData.siteType}`);
-    if (formData.extraService) parts.push(`📌 ${t('form.extraPlaceholder')}: ${formData.extraService}`);
+    const siteTypeLabel = siteTypes.find(s => s.key === formData.siteType)?.label || formData.siteType;
+    const extraServiceLabel = extraServices.find(s => s.key === formData.extraService)?.label || formData.extraService;
+    if (formData.siteType) parts.push(`🌐 ${t('form.siteTypePlaceholder')}: ${siteTypeLabel}`);
+    if (formData.extraService) parts.push(`📌 ${t('form.extraPlaceholder')}: ${extraServiceLabel}`);
     if (formData.details) parts.push(`💬 ${formData.details}`);
     parts.push(
       ``,
@@ -152,8 +154,8 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
                 <SelectValue placeholder={t('form.siteTypePlaceholder')} />
               </SelectTrigger>
               <SelectContent>
-                {siteTypes.map(type => (
-                  <SelectItem key={type} value={type}>{type}</SelectItem>
+                {siteTypes.map(({ key, label }) => (
+                  <SelectItem key={key} value={key}>{label}</SelectItem>
                 ))}
               </SelectContent>
             </Select>
@@ -165,8 +167,8 @@ const WhatsAppModal = ({ isOpen, onClose, onSubmit }: WhatsAppModalProps) => {
                 <SelectValue placeholder={t('form.extraPlaceholder')} />
               </SelectTrigger>
               <SelectContent>
-                {extraServices.map(s => (
-                  <SelectItem key={s} value={s}>{s}</SelectItem>
+                {extraServices.map(({ key, label }) => (
+                  <SelectItem key={key} value={key}>{label}</SelectItem>
                 ))}
               </SelectContent>
             </Select>
