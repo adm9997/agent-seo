@@ -1983,6 +1983,9 @@ A empresa que implementa ambos com inteligência consegue:
     date: '20 Mar 2026',
     metaDescription: 'Descubra as diferenças entre tráfego orgânico e pago, vantagens, desvantagens e qual estratégia usar para o seu negócio crescer.',
     imagePrompt: 'Gráfico comparativo lado a lado mostrando tráfego orgânico (seta crescente verde em longo prazo) vs tráfego pago (seta azul rápida mas com custo). Fundo profissional com tons de azul e verde.',
+    author: 'Isabelle Cardoso',
+    authorBio: 'Especialista em Marketing Digital com mais de 8 anos de experiência. Fundadora da IAC Marketing Digital.',
+    lastUpdated: 'Março 2026',
     content: `
 # Tráfego Orgânico vs Tráfego Pago: Qual a Diferença e Quando Usar Cada Um
 
