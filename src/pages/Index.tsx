@@ -126,7 +126,7 @@ const Index = () => {
             <div className="space-y-4">
               <button onClick={() => scrollTo('problema')} className="block w-full text-left text-white/70 py-2">O Problema</button>
               <button onClick={() => scrollTo('mecanismo')} className="block w-full text-left text-white/70 py-2">PCS-24</button>
-              <button onClick={() => scrollTo('oferta')} className="block w-full text-left text-white/70 py-2">Oferta</button>
+              
               <Link to="/blog" onClick={() => setIsMobileMenuOpen(false)} className="block text-white/70 py-2">Blog</Link>
               <button
                 onClick={() => scrollTo('oferta')}
