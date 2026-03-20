@@ -2655,7 +2655,7 @@ Com o **Protocolo PCS-24**, sua página de vendas com WhatsApp fica no ar em at�
 ---
 
 Quer sua [página de vendas com WhatsApp em 24 horas](/)? Protocolo PCS-24: garantia real ou não paga.
-    \`,
+    `,
   },
   {
     id: 24,
