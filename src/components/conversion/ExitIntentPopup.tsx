@@ -50,24 +50,24 @@ const ExitIntentPopup = ({ onShow, canShow }: ExitIntentPopupProps) => {
   const isPt = locale === 'pt' || locale === 'es';
 
   return (
-    <div className="fixed inset-0 bg-black/60 z-[70] flex items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm">
-      <div className="bg-[#141412] border border-white/10 rounded-t-2xl sm:rounded-2xl shadow-2xl max-w-md w-full p-5 sm:p-8 relative animate-scale-in max-h-[75vh] overflow-y-auto">
-        <button onClick={handleClose} className="absolute top-3 right-3 text-white/40 hover:text-white/70 p-1">
+    <div className="fixed inset-0 bg-black/50 z-[70] flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div className="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl max-w-md w-full p-5 sm:p-8 relative animate-scale-in max-h-[75vh] overflow-y-auto">
+        <button onClick={handleClose} className="absolute top-3 right-3 text-gray-400 hover:text-gray-600 p-1">
           <X className="w-5 h-5" />
         </button>
         
         <div className="text-center">
           <div className="text-4xl mb-4">👋</div>
-          <h3 className="text-xl sm:text-2xl font-bold text-white mb-3">
+          <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3">
             {isPt ? 'Antes de sair…' : 'Before you leave…'}
           </h3>
-          <p className="text-white/50 text-sm sm:text-base mb-6 leading-relaxed">
+          <p className="text-gray-500 text-sm sm:text-base mb-6 leading-relaxed">
             {isPt
               ? 'Quer um site profissional para o seu negócio?'
               : 'Want a professional website for your business?'}
           </p>
           
-          <Button onClick={handleCta} className="w-full font-semibold py-3 rounded-xl text-black hover:brightness-110" style={{ backgroundColor: '#c8f03c' }}>
+          <Button onClick={handleCta} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl">
             {isPt ? 'Solicitar Meu Orçamento' : 'Get My Website Quote'}
           </Button>
         </div>

@@ -11,16 +11,8 @@
   max-width: 100%; /* Previne overflow horizontal */
 }
 
-html {
-  overflow-x: hidden;
-  width: 100%;
-  max-width: 100vw;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-}
-
-body {
-  overflow-x: hidden;
+html, body {
+  overflow-x: hidden; /* evita scroll lateral indesejado */
   width: 100%;
   max-width: 100vw;
 }
@@ -29,13 +21,6 @@ img, video, iframe, canvas, svg {
   max-width: 100%;
   height: auto;
   display: block;
-}
-
-.nav-logo {
-  height: 36px !important;
-  width: 36px !important;
-  max-width: none !important;
-  object-fit: contain;
 }
 
 .container, [class*="container"] {

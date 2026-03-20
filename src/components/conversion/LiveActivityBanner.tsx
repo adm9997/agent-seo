@@ -22,7 +22,7 @@ const LiveActivityBanner = () => {
 
   return (
     <div className="fixed bottom-20 sm:bottom-6 right-16 sm:right-20 z-[54] max-w-[260px] sm:max-w-[300px] animate-fade-in">
-      <div className="text-[11px] sm:text-xs font-medium px-3 sm:px-4 py-2 sm:py-2.5 rounded-full shadow-lg border border-white/10" style={{ backgroundColor: '#141412', color: '#c8f03c' }}>
+      <div className="bg-blue-600 text-white text-[11px] sm:text-xs font-medium px-3 sm:px-4 py-2 sm:py-2.5 rounded-full shadow-lg">
         {text}
       </div>
     </div>
