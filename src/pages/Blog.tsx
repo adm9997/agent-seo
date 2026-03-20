@@ -5,6 +5,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Clock, ArrowRight } from 'lucide-react';
 import { blogArticles, blogCategories } from '@/data/blogArticles';
+import { blogCoverImages } from '@/data/blogCoverImages';
 
 const ARTICLES_PER_PAGE = 6;
 
