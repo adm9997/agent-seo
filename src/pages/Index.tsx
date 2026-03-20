@@ -531,7 +531,7 @@ const Index = () => {
               </div>
             </div>
           </section>
-        </LazySection>
+        </section>
 
         {/* Testimonials */}
         <LazySection rootMargin="50px">
