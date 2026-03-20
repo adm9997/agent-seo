@@ -2655,7 +2655,7 @@ Com o **Protocolo PCS-24**, sua página de vendas com WhatsApp fica no ar em at�
 ---
 
 Quer sua [página de vendas com WhatsApp em 24 horas](/)? Protocolo PCS-24: garantia real ou não paga.
-    \`,
+    `,
   },
   {
     id: 24,
@@ -2695,7 +2695,7 @@ Com o **Protocolo PCS-24**: onboarding de 15 minutos, entrega em até 24 horas, 
 ---
 
 [Landing page com WhatsApp em 24 horas](/). Mais de 200 negócios já recebem leads qualificados todos os dias.
-    \`,
+    `,
   },
   {
     id: 25,
@@ -2748,7 +2748,7 @@ O **Protocolo PCS-24** faz isso em até 24 horas.
 ---
 
 [Página de vendas com WhatsApp reconstruída em 24 horas](/). Garantia: entregou ou não cobra.
-    \`,
+    `,
   },
   {
     id: 26,
@@ -2793,7 +2793,7 @@ Uma página de R$ 397 convertendo em 24 horas tem ROI infinitamente superior a u
 ---
 
 [Página de vendas com WhatsApp em 24 horas](/) — valor a partir de R$ 397 com garantia real.
-    \`,
+    `,
   },
 ];
 
