@@ -4,7 +4,7 @@ import { Link, useParams, Navigate } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Clock, ArrowLeft, ArrowRight, Home, User, Shield } from 'lucide-react';
-import { blogArticles } from '@/data/blogArticles';
+import { blogArticles, blogImageMap } from '@/data/blogArticles';
 
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
