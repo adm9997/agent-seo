@@ -77,9 +77,20 @@ const Blog = () => {
               {paginated.map(article => (
                 <Link key={article.id} to={`/blog/${article.slug}`}>
                   <Card className="border-0 shadow-sm hover:shadow-lg transition-all duration-300 h-full group">
-                    <div className="h-48 bg-gradient-to-br from-blue-100 to-blue-200 rounded-t-lg flex items-center justify-center">
-                      <span className="text-4xl opacity-50">📝</span>
-                    </div>
+                    {blogImageMap[article.slug] ? (
+                      <div className="h-48 rounded-t-lg overflow-hidden">
+                        <img 
+                          src={blogImageMap[article.slug]} 
+                          alt={article.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          loading="lazy"
+                        />
+                      </div>
+                    ) : (
+                      <div className="h-48 bg-gradient-to-br from-blue-100 to-blue-200 rounded-t-lg flex items-center justify-center">
+                        <span className="text-4xl opacity-50">📝</span>
+                      </div>
+                    )}
                     <CardContent className="p-6">
                       <div className="flex items-center gap-2 mb-3">
                         <Badge variant="secondary" className="text-xs">{article.category}</Badge>

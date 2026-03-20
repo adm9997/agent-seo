@@ -11,7 +11,32 @@ export interface BlogArticle {
   author?: string;
   authorBio?: string;
   lastUpdated?: string;
+  image?: string;
 }
+
+// Image mapping by slug
+export const blogImageMap: Record<string, string> = {
+  'seo-para-iniciantes': '/src/assets/blog/seo-para-iniciantes.jpg',
+  'como-um-site-profissional-gera-clientes': '/src/assets/blog/como-um-site-profissional-gera-clientes.jpg',
+  'site-vs-landing-page-qual-converte-mais': '/src/assets/blog/site-vs-landing-page.jpg',
+  'como-negocios-locais-geram-leads-online': '/src/assets/blog/negocios-locais-leads.jpg',
+  'como-o-google-rankeia-sites-para-pequenas-empresas': '/src/assets/blog/google-rankeia-sites.jpg',
+  'identidade-visual-como-construir-marca': '/src/assets/blog/identidade-visual.jpg',
+  'email-marketing-estrategias-2025': '/src/assets/blog/email-marketing.jpg',
+  'google-analytics-4-guia-completo': '/src/assets/blog/google-analytics.jpg',
+  'cro-aumentar-taxa-conversao': '/src/assets/blog/cro-conversao.jpg',
+  'marketing-de-conteudo-para-pequenas-empresas': '/src/assets/blog/marketing-conteudo.jpg',
+  'trafego-pago-vs-trafego-organico-qual-melhor-para-seu-negocio': '/src/assets/blog/trafego-organico-vs-pago.jpg',
+  'trafego-organico-vs-trafego-pago': '/src/assets/blog/trafego-organico-vs-pago.jpg',
+  'trafego-organico-vs-trafego-pago-diferencas-quando-usar': '/src/assets/blog/trafego-organico-vs-pago.jpg',
+  'trafico-organico-vs-trafico-pago-diferenca-quando-usar': '/src/assets/blog/trafego-organico-vs-pago.jpg',
+  'meta-ads-2026-o-que-mudou-e-como-anunciar-com-menor-custo-por-lead': '/src/assets/blog/meta-ads.jpg',
+  'semrush-vs-ubersuggest-vs-ahrefs-qual-ferramenta-seo-vale-a-pena': '/src/assets/blog/ferramentas-seo.jpg',
+  'como-criar-pagina-de-vendas-com-whatsapp': '/src/assets/blog/pagina-vendas-whatsapp.jpg',
+  'landing-page-para-negocio-proprio-o-que-precisa': '/src/assets/blog/landing-page-negocio.jpg',
+  'por-que-sua-pagina-de-vendas-nao-converte': '/src/assets/blog/pagina-nao-converte.jpg',
+  'quanto-custa-pagina-de-vendas-profissional': '/src/assets/blog/quanto-custa-pagina.jpg',
+};
 
 export const blogArticles: BlogArticle[] = [
   {
