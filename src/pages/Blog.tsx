@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Clock, ArrowRight } from 'lucide-react';
-import { blogArticles, blogCategories } from '@/data/blogArticles';
+import { blogArticles, blogCategories, blogImageMap } from '@/data/blogArticles';
 
 const ARTICLES_PER_PAGE = 6;
 
