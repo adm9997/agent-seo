@@ -105,10 +105,10 @@ const Index = () => {
   [t]);
 
   const navItems = useMemo(() => [
-  { label: t('nav.services'), id: 'services' },
-  { label: t('nav.differentials'), id: 'diferencial' },
-  { label: t('nav.about'), id: 'sobre' },
-  { label: t('nav.contact'), id: 'contato' }],
+  { label: t('nav.services'), id: 'services', href: null },
+  { label: t('nav.differentials'), id: 'diferencial', href: null },
+  { label: t('nav.about'), id: 'sobre', href: '/sobre' },
+  { label: t('nav.contact'), id: 'contato', href: null }],
   [t]);
 
   return (
@@ -149,15 +149,23 @@ const Index = () => {
 
               {/* Nav Links */}
               <nav className="flex items-center space-x-8">
-                {navItems.map(({ label, id }) =>
-              <button
-                key={id}
-                onClick={() => scrollToSection(id)}
-                className="text-gray-500 hover:text-gray-900 transition-colors text-[14px] font-medium">
-                
-                    {label}
-                  </button>
-              )}
+                {navItems.map(({ label, id, href }) =>
+              href ? (
+                <Link
+                  key={id}
+                  to={href}
+                  className="text-gray-500 hover:text-gray-900 transition-colors text-[14px] font-medium">
+                  {label}
+                </Link>
+              ) : (
+                <button
+                  key={id}
+                  onClick={() => scrollToSection(id)}
+                  className="text-gray-500 hover:text-gray-900 transition-colors text-[14px] font-medium">
+                  {label}
+                </button>
+              )
+            )}
                 <Link to="/blog" className="text-gray-500 hover:text-gray-900 transition-colors text-[14px] font-medium">Blog</Link>
               </nav>
 
@@ -220,21 +228,37 @@ const Index = () => {
               isMobileMenuOpen ? 'max-h-[70vh] py-5 opacity-100' : 'max-h-0 py-0 opacity-0 pointer-events-none'}`
               }>
               
-                  {navItems.map(({ label, id }, i) =>
-              <button
-                key={id}
-                onClick={() => scrollToSection(id)}
-                className="w-full text-center px-4 py-3 text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-xl font-medium text-[15px]"
-                style={{
-                  transitionDelay: isMobileMenuOpen ? `${i * 50}ms` : '0ms',
-                  opacity: isMobileMenuOpen ? 1 : 0,
-                  transform: isMobileMenuOpen ? 'translateY(0)' : 'translateY(-8px)',
-                  transition: 'opacity 0.3s ease, transform 0.3s ease'
-                }}>
-                
-                      {label}
-                    </button>
-              )}
+                  {navItems.map(({ label, id, href }, i) =>
+              href ? (
+                <Link
+                  key={id}
+                  to={href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="w-full text-center px-4 py-3 text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-xl font-medium text-[15px]"
+                  style={{
+                    transitionDelay: isMobileMenuOpen ? `${i * 50}ms` : '0ms',
+                    opacity: isMobileMenuOpen ? 1 : 0,
+                    transform: isMobileMenuOpen ? 'translateY(0)' : 'translateY(-8px)',
+                    transition: 'opacity 0.3s ease, transform 0.3s ease',
+                    display: 'block',
+                  }}>
+                  {label}
+                </Link>
+              ) : (
+                <button
+                  key={id}
+                  onClick={() => scrollToSection(id)}
+                  className="w-full text-center px-4 py-3 text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-xl font-medium text-[15px]"
+                  style={{
+                    transitionDelay: isMobileMenuOpen ? `${i * 50}ms` : '0ms',
+                    opacity: isMobileMenuOpen ? 1 : 0,
+                    transform: isMobileMenuOpen ? 'translateY(0)' : 'translateY(-8px)',
+                    transition: 'opacity 0.3s ease, transform 0.3s ease'
+                  }}>
+                  {label}
+                </button>
+              )
+            )}
 
                   <Link
                 to="/blog"
