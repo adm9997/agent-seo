@@ -301,7 +301,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     'testimonials.subtitle': 'Real testimonials about our 1-day delivery',
     'testimonials.1.name': 'Maria Clara',
     'testimonials.1.role': 'CEO, E-commerce Brazil',
-    'testimonials.1.text': '"I couldn\'t believe when Isabelle said she\'d deliver my site in 1 day. But they delivered exactly as promised! Professional site and 300% more leads!"',
+    'testimonials.1.text': '"I couldn\'t believe when the IAC team said they\'d deliver my site in 1 day. But they delivered exactly as promised! Professional site and 300% more leads!"',
     'testimonials.2.name': 'João Silva',
     'testimonials.2.role': 'Director, Consulting Portugal',
     'testimonials.2.text': '"Impressive! I hired the service in the morning and by night my site was live. Professional quality in record time!"',
