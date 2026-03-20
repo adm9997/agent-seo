@@ -2695,7 +2695,7 @@ Com o **Protocolo PCS-24**: onboarding de 15 minutos, entrega em até 24 horas, 
 ---
 
 [Landing page com WhatsApp em 24 horas](/). Mais de 200 negócios já recebem leads qualificados todos os dias.
-    \`,
+    `,
   },
   {
     id: 25,
