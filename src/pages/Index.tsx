@@ -163,7 +163,7 @@ const Index = () => {
 
               {/* Right side */}
               <div className="flex items-center space-x-4 shrink-0">
-                <LanguageSelector />
+                
                 <Button
                 onClick={openWhatsApp}
                 className="bg-blue-600 hover:bg-blue-700 text-sm font-semibold px-5 py-2.5 rounded-xl shadow-lg shadow-blue-600/20">
@@ -511,12 +511,12 @@ const Index = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
                 {[
-                { icon: Clock, value: '24h', label: 'Entrega garantida', desc: 'Não entregou, não paga' },
-                { icon: Target, value: '200+', label: 'Páginas entregues', desc: 'Com arquitetura validada' },
-                { icon: Users, value: '15 min', label: 'Onboarding rápido', desc: 'Sem reuniões intermináveis' },
-                { icon: Award, value: '100%', label: 'Foco em conversão', desc: 'WhatsApp ativo desde o 1º lead' }].
-                map(({ icon: ItemIcon, value, label, desc }) =>
-                <Card key={label} className="border-0 shadow-sm hover:shadow-xl transition-all duration-500 bg-white rounded-2xl text-center">
+              { icon: Clock, value: '24h', label: 'Entrega garantida', desc: 'Não entregou, não paga' },
+              { icon: Target, value: '200+', label: 'Páginas entregues', desc: 'Com arquitetura validada' },
+              { icon: Users, value: '15 min', label: 'Onboarding rápido', desc: 'Sem reuniões intermináveis' },
+              { icon: Award, value: '100%', label: 'Foco em conversão', desc: 'WhatsApp ativo desde o 1º lead' }].
+              map(({ icon: ItemIcon, value, label, desc }) =>
+              <Card key={label} className="border-0 shadow-sm hover:shadow-xl transition-all duration-500 bg-white rounded-2xl text-center">
                     <CardContent className="p-8">
                       <div className="bg-blue-50 w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5">
                         <ItemIcon className="w-7 h-7 text-blue-600" />
@@ -526,7 +526,7 @@ const Index = () => {
                       <div className="text-xs text-gray-400 mt-1">{desc}</div>
                     </CardContent>
                   </Card>
-                )}
+              )}
               </div>
             </div>
           </section>
