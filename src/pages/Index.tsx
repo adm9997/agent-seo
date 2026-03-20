@@ -130,7 +130,7 @@ const Index = () => {
         <meta name="twitter:description" content="Protocolo PCS-24: página de vendas + WhatsApp ativa em 24 horas ou não paga. Mais de 200 páginas entregues em 5 países." />
         <meta name="twitter:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
         <meta name="robots" content="index, follow" />
-        <meta name="author" content="IAC Marketing — Isabelle Almeida Cardoso" />
+        <meta name="author" content="IAC Marketing Digital" />
       </Helmet>
       
       
@@ -619,9 +619,9 @@ const Index = () => {
                 </div>
                 
                 <div className="flex justify-center sm:justify-start">
-                  <a href="https://www.instagram.com/isa.almeidaac?igsh=MWlkNGd4cXEzN3gzbQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-5 py-3 rounded-xl flex items-center space-x-2.5 transition-all duration-300 hover:shadow-lg text-sm font-medium">
+                  <a href="https://www.instagram.com/iacmarketingdigital" target="_blank" rel="noopener noreferrer" className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-5 py-3 rounded-xl flex items-center space-x-2.5 transition-all duration-300 hover:shadow-lg text-sm font-medium">
                     <Instagram className="w-5 h-5 flex-shrink-0" />
-                    <span>@isa.almeidaac</span>
+                    <span>@iacmarketingdigital</span>
                   </a>
                 </div>
               </div>
