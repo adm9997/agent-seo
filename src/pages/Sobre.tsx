@@ -203,7 +203,7 @@ const Sobre = () => {
               15 minutos de onboarding. 24 horas para entrega. WhatsApp ativo desde o primeiro lead.
             </p>
             <Button
-              onClick={handleWhatsAppRedirect}
+              onClick={() => handleWhatsAppRedirect()}
               size="lg"
               className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-10 py-5 rounded-xl shadow-lg shadow-blue-600/20 w-full sm:w-auto"
             >
