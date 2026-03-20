@@ -2748,7 +2748,7 @@ O **Protocolo PCS-24** faz isso em até 24 horas.
 ---
 
 [Página de vendas com WhatsApp reconstruída em 24 horas](/). Garantia: entregou ou não cobra.
-    \`,
+    `,
   },
   {
     id: 26,
