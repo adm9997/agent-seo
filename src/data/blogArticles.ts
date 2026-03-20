@@ -1329,6 +1329,9 @@ Este comparativo é baseado em uso real e diário das três ferramentas pela equ
     date: '18 Mar 2026',
     metaDescription: 'Tráfego orgânico ou pago? Descubra as diferenças, vantagens e quando usar cada estratégia para crescer online em 2026.',
     imagePrompt: 'ilustração moderna mostrando dois caminhos divergentes, um com símbolo de pesquisa orgânica e outro com símbolo de anúncio pago, fundo azul e verde',
+    author: 'Isabelle Cardoso',
+    authorBio: 'Especialista em Marketing Digital com mais de 8 anos de experiência. Fundadora da IAC Marketing Digital.',
+    lastUpdated: 'Março 2026',
     content: `
 # Tráfego Orgânico vs Tráfego Pago: Qual a Diferença e Quando Usar Cada Um
 
