@@ -8,9 +8,9 @@ export interface BlogArticle {
   metaDescription: string;
   imagePrompt: string;
   content: string;
-  author: string;
-  authorBio: string;
-  lastUpdated: string;
+  author?: string;
+  authorBio?: string;
+  lastUpdated?: string;
 }
 
 export const blogArticles: BlogArticle[] = [
