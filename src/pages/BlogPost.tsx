@@ -210,10 +210,15 @@ const BlogPost = () => {
           </div>
         </section>
 
-        {/* Cover image placeholder */}
+        {/* Cover image */}
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-2">
-          <div className="h-64 sm:h-80 bg-gradient-to-br from-blue-100 to-blue-200 rounded-2xl flex items-center justify-center mb-10">
-            <span className="text-6xl opacity-40">📝</span>
+          <div className="h-64 sm:h-80 rounded-2xl overflow-hidden mb-10">
+            <img
+              src={blogCoverImages[article.id]}
+              alt={article.title}
+              className="w-full h-full object-cover"
+              loading="eager"
+            />
           </div>
         </div>
 
