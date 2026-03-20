@@ -5,6 +5,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Clock, ArrowRight } from 'lucide-react';
 import { blogArticles, blogCategories } from '@/data/blogArticles';
+import { blogCoverImages } from '@/data/blogCoverImages';
 
 const ARTICLES_PER_PAGE = 6;
 
@@ -77,8 +78,13 @@ const Blog = () => {
               {paginated.map(article => (
                 <Link key={article.id} to={`/blog/${article.slug}`}>
                   <Card className="border-0 shadow-sm hover:shadow-lg transition-all duration-300 h-full group">
-                    <div className="h-48 bg-gradient-to-br from-blue-100 to-blue-200 rounded-t-lg flex items-center justify-center">
-                      <span className="text-4xl opacity-50">📝</span>
+                    <div className="h-48 rounded-t-lg overflow-hidden">
+                      <img
+                        src={blogCoverImages[article.id]}
+                        alt={article.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
+                      />
                     </div>
                     <CardContent className="p-6">
                       <div className="flex items-center gap-2 mb-3">
