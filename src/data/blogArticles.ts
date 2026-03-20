@@ -48,8 +48,8 @@ export const blogArticles: BlogArticle[] = [
     date: 'Março 2026',
     metaDescription: 'Guia completo de SEO para iniciantes em 2026. Aprenda as técnicas atualizadas para aparecer no Google, incluindo otimização para IA generativa e SGE.',
     imagePrompt: 'pessoa ao notebook com dashboards de analytics',
-    author: 'Isabelle Cardoso',
-    authorBio: 'Especialista em SEO e Marketing Digital com mais de 8 anos de experiência ajudando pequenas e médias empresas a conquistarem visibilidade orgânica no Google. Fundadora da IAC Marketing Digital.',
+    author: 'Equipe IAC Marketing',
+    authorBio: 'Especialista em SEO e Marketing Digital com mais de 8 anos de experiência ajudando pequenas e médias empresas a conquistarem visibilidade orgânica no Google. ',
     lastUpdated: 'Março 2026',
     content: `Se o seu site não aparece no Google, você está perdendo clientes todos os dias — e em 2026, isso inclui também não aparecer nas respostas da IA generativa. O SEO (Search Engine Optimization) é a técnica que muda esse cenário de forma sustentável e gratuita.
 
@@ -170,8 +170,8 @@ Esses passos simples colocam você à frente de 90% dos concorrentes locais que 
     date: 'Março 2026',
     metaDescription: 'Descubra como um site profissional gera clientes em 2026. Elementos de design, UX, velocidade, IA e CTAs que realmente convertem visitantes em vendas.',
     imagePrompt: 'designer criando wireframe em tablet',
-    author: 'Isabelle Cardoso',
-    authorBio: 'Especialista em criação de sites e UX com mais de 8 anos de experiência. Já entregou mais de 200 projetos web para empresas brasileiras. Fundadora da IAC Marketing Digital.',
+    author: 'Equipe IAC Marketing',
+    authorBio: 'Especialista em criação de sites e UX com mais de 8 anos de experiência. Já entregou mais de 200 projetos web para empresas brasileiras. ',
     lastUpdated: 'Março 2026',
     content: `Ter um site bonito é bom. Ter um site que converte visitantes em clientes é essencial. E em 2026, a diferença entre os dois é maior do que nunca — porque os consumidores estão mais exigentes, mais rápidos e com mais opções.
 
@@ -252,8 +252,8 @@ Este artigo foi escrito pela equipe da IAC Marketing Digital, que já entregou m
     date: 'Março 2026',
     metaDescription: 'Site ou Landing Page em 2026: qual escolher para converter mais? Comparação completa com dados, exemplos reais e estratégia combinada.',
     imagePrompt: 'funil de vendas 3D holográfico, fundo escuro profissional',
-    author: 'Isabelle Cardoso',
-    authorBio: 'Estrategista de marketing digital com mais de 8 anos de experiência em criação de sites e landing pages de alta conversão. Fundadora da IAC Marketing Digital.',
+    author: 'Equipe IAC Marketing',
+    authorBio: 'Estrategista de marketing digital com mais de 8 anos de experiência em criação de sites e landing pages de alta conversão. ',
     lastUpdated: 'Março 2026',
     content: `Uma das dúvidas mais comuns de quem está iniciando no marketing digital é: preciso de um site completo ou uma landing page resolve? Em 2026, a resposta é mais clara do que nunca — mas depende do seu objetivo e da fase do seu negócio.
 
@@ -333,8 +333,8 @@ Este artigo foi escrito com base em mais de 200 projetos web entregues pela IAC 
     date: 'Março 2026',
     metaDescription: 'Estratégias atualizadas para 2026 para negócios locais gerarem leads online. Google Business Profile, SEO local, IA, tráfego pago e WhatsApp.',
     imagePrompt: 'dashboard Google Ads em monitor widescreen',
-    author: 'Isabelle Cardoso',
-    authorBio: 'Especialista em marketing digital para negócios locais com mais de 8 anos de experiência. Fundadora da IAC Marketing Digital, já ajudou centenas de empresas brasileiras a conquistarem clientes online.',
+    author: 'Equipe IAC Marketing',
+    authorBio: 'Especialista em marketing digital para negócios locais com mais de 8 anos de experiência.  já ajudou centenas de empresas brasileiras a conquistarem clientes online.',
     lastUpdated: 'Março 2026',
     content: `Ser um negócio local não significa mais concorrer apenas com quem está na mesma rua. Em 2026, a maioria dos consumidores pesquisa online antes de visitar qualquer estabelecimento — e quem não aparece nessa pesquisa simplesmente não existe para esses clientes.
 
@@ -425,8 +425,8 @@ Estas estratégias são baseadas em resultados reais de campanhas gerenciadas pe
     date: 'Março 2026',
     metaDescription: 'Entenda como o algoritmo do Google funciona em 2026 para pequenas empresas. E-E-A-T, Core Web Vitals, IA generativa e fatores de rankeamento atualizados.',
     imagePrompt: 'smartphone com ícones sociais em gradiente vibrante',
-    author: 'Isabelle Cardoso',
-    authorBio: 'Especialista em SEO com mais de 8 anos de experiência otimizando sites para o Google. Fundadora da IAC Marketing Digital, acompanha de perto todas as atualizações do algoritmo.',
+    author: 'Equipe IAC Marketing',
+    authorBio: 'Especialista em SEO com mais de 8 anos de experiência otimizando sites para o Google.  acompanha de perto todas as atualizações do algoritmo.',
     lastUpdated: 'Março 2026',
     content: `O Google processa mais de **8,5 bilhões de buscas por dia** e leva milissegundos para decidir quais sites aparecem primeiro. Em 2026, com a integração de IA generativa (SGE) nos resultados, entender como esse processo funciona é mais crítico do que nunca para pequenas empresas.
 
@@ -522,8 +522,8 @@ Este artigo é atualizado regularmente com base nas últimas mudanças do algori
     date: 'Março 2026',
     metaDescription: 'Guia completo para criar uma identidade visual profissional em 2026. Logo, cores, tipografia, IA no branding e consistência de marca que geram confiança.',
     imagePrompt: 'paleta de cores e logos em mesa de designer',
-    author: 'Isabelle Cardoso',
-    authorBio: 'Especialista em branding e marketing digital com mais de 8 anos de experiência criando identidades visuais para empresas brasileiras. Fundadora da IAC Marketing Digital.',
+    author: 'Equipe IAC Marketing',
+    authorBio: 'Especialista em branding e marketing digital com mais de 8 anos de experiência criando identidades visuais para empresas brasileiras. ',
     lastUpdated: 'Março 2026',
     content: `A identidade visual é a roupa da sua empresa. Ela comunica quem você é antes mesmo de você dizer uma palavra. Em 2026, marcas com identidade visual coerente e profissional geram até **3,5 vezes mais visibilidade** e reconhecimento — e com a concorrência digital crescendo, isso nunca foi tão importante.
 
@@ -610,8 +610,8 @@ Este artigo foi escrito por profissionais de branding e marketing digital com ex
     date: 'Março 2026',
     metaDescription: 'Estratégias de e-mail marketing para 2026. IA na personalização, automações, construção de listas qualificadas e métricas que importam.',
     imagePrompt: 'envelopes digitais voando de notebook, fundo azul',
-    author: 'Isabelle Cardoso',
-    authorBio: 'Especialista em marketing digital com mais de 8 anos de experiência em automação e e-mail marketing para PMEs brasileiras. Fundadora da IAC Marketing Digital.',
+    author: 'Equipe IAC Marketing',
+    authorBio: 'Especialista em marketing digital com mais de 8 anos de experiência em automação e e-mail marketing para PMEs brasileiras. ',
     lastUpdated: 'Março 2026',
     content: `Enquanto as redes sociais dependem de algoritmos que decidem quem vê seu conteúdo, o e-mail vai direto para a caixa de entrada. É um canal que você **possui** — e em 2026, o ROI médio de **R$42 para cada R$1 investido** (DMA, 2025) confirma por que as maiores empresas continuam apostando nele.
 
@@ -703,8 +703,8 @@ Estas estratégias são baseadas em campanhas reais gerenciadas pela IAC Marketi
     date: 'Março 2026',
     metaDescription: 'Guia completo do Google Analytics 4 para 2026. Configuração, IA integrada, métricas essenciais e como usar dados para tomar decisões de marketing.',
     imagePrompt: 'painel de métricas e gráficos coloridos',
-    author: 'Isabelle Cardoso',
-    authorBio: 'Especialista em analytics e marketing digital com mais de 8 anos de experiência interpretando dados para transformar resultados de negócios. Fundadora da IAC Marketing Digital.',
+    author: 'Equipe IAC Marketing',
+    authorBio: 'Especialista em analytics e marketing digital com mais de 8 anos de experiência interpretando dados para transformar resultados de negócios. ',
     lastUpdated: 'Março 2026',
     content: `"O que não é medido não pode ser melhorado." No marketing digital de 2026, o Google Analytics 4 (GA4) continua sendo a ferramenta gratuita mais poderosa para entender o que acontece no seu site — e agora com inteligência artificial integrada que gera insights automaticamente.
 
@@ -797,8 +797,8 @@ Este guia é atualizado regularmente pela equipe da IAC Marketing Digital, que c
     date: 'Março 2026',
     metaDescription: '15 estratégias de CRO atualizadas para 2026 para aumentar sua taxa de conversão sem investir mais em tráfego. Técnicas com IA, UX e dados reais.',
     imagePrompt: 'termômetro digital subindo, verde e azul',
-    author: 'Isabelle Cardoso',
-    authorBio: 'Especialista em CRO e otimização de conversão com mais de 8 anos de experiência. Fundadora da IAC Marketing Digital, já otimizou mais de 200 sites para conversão.',
+    author: 'Equipe IAC Marketing',
+    authorBio: 'Especialista em CRO e otimização de conversão com mais de 8 anos de experiência.  já otimizou mais de 200 sites para conversão.',
     lastUpdated: 'Março 2026',
     content: `CRO — Conversion Rate Optimization — é a arte e ciência de aumentar o percentual de visitantes que realizam a ação desejada no seu site. Se seu site recebe 2.000 visitas por mês com taxa de conversão de 2%, você tem 40 leads. Se aumentar para 4%, são 80 leads — **o dobro de resultado com o mesmo investimento em tráfego**.
 
@@ -891,8 +891,8 @@ Estas estratégias são baseadas em mais de 200 projetos de otimização de conv
     date: 'Março 2026',
     metaDescription: 'Guia completo de marketing de conteúdo para PMEs em 2026. Estratégias com IA, SEO, GEO e distribuição para atrair clientes organicamente.',
     imagePrompt: 'caneta escrevendo em bloco digital com ícones de mídia',
-    author: 'Isabelle Cardoso',
-    authorBio: 'Especialista em marketing de conteúdo e SEO com mais de 8 anos de experiência ajudando PMEs brasileiras a gerarem leads com conteúdo orgânico. Fundadora da IAC Marketing Digital.',
+    author: 'Equipe IAC Marketing',
+    authorBio: 'Especialista em marketing de conteúdo e SEO com mais de 8 anos de experiência ajudando PMEs brasileiras a gerarem leads com conteúdo orgânico. ',
     lastUpdated: 'Março 2026',
     content: `Marketing de conteúdo é o processo de criar e distribuir informação valiosa para atrair, engajar e converter um público-alvo definido. Em 2026, empresas que publicam conteúdo regularmente geram **3x mais leads** com custo **62% menor** por lead — e agora contam com IA para escalar a produção sem perder qualidade.
 
@@ -1006,8 +1006,8 @@ Este guia é baseado em estratégias reais implementadas pela IAC Marketing Digi
     date: 'Março 2026',
     metaDescription: 'Tráfego pago vs tráfego orgânico em 2026: comparação completa com dados, tabelas e estratégia combinada para fazer seu negócio crescer online.',
     imagePrompt: 'ilustração dividida ao meio comparando tráfego pago com ícone de foguete e moedas versus tráfego orgânico com ícone de árvore crescendo e lupa de pesquisa, fundo gradiente azul e verde',
-    author: 'Isabelle Cardoso',
-    authorBio: 'Estrategista de marketing digital com mais de 8 anos de experiência em SEO e tráfego pago. Fundadora da IAC Marketing Digital, combina ambos os canais para maximizar resultados de clientes.',
+    author: 'Equipe IAC Marketing',
+    authorBio: 'Estrategista de marketing digital com mais de 8 anos de experiência em SEO e tráfego pago.  combina ambos os canais para maximizar resultados de clientes.',
     lastUpdated: 'Março 2026',
     content: `Se tem um negócio online — ou quer levar o seu negócio físico para o digital — já deve ter ouvido esta pergunta: **devo investir em tráfego pago ou em tráfego orgânico?** A resposta não é tão simples quanto parece, e escolher a estratégia errada pode significar meses de esforço sem retorno ou dinheiro desperdiçado em anúncios.
 
@@ -1123,8 +1123,8 @@ Este artigo é baseado em dados reais de campanhas gerenciadas pela IAC Marketin
     date: 'Março 2026',
     metaDescription: 'Meta Ads em 2026: o que mudou na plataforma e como reduzir custo por lead com IA Advantage+, API de Conversões e criativos que convertem.',
     imagePrompt: 'dashboard moderno do Meta Ads Manager com gráficos de performance, métricas de custo por lead e ícones de IA em tons de azul e branco',
-    author: 'Isabelle Cardoso',
-    authorBio: 'Especialista em Meta Ads e tráfego pago com mais de 8 anos de experiência gerenciando campanhas para PMEs brasileiras. Fundadora da IAC Marketing Digital.',
+    author: 'Equipe IAC Marketing',
+    authorBio: 'Especialista em Meta Ads e tráfego pago com mais de 8 anos de experiência gerenciando campanhas para PMEs brasileiras. ',
     lastUpdated: 'Março 2026',
     content: `Se você ainda está usando as mesmas estratégias de Meta Ads que funcionavam em 2023 ou 2024, é muito provável que seu custo por lead esteja subindo — e seus resultados descendo. A plataforma mudou profundamente, e quem não acompanhou está pagando mais para chegar às mesmas pessoas.
 
@@ -1226,8 +1226,8 @@ Este artigo é baseado em campanhas de Meta Ads gerenciadas ativamente pela IAC 
     date: 'Março 2026',
     metaDescription: 'SEMrush, Ubersuggest ou Ahrefs em 2026? Comparação honesta das 3 ferramentas de SEO com preço, funcionalidades, prós/contras e guia de decisão.',
     imagePrompt: 'três logos de ferramentas de SEO lado a lado num ecrã de computador moderno com gráficos de tráfego ao fundo',
-    author: 'Isabelle Cardoso',
-    authorBio: 'Especialista em SEO com mais de 8 anos de experiência usando ferramentas de análise para otimizar sites. Fundadora da IAC Marketing Digital, utiliza as três ferramentas em projetos reais.',
+    author: 'Equipe IAC Marketing',
+    authorBio: 'Especialista em SEO com mais de 8 anos de experiência usando ferramentas de análise para otimizar sites.  utiliza as três ferramentas em projetos reais.',
     lastUpdated: 'Março 2026',
     content: `Escolher a ferramenta de SEO certa pode ser a diferença entre crescer no Google ou continuar invisível. Com tantas opções no mercado, três nomes dominam: **SEMrush, Ahrefs e Ubersuggest**. Mas qual delas realmente vale o investimento para o seu negócio em 2026?
 
@@ -2651,8 +2651,8 @@ O segredo está em saber qual usar quando e como integrar ambas as estratégias 
     readTime: '8 min',
     date: 'Março 2026',
     lastUpdated: 'Março 2026',
-    author: 'Isabelle Cardoso',
-    authorBio: 'Especialista em landing pages e conversão com mais de 200 páginas entregues em 5 países. Fundadora da IAC Marketing Digital.',
+    author: 'Equipe IAC Marketing',
+    authorBio: 'Especialista em landing pages e conversão com mais de 200 páginas entregues em 5 países. ',
     metaDescription: 'Aprenda como criar uma página de vendas com integração WhatsApp que converte visitantes em leads qualificados. Guia prático com estrutura validada e exemplos reais.',
     imagePrompt: 'tela de celular com página de vendas e botão whatsapp verde',
     content: `Se você tem um negócio próprio e depende de indicação ou redes sociais, você está perdendo leads todos os dias. Uma página de vendas com WhatsApp resolve isso em até 24 horas.
@@ -2690,8 +2690,8 @@ Quer sua [página de vendas com WhatsApp em 24 horas](/)? Protocolo PCS-24: gara
     readTime: '7 min',
     date: 'Março 2026',
     lastUpdated: 'Março 2026',
-    author: 'Isabelle Cardoso',
-    authorBio: 'Especialista em landing pages e conversão com mais de 200 páginas entregues em 5 países. Fundadora da IAC Marketing Digital.',
+    author: 'Equipe IAC Marketing',
+    authorBio: 'Especialista em landing pages e conversão com mais de 200 páginas entregues em 5 países. ',
     metaDescription: 'Landing page para negócio próprio: descubra os elementos essenciais que fazem uma página de vendas converter. Guia baseado em mais de 200 páginas reais entregues.',
     imagePrompt: 'dashboard de conversão com gráfico subindo e ícone de whatsapp',
     content: `Quem tem negócio próprio precisa de uma landing page que traga clientes de verdade, não visitas que somem. Depois de criar mais de 200 landing pages em nichos diferentes, aqui está o que realmente importa.
@@ -2730,8 +2730,8 @@ Com o **Protocolo PCS-24**: onboarding de 15 minutos, entrega em até 24 horas, 
     readTime: '6 min',
     date: 'Março 2026',
     lastUpdated: 'Março 2026',
-    author: 'Isabelle Cardoso',
-    authorBio: 'Especialista em landing pages e conversão com mais de 200 páginas entregues em 5 países. Fundadora da IAC Marketing Digital.',
+    author: 'Equipe IAC Marketing',
+    authorBio: 'Especialista em landing pages e conversão com mais de 200 páginas entregues em 5 países. ',
     metaDescription: 'Sua página de vendas não está gerando leads? Descubra os 7 erros mais comuns que travam a conversão e como corrigir cada um com exemplos práticos.',
     imagePrompt: 'tela de computador mostrando analytics com taxa de rejeição alta',
     content: `Você criou uma página, mandou tráfego, e... quase nada. Isso tem causa identificável.
@@ -2783,8 +2783,8 @@ O **Protocolo PCS-24** faz isso em até 24 horas.
     readTime: '7 min',
     date: 'Março 2026',
     lastUpdated: 'Março 2026',
-    author: 'Isabelle Cardoso',
-    authorBio: 'Especialista em landing pages e conversão com mais de 200 páginas entregues em 5 países. Fundadora da IAC Marketing Digital.',
+    author: 'Equipe IAC Marketing',
+    authorBio: 'Especialista em landing pages e conversão com mais de 200 páginas entregues em 5 países. ',
     metaDescription: 'Quanto custa uma página de vendas profissional em 2026? Comparativo entre freelancer, agência e entrega rápida com o que está incluso em cada opção.',
     imagePrompt: 'tabela de comparação de preços com check verde e x vermelho',
     content: `Quanto custa uma página de vendas? Depende de quem faz e do que está incluso. Comparativo honesto:
