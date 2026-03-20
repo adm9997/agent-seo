@@ -1329,6 +1329,9 @@ Este comparativo é baseado em uso real e diário das três ferramentas pela equ
     date: '18 Mar 2026',
     metaDescription: 'Tráfego orgânico ou pago? Descubra as diferenças, vantagens e quando usar cada estratégia para crescer online em 2026.',
     imagePrompt: 'ilustração moderna mostrando dois caminhos divergentes, um com símbolo de pesquisa orgânica e outro com símbolo de anúncio pago, fundo azul e verde',
+    author: 'Isabelle Cardoso',
+    authorBio: 'Especialista em Marketing Digital com mais de 8 anos de experiência. Fundadora da IAC Marketing Digital.',
+    lastUpdated: 'Março 2026',
     content: `
 # Tráfego Orgânico vs Tráfego Pago: Qual a Diferença e Quando Usar Cada Um
 
@@ -1472,6 +1475,9 @@ Precisa de ajuda para definir a melhor estratégia de tráfego para o seu negóc
     date: '18 Mar 2026',
     metaDescription: 'Tráfego orgânico vs tráfego pago: entenda as diferenças, vantagens e quando usar cada estratégia para crescer online em 2026.',
     imagePrompt: 'duas estradas paralelas, uma com sinal de gratuito e outra com sinal de pagamento, representando tráfego orgânico e pago em marketing digital',
+    author: 'Isabelle Cardoso',
+    authorBio: 'Especialista em Marketing Digital com mais de 8 anos de experiência. Fundadora da IAC Marketing Digital.',
+    lastUpdated: 'Março 2026',
     content: `
 # Tráfego Orgânico vs Tráfego Pago: Qual a Diferença e Quando Usar Cada Um
 
@@ -1644,6 +1650,9 @@ Não sabes por onde começar ou qual a estratégia certa para o teu negócio? **
     date: '18 Mar 2026',
     metaDescription: 'Entenda as diferenças entre tráfego orgânico e pago. Saiba quando usar cada estratégia para crescer seu negócio online com ROI comprovado.',
     imagePrompt: 'Gráfico comparativo mostrando duas setas: uma subindo lentamente (SEO/tráfego orgânico) e outra subindo rapidamente (Google Ads/tráfego pago), com ícones de moeda e calendário',
+    author: 'Isabelle Cardoso',
+    authorBio: 'Especialista em Marketing Digital com mais de 8 anos de experiência. Fundadora da IAC Marketing Digital.',
+    lastUpdated: 'Março 2026',
     content: `
 # Tráfego Orgânico vs Tráfego Pago: Qual a Diferença e Quando Usar Cada Um
 
@@ -1824,6 +1833,9 @@ Fale com a nossa equipa e descubra como podemos fazer o seu negócio crescer onl
     date: '20 Mar 2026',
     metaDescription: 'Entenda as diferenças entre tráfego orgânico e pago. Saiba quando usar cada um e qual estratégia é melhor para o seu negócio online.',
     imagePrompt: 'Comparação visual com duas setas: uma verde ascendente (tráfego orgânico) e outra azul com símbolo de moeda (tráfego pago), num gráfico de crescimento',
+    author: 'Isabelle Cardoso',
+    authorBio: 'Especialista em Marketing Digital com mais de 8 anos de experiência. Fundadora da IAC Marketing Digital.',
+    lastUpdated: 'Março 2026',
     content: `
 # Tráfego Orgânico vs Tráfego Pago: Diferenças e Quando Usar Cada Um
 
@@ -1971,6 +1983,9 @@ A empresa que implementa ambos com inteligência consegue:
     date: '20 Mar 2026',
     metaDescription: 'Descubra as diferenças entre tráfego orgânico e pago, vantagens, desvantagens e qual estratégia usar para o seu negócio crescer.',
     imagePrompt: 'Gráfico comparativo lado a lado mostrando tráfego orgânico (seta crescente verde em longo prazo) vs tráfego pago (seta azul rápida mas com custo). Fundo profissional com tons de azul e verde.',
+    author: 'Isabelle Cardoso',
+    authorBio: 'Especialista em Marketing Digital com mais de 8 anos de experiência. Fundadora da IAC Marketing Digital.',
+    lastUpdated: 'Março 2026',
     content: `
 # Tráfego Orgânico vs Tráfego Pago: Qual a Diferença e Quando Usar Cada Um
 
@@ -2156,6 +2171,9 @@ Fale com a nossa equipa e descubra como podemos ajudar o seu negócio a crescer 
     date: '20 Mar 2026',
     metaDescription: 'Descubra as diferenças entre tráfego orgânico e pago, vantagens, desvantagens e quando usar cada estratégia para crescer online.',
     imagePrompt: 'Infográfico comparativo com dois caminhos: um mostra crescimento gradual (SEO/orgânico em verde), outro mostra picos rápidos (Google Ads/pago em azul), com ícones de moeda, relógio e gráfico de tendência',
+    author: 'Isabelle Cardoso',
+    authorBio: 'Especialista em Marketing Digital com mais de 8 anos de experiência. Fundadora da IAC Marketing Digital.',
+    lastUpdated: 'Março 2026',
     content: `
 # Tráfego Orgânico vs Tráfego Pago: Qual a Diferença e Quando Usar Cada Um
 
@@ -2339,6 +2357,9 @@ Se quer fazer seu negócio crescer online **de forma sustentável e profitável*
     date: '20 Mar 2026',
     metaDescription: 'Descubra as diferenças entre tráfego orgânico e pago, vantagens, desvantagens e qual estratégia escolher para seu negócio online.',
     imagePrompt: 'Ilustração split-screen comparando tráfego orgânico (lado esquerdo com ícone de crescimento gradual e raízes) e tráfego pago (lado direito com ícone de foguete e moedas), cores profissionais em azul e verde',
+    author: 'Isabelle Cardoso',
+    authorBio: 'Especialista em Marketing Digital com mais de 8 anos de experiência. Fundadora da IAC Marketing Digital.',
+    lastUpdated: 'Março 2026',
     content: `
 # Tráfego Orgânico vs Tráfego Pago: Diferenças e Quando Usar Cada Um
 

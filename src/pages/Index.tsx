@@ -1,44 +1,20 @@
-import React, { useState, lazy, useEffect, useRef, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { ArrowRight, Clock, CheckCircle, Zap, TrendingUp, Globe, Star, MapPin, Users, Target, Award, Menu, X, PenTool, Instagram, Search, FileText, BarChart3, MessageSquare } from 'lucide-react';
-
-import LanguageSelector from '../components/LanguageSelector';
-import UrgencyBanner from '../components/UrgencyBanner';
+import { ArrowRight, Check, Menu, X, MessageCircle } from 'lucide-react';
 import { useMediaQuery } from '../hooks/useMediaQuery';
-import LazySection from '../components/LazySection';
-import { prefetchResource } from '../utils/performance';
-import { useLanguage } from '@/contexts/LanguageContext';
 import { useFormSubmissionContext } from '@/contexts/FormSubmissionContext';
 
-const ContactForm = lazy(() => import('../components/ContactForm'));
-
-// Desktop horizontal header (no sidebar)
+const WHATSAPP_URL = 'https://wa.me/5511952137004';
+const ACCENT = '#c8f03c';
+const BG_DARK = '#0a0a08';
+const TEXT_LIGHT = '#f5f3ee';
 
 const Index = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const mobileWrapperRef = useRef<HTMLDivElement>(null);
-  const [mobileSpacerHeight, setMobileSpacerHeight] = useState(0);
   const isDesktop = useMediaQuery('(min-width: 1024px)');
-  const { t } = useLanguage();
-
-  // Measure mobile fixed wrapper height for spacer
-  useEffect(() => {
-    if (isDesktop) return;
-    const measure = () => {
-      if (mobileWrapperRef.current) {
-        setMobileSpacerHeight(mobileWrapperRef.current.offsetHeight);
-      }
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    if (mobileWrapperRef.current) observer.observe(mobileWrapperRef.current);
-    return () => observer.disconnect();
-  }, [isDesktop]);
+  const { handleWhatsAppRedirect } = useFormSubmissionContext();
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 10);
@@ -50,639 +26,375 @@ const Index = () => {
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js').catch(() => {});
     }
-    prefetchResource('/servicos');
-    prefetchResource('/contato');
   }, []);
 
-  const { handleWhatsAppRedirect } = useFormSubmissionContext();
-  
-  const openWhatsApp = () => {
+  const openWhatsApp = useCallback(() => {
     handleWhatsAppRedirect();
     setIsMobileMenuOpen(false);
-  };
+  }, [handleWhatsAppRedirect]);
 
-  const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
-
-  const scrollToSection = useCallback((id: string) => {
+  const scrollTo = useCallback((id: string) => {
     setIsMobileMenuOpen(false);
-    // Small delay to let menu close and DOM settle
     setTimeout(() => {
       const el = document.getElementById(id);
-      if (!el) return;
-      const offset = isDesktop ? 20 : (mobileWrapperRef.current?.offsetHeight || 80);
-      const y = el.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top: y, behavior: 'smooth' });
+      if (el) {
+        const offset = isDesktop ? 80 : 70;
+        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
+      }
     }, 100);
   }, [isDesktop]);
 
-  const serviceCards = useMemo(() => [
-    { icon: TrendingUp, title: t('services.traffic.title'), desc: t('services.traffic.desc'), bgClass: 'bg-green-50', iconClass: 'text-green-600', hoverBg: 'group-hover:bg-green-600' },
-    { icon: Search, title: t('services.seo.title'), desc: t('services.seo.desc'), bgClass: 'bg-blue-50', iconClass: 'text-blue-600', hoverBg: 'group-hover:bg-blue-600' },
-    { icon: FileText, title: t('services.content.title'), desc: t('services.content.desc'), bgClass: 'bg-orange-50', iconClass: 'text-orange-600', hoverBg: 'group-hover:bg-orange-600' },
-    { icon: BarChart3, title: t('services.automation.title'), desc: t('services.automation.desc'), bgClass: 'bg-purple-50', iconClass: 'text-purple-600', hoverBg: 'group-hover:bg-purple-600' },
-    { icon: PenTool, title: t('services.media.title'), desc: t('services.media.desc'), bgClass: 'bg-red-50', iconClass: 'text-red-600', hoverBg: 'group-hover:bg-red-600' },
-    { icon: MessageSquare, title: t('services.whatsapp.title'), desc: t('services.whatsapp.desc'), bgClass: 'bg-emerald-50', iconClass: 'text-emerald-600', hoverBg: 'group-hover:bg-emerald-600' },
-  ], [t]);
-
-  const testimonials = useMemo(() => [
-    { initials: 'MC', name: t('testimonials.1.name'), role: t('testimonials.1.role'), text: t('testimonials.1.text'), bgClass: 'bg-blue-50', textClass: 'text-blue-600' },
-    { initials: 'JS', name: t('testimonials.2.name'), role: t('testimonials.2.role'), text: t('testimonials.2.text'), bgClass: 'bg-green-50', textClass: 'text-green-600' },
-    { initials: 'AR', name: t('testimonials.3.name'), role: t('testimonials.3.role'), text: t('testimonials.3.text'), bgClass: 'bg-purple-50', textClass: 'text-purple-600' },
-    { initials: 'CR', name: t('testimonials.4.name'), role: t('testimonials.4.role'), text: t('testimonials.4.text'), bgClass: 'bg-orange-50', textClass: 'text-orange-600' },
-  ], [t]);
-
-  const faqItems = useMemo(() => Array.from({ length: 6 }, (_, i) => ({
-    q: t(`faq.${i + 1}.q`),
-    a: t(`faq.${i + 1}.a`),
-  })), [t]);
-
-  const featuredItems = useMemo(() => [
-    t('services.featured.item1'),
-    t('services.featured.item2'),
-    t('services.featured.item3'),
-    t('services.featured.item4'),
-    t('services.featured.item5'),
-  ], [t]);
-
-  const navItems = useMemo(() => [
-    { label: t('nav.services'), id: 'services' },
-    { label: t('nav.differentials'), id: 'diferencial' },
-    { label: t('nav.about'), id: 'sobre' },
-    { label: t('nav.contact'), id: 'contato' },
-  ], [t]);
-
   return (
-    <div className="min-h-screen bg-white overflow-x-hidden">
+    <div className="min-h-screen font-body" style={{ backgroundColor: BG_DARK, color: TEXT_LIGHT }}>
       <Helmet>
-        <title>IAC Marketing Digital | Sites Profissionais de Alta Conversão</title>
-        <meta name="description" content="Sites profissionais e landing pages de alta conversão entregues em tempo recorde. Transforme visitantes em clientes com a IAC Marketing." />
+        <title>IAC Marketing Digital | Página de Vendas + WhatsApp em 24 Horas — PCS-24</title>
+        <meta name="description" content="Tenha sua página de vendas profissional integrada ao WhatsApp pronta em 24 horas. Protocolo PCS-24 — para empresários que já vendem e querem mais leads agora." />
         <link rel="canonical" href="https://iacmarketing.digital/" />
-        <meta property="og:title" content="IAC Marketing Digital | Sites Profissionais em 24h" />
-        <meta property="og:description" content="Sites profissionais e landing pages de alta conversão. SEO, Google Ads e marketing digital para empresas no Brasil e exterior. Entrega em até 24 horas." />
+        <meta property="og:title" content="Sua máquina de leads no WhatsApp pronta em 24 horas — IAC Marketing" />
+        <meta property="og:description" content="Protocolo PCS-24: página de vendas + integração WhatsApp entregue em 24h. Garantia total ou devolução. Para prestadores de serviço e infoprodutores." />
         <meta property="og:url" content="https://iacmarketing.digital/" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="IAC Marketing Digital | Sites Profissionais em 24h" />
-        <meta name="twitter:description" content="Sites profissionais que geram resultados reais. Design moderno, carregamento rápido e entrega em até 24 horas." />
+        <meta name="twitter:title" content="Sua máquina de leads no WhatsApp pronta em 24 horas — IAC Marketing" />
+        <meta name="twitter:description" content="Protocolo PCS-24: página de vendas + integração WhatsApp entregue em 24h." />
         <meta name="twitter:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
         <meta name="robots" content="index, follow" />
-        <meta name="author" content="IAC Marketing" />
+        <meta name="author" content="IAC Marketing Digital" />
       </Helmet>
-      
-      
 
-      {/* ===================== DESKTOP HORIZONTAL HEADER ===================== */}
-      {isDesktop && (
-        <header className="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-xl border-b border-gray-100">
-          <UrgencyBanner />
-          <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
-            <div className="flex items-center justify-between h-16">
-              {/* Logo */}
-              <Link to="/" className="flex items-center space-x-2 shrink-0">
-                <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="w-9 h-9" width={36} height={36} loading="eager" decoding="async" />
-                <span className="text-lg font-semibold text-blue-900 tracking-[-0.02em]">IAC Marketing</span>
-              </Link>
+      {/* ===== NAV ===== */}
+      <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-[#0a0a08]/95 backdrop-blur-md border-b border-white/5' : 'bg-transparent'}`}>
+        <div className="max-w-[1200px] mx-auto px-5 lg:px-8 flex items-center justify-between h-16 lg:h-20">
+          <span className="font-display text-xl lg:text-2xl font-bold tracking-tight">
+            IAC<span style={{ color: ACCENT }}>.</span>marketing
+          </span>
 
-              {/* Nav Links */}
-              <nav className="flex items-center space-x-8">
-                {navItems.map(({ label, id }) => (
-                  <button
-                    key={id}
-                    onClick={() => scrollToSection(id)}
-                    className="text-gray-500 hover:text-gray-900 transition-colors text-[14px] font-medium"
-                  >
-                    {label}
-                  </button>
-                ))}
-                <Link to="/blog" className="text-gray-500 hover:text-gray-900 transition-colors text-[14px] font-medium">Blog</Link>
-              </nav>
-
-              {/* Right side */}
-              <div className="flex items-center space-x-4 shrink-0">
-                <LanguageSelector />
-                <Button
-                  onClick={openWhatsApp}
-                  className="bg-blue-600 hover:bg-blue-700 text-sm font-semibold px-5 py-2.5 rounded-xl shadow-lg shadow-blue-600/20"
-                >
-                  {t('nav.cta')}
-                </Button>
-              </div>
+          {/* Desktop nav */}
+          {isDesktop && (
+            <div className="flex items-center gap-8">
+              <button onClick={() => scrollTo('problema')} className="text-sm text-white/60 hover:text-white transition-colors">O Problema</button>
+              <button onClick={() => scrollTo('mecanismo')} className="text-sm text-white/60 hover:text-white transition-colors">PCS-24</button>
+              <button onClick={() => scrollTo('oferta')} className="text-sm text-white/60 hover:text-white transition-colors">Oferta</button>
+              <Link to="/blog" className="text-sm text-white/60 hover:text-white transition-colors">Blog</Link>
+              <button
+                onClick={() => scrollTo('oferta')}
+                className="text-sm font-semibold px-5 py-2.5 rounded-lg transition-all duration-200 hover:opacity-90"
+                style={{ backgroundColor: ACCENT, color: '#000' }}
+              >
+                Quero minha página →
+              </button>
             </div>
-          </div>
-        </header>
-      )}
-
-      {/* ===================== MOBILE FIXED WRAPPER (Banner + Header) ===================== */}
-      {!isDesktop && (
-        <>
-          {/* Dark overlay when menu is open */}
-          {isMobileMenuOpen && (
-            <div
-              className="fixed inset-0 bg-black/50 z-40"
-              onClick={() => setIsMobileMenuOpen(false)}
-            />
           )}
 
-          <div ref={mobileWrapperRef} className="fixed top-0 left-0 w-full z-50 flex flex-col">
-            {/* Urgency Banner */}
-            <UrgencyBanner />
+          {/* Mobile hamburger */}
+          {!isDesktop && (
+            <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="p-2" aria-label="Menu">
+              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          )}
+        </div>
 
-            {/* Mobile Header */}
-            <nav className={`w-full transition-all duration-300 ${
-              isScrolled
-                ? 'bg-white shadow-sm border-b border-gray-100/80'
-                : 'bg-white border-b border-gray-100'
-            }`}>
-              <div className="flex flex-row items-center justify-between w-full h-[56px] px-4 bg-white" style={{ borderBottom: '1px solid rgba(0,0,0,0.08)', boxShadow: '0 1px 8px rgba(0,0,0,0.06)' }}>
-                {/* Logo */}
-                <Link to="/" className="flex flex-row items-center gap-2 shrink-0 min-w-0">
-                  <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="h-7 w-7 shrink-0" width={28} height={28} loading="eager" decoding="async" />
-                  <span className="text-[15px] font-bold text-blue-900 whitespace-nowrap">IAC Marketing</span>
-                </Link>
+        {/* Mobile menu */}
+        {!isDesktop && isMobileMenuOpen && (
+          <div className="bg-[#0a0a08] border-t border-white/5 px-5 py-6 space-y-4">
+            <button onClick={() => scrollTo('problema')} className="block w-full text-left text-white/70 py-2">O Problema</button>
+            <button onClick={() => scrollTo('mecanismo')} className="block w-full text-left text-white/70 py-2">PCS-24</button>
+            <button onClick={() => scrollTo('oferta')} className="block w-full text-left text-white/70 py-2">Oferta</button>
+            <Link to="/blog" onClick={() => setIsMobileMenuOpen(false)} className="block text-white/70 py-2">Blog</Link>
+            <button
+              onClick={() => { scrollTo('oferta'); }}
+              className="w-full text-center font-semibold py-3 rounded-lg mt-2"
+              style={{ backgroundColor: ACCENT, color: '#000' }}
+            >
+              Quero minha página →
+            </button>
+          </div>
+        )}
+      </nav>
 
-                {/* Hamburger */}
-                <button
-                  onClick={toggleMobileMenu}
-                  className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors shrink-0 ml-2"
-                  aria-label="Toggle menu"
-                >
-                  {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-                </button>
-              </div>
+      {/* Spacer */}
+      <div className="h-16 lg:h-20" />
 
-              {/* Mobile Menu Dropdown */}
-              <div
-                className={`bg-white border-t border-gray-100 px-6 flex flex-col items-center space-y-4 overflow-hidden transition-all duration-300 ease-out ${
-                  isMobileMenuOpen ? 'max-h-[70vh] py-5 opacity-100' : 'max-h-0 py-0 opacity-0 pointer-events-none'
-                }`}
-              >
-                  {navItems.map(({ label, id }, i) => (
-                    <button
-                      key={id}
-                      onClick={() => scrollToSection(id)}
-                      className="w-full text-center px-4 py-3 text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-xl font-medium text-[15px]"
-                      style={{
-                        transitionDelay: isMobileMenuOpen ? `${i * 50}ms` : '0ms',
-                        opacity: isMobileMenuOpen ? 1 : 0,
-                        transform: isMobileMenuOpen ? 'translateY(0)' : 'translateY(-8px)',
-                        transition: 'opacity 0.3s ease, transform 0.3s ease',
-                      }}
-                    >
-                      {label}
-                    </button>
-                  ))}
-
-                  <Link
-                    to="/blog"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="w-full text-center px-4 py-3 text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-xl font-medium text-[15px]"
-                  >
-                    Blog
-                  </Link>
-
-                  <LanguageSelector />
-
-                  <Button
-                    onClick={openWhatsApp}
-                    className="w-full bg-blue-600 hover:bg-blue-700 text-sm font-semibold py-3 rounded-xl shadow-lg shadow-blue-600/20"
-                  >
-                    {t('nav.cta')}
-                  </Button>
-              </div>
-            </nav>
+      {/* ===== HERO ===== */}
+      <section className="px-5 lg:px-8 pt-16 sm:pt-20 lg:pt-28 pb-20 lg:pb-36">
+        <div className="max-w-[1200px] mx-auto">
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 mb-8 lg:mb-10">
+            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: ACCENT }} />
+            <span className="text-xs sm:text-sm font-medium text-white/70 tracking-wide">PCS-24 — Protocolo de Conversão Síncrona</span>
           </div>
 
-          {/* Mobile spacer */}
-          <div style={{ height: mobileSpacerHeight }} />
-        </>
-      )}
+          {/* H1 */}
+          <h1 className="font-display font-extrabold text-[2.25rem] sm:text-[3rem] md:text-[3.75rem] lg:text-[4.5rem] leading-[1.05] tracking-tight mb-6 lg:mb-8 max-w-4xl">
+            Sua máquina de leads<br />
+            no WhatsApp pronta<br />
+            <span style={{ color: ACCENT }}>em 24 horas.</span>
+          </h1>
 
-      {/* Desktop spacer for fixed header */}
-      {isDesktop && <div className="h-16" />}
+          {/* Subtitle */}
+          <p className="text-base sm:text-lg lg:text-xl text-white/50 max-w-2xl leading-relaxed mb-10 lg:mb-12 font-body">
+            Enquanto a agência ainda está marcando a reunião de briefing, seu concorrente já está recebendo orçamentos. Nós entregamos sua página de vendas integrada ao WhatsApp — amanhã.
+          </p>
 
-      {/* ===================== MAIN CONTENT ===================== */}
-      <div>
-
-        {/* Hero Section */}
-        <section className="pt-12 pb-20 sm:pt-16 sm:pb-24 md:pt-20 md:pb-28 lg:pt-24 lg:pb-32 px-5 sm:px-6 lg:px-10 bg-gradient-to-br from-blue-50/80 via-white to-gray-50/50">
-          <div className="max-w-[1280px] mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-24 items-center">
-              {/* Text */}
-              <div className="space-y-10 text-center lg:text-left order-1">
-                <div className="space-y-8">
-                  <div className="flex flex-col items-center lg:items-start space-y-3">
-                    <Badge className="bg-gradient-to-r from-yellow-400 to-orange-500 text-white hover:from-yellow-500 hover:to-orange-600 px-5 py-2 text-sm font-semibold tracking-wide rounded-full">
-                      {t('hero.badge')}
-                    </Badge>
-                    <div className="bg-green-50 text-green-700 px-5 py-2 rounded-full text-sm font-medium">
-                      {t('hero.guaranteed')}
-                    </div>
-                  </div>
-                  
-                  <h1 className="text-gray-900 tracking-[-0.03em]">
-                    <span className="block text-[2rem] sm:text-[2.75rem] md:text-[3.25rem] lg:text-[3.5rem] xl:text-[4rem] font-light leading-[1.08] mb-3">
-                      {t('hero.title1')}<br />{t('hero.title2')}
-                    </span>
-                    <span className="text-blue-600 block text-lg sm:text-xl md:text-2xl lg:text-[1.75rem] font-medium mt-4 tracking-[-0.01em]">
-                      {t('hero.subtitle')}
-                    </span>
-                  </h1>
-                </div>
-                
-                <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                  <Button 
-                    onClick={openWhatsApp} 
-                    size="lg" 
-                    className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-6 rounded-xl group w-full sm:w-auto font-semibold tracking-wide text-base shadow-xl shadow-blue-600/20 hover:shadow-blue-600/30 transition-all duration-300"
-                  >
-                    {t('hero.cta')}
-                    <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                  </Button>
-                </div>
-
-                <div className="flex flex-col space-y-4 sm:flex-row sm:space-y-0 sm:items-center sm:justify-center lg:justify-start sm:space-x-14 pt-2">
-                  <div className="text-center">
-                    <div className="text-2xl sm:text-3xl font-semibold text-blue-600 tracking-[-0.02em]">{t('hero.deliveryTime')}</div>
-                    <div className="text-xs sm:text-sm text-gray-400 font-medium mt-1.5">{t('hero.delivery')}</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-2xl sm:text-3xl font-semibold text-blue-600 tracking-[-0.02em]">200+</div>
-                    <div className="text-xs sm:text-sm text-gray-400 font-medium mt-1.5">{t('hero.sitesCreated')}</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-2xl sm:text-3xl font-semibold text-blue-600 tracking-[-0.02em]">11</div>
-                    <div className="text-xs sm:text-sm text-gray-400 font-medium mt-1.5">{t('hero.countries')}</div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Info card */}
-              <div className="relative max-w-lg mx-auto lg:max-w-none order-2">
-                <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-3xl p-10 sm:p-12 text-white relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-40 h-40 bg-white/5 rounded-full -translate-y-20 translate-x-20"></div>
-                  <div className="absolute bottom-0 left-0 w-32 h-32 bg-white/5 rounded-full translate-y-16 -translate-x-16"></div>
-                  
-                  <div className="relative z-10">
-                    <div className="bg-yellow-400 text-yellow-900 px-4 py-2 rounded-xl inline-flex items-center mb-8 font-semibold text-sm">
-                      <Clock className="w-4 h-4 mr-2 flex-shrink-0" />
-                      {t('info.delivery24h')}
-                    </div>
-                    <h3 className="text-2xl sm:text-3xl font-semibold mb-4 tracking-[-0.02em]">{t('info.howPossible')}</h3>
-                    <p className="text-blue-100 mb-10 text-base leading-[1.7] opacity-90">
-                      {t('info.methodology')}
-                    </p>
-                    
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="bg-white/10 rounded-2xl p-5 backdrop-blur-sm">
-                        <Zap className="w-6 h-6 mb-3 text-yellow-300" />
-                        <div className="text-sm font-medium">{t('info.agile')}</div>
-                      </div>
-                      <div className="bg-white/10 rounded-2xl p-5 backdrop-blur-sm">
-                        <CheckCircle className="w-6 h-6 mb-3 text-green-300" />
-                        <div className="text-sm font-medium">{t('info.quality')}</div>
-                      </div>
-                      <div className="bg-white/10 rounded-2xl p-5 backdrop-blur-sm">
-                        <Globe className="w-6 h-6 mb-3 text-blue-200" />
-                        <div className="text-sm font-medium">{t('info.responsive')}</div>
-                      </div>
-                      <div className="bg-white/10 rounded-2xl p-5 backdrop-blur-sm">
-                        <TrendingUp className="w-6 h-6 mb-3 text-emerald-300" />
-                        <div className="text-sm font-medium">{t('info.conversion')}</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          {/* CTAs */}
+          <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-6">
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 font-semibold text-base px-8 py-4 rounded-lg transition-all duration-200 hover:opacity-90 hover:translate-y-[-1px]"
+              style={{ backgroundColor: ACCENT, color: '#000' }}
+            >
+              Quero minha página agora
+              <ArrowRight className="w-5 h-5" />
+            </a>
+            <div className="flex items-center gap-2 text-white/40 text-sm">
+              <Check className="w-4 h-4" style={{ color: ACCENT }} />
+              <span>Entregue em 24h ou você não paga</span>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Diferencial Section */}
-        <section id="diferencial" className="py-16 sm:py-20 md:py-24 lg:py-28 px-5 sm:px-6 lg:px-10 bg-white">
-          <div className="max-w-[1280px] mx-auto">
-            <div className="text-center mb-16 sm:mb-20 max-w-3xl mx-auto">
-              <h2 className="text-[1.75rem] sm:text-[2rem] md:text-[2.5rem] lg:text-[2.75rem] font-light text-gray-900 mb-6 tracking-[-0.03em] leading-[1.1]">
-                <span className="text-blue-600 font-normal">{t('diff.title')}</span>
-              </h2>
-              <p className="text-base sm:text-lg text-gray-500 leading-[1.7] max-w-2xl mx-auto">
-                {t('diff.subtitle')}
-              </p>
-            </div>
+      {/* ===== PROBLEMA ===== */}
+      <section id="problema" className="px-5 lg:px-8 py-20 lg:py-28 border-t border-white/5">
+        <div className="max-w-[1200px] mx-auto">
+          <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl tracking-tight mb-12 lg:mb-16">
+            O problema que você conhece bem
+          </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 mb-24">
-              <Card className="text-center border-0 shadow-sm hover:shadow-xl transition-all duration-500 rounded-2xl bg-white group">
-                <CardContent className="p-10 sm:p-12">
-                  <div className="bg-blue-50 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-8 group-hover:bg-blue-600 transition-colors duration-300">
-                    <Clock className="w-7 h-7 text-blue-600 group-hover:text-white transition-colors duration-300" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4 tracking-[-0.01em]">{t('diff.card1.title')}</h3>
-                  <p className="text-gray-500 text-[15px] leading-[1.7]">{t('diff.card1.desc')}</p>
-                </CardContent>
-              </Card>
-
-              <Card className="text-center border-0 shadow-sm hover:shadow-xl transition-all duration-500 rounded-2xl bg-white group">
-                <CardContent className="p-10 sm:p-12">
-                  <div className="bg-green-50 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-8 group-hover:bg-green-600 transition-colors duration-300">
-                    <Zap className="w-7 h-7 text-green-600 group-hover:text-white transition-colors duration-300" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4 tracking-[-0.01em]">{t('diff.card2.title')}</h3>
-                  <p className="text-gray-500 text-[15px] leading-[1.7]">{t('diff.card2.desc')}</p>
-                </CardContent>
-              </Card>
-
-              <Card className="text-center border-0 shadow-sm hover:shadow-xl transition-all duration-500 rounded-2xl bg-white group sm:col-span-2 lg:col-span-1 max-w-md mx-auto sm:max-w-none">
-                <CardContent className="p-10 sm:p-12">
-                  <div className="bg-yellow-50 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-8 group-hover:bg-yellow-500 transition-colors duration-300">
-                    <CheckCircle className="w-7 h-7 text-yellow-600 group-hover:text-white transition-colors duration-300" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4 tracking-[-0.01em]">{t('diff.card3.title')}</h3>
-                  <p className="text-gray-500 text-[15px] leading-[1.7]">{t('diff.card3.desc')}</p>
-                </CardContent>
-              </Card>
-            </div>
-
-            {/* CTA */}
-            <div className="max-w-3xl mx-auto">
-              <div className="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-3xl p-10 sm:p-14 text-center text-white relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full -translate-y-20 translate-x-20"></div>
-                <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold mb-5 tracking-[-0.02em] relative z-10">{t('diff.cta.title')}</h3>
-                <p className="text-base sm:text-lg mb-10 max-w-xl mx-auto leading-[1.7] opacity-95 relative z-10">
-                  {t('diff.cta.desc')}
-                </p>
-                <Button onClick={openWhatsApp} size="lg" className="bg-white text-orange-600 hover:bg-gray-50 font-semibold px-8 py-5 w-full sm:w-auto rounded-xl shadow-lg relative z-10">
-                  {t('diff.cta.button')}
-                </Button>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-6">
+            {[
+              { title: 'Agências cobram caro e demoram semanas', desc: 'Briefing, reunião, aprovação, revisão. Seu negócio perde vendas enquanto espera.' },
+              { title: 'Sem página, você perde leads todo dia', desc: 'Quem chega no seu perfil ou vê seu anúncio não tem para onde ir — e vai embora.' },
+              { title: 'Links genéricos não convertem', desc: 'Mandar o cliente pro linktree ou pro Instagram não é vender — é torcer para que ele não desista.' },
+              { title: 'Cada dia sem página é dinheiro perdido', desc: 'Não é exagero. É custo de oportunidade real — cada lead que some é um cliente que não entrou.' },
+            ].map((card, i) => (
+              <div key={i} className="bg-white/[0.03] border border-white/[0.06] rounded-xl p-6 lg:p-8 hover:bg-white/[0.05] transition-colors">
+                <h3 className="font-display font-bold text-lg lg:text-xl mb-3" style={{ color: TEXT_LIGHT }}>{card.title}</h3>
+                <p className="text-white/40 text-sm lg:text-base leading-relaxed font-body">{card.desc}</p>
               </div>
-            </div>
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Services Section */}
-        <section id="services" className="py-16 sm:py-20 md:py-24 lg:py-28 px-5 sm:px-6 lg:px-10 bg-gray-50/80">
-          <div className="max-w-[1280px] mx-auto">
-            <div className="text-center mb-16 sm:mb-20 max-w-3xl mx-auto">
-              <h2 className="text-[1.75rem] sm:text-[2rem] md:text-[2.5rem] lg:text-[2.75rem] font-light text-gray-900 mb-6 tracking-[-0.03em] leading-[1.1]">
-                {t('services.title')}
-              </h2>
-              <p className="text-base sm:text-lg text-gray-500 leading-[1.7]">
-                {t('services.subtitle')}
-              </p>
-            </div>
+      {/* ===== MECANISMO — 3 PILARES ===== */}
+      <section id="mecanismo" className="px-5 lg:px-8 py-20 lg:py-28 border-t border-white/5">
+        <div className="max-w-[1200px] mx-auto">
+          <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl tracking-tight mb-4">
+            Por que o PCS-24 entrega em 24 horas
+          </h2>
+          <p className="text-white/40 text-base lg:text-lg max-w-3xl leading-relaxed mb-12 lg:mb-16 font-body">
+            Não somos rápidos porque trabalhamos mais. Somos rápidos porque eliminamos tudo que não serve para converter: reuniões, rodadas de revisão e decisões no escuro.
+          </p>
 
-            {/* Featured: Sites em 24h */}
-            <div className="mb-20">
-              <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-3xl p-10 sm:p-14 md:p-16 relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-32 translate-x-32"></div>
-                <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/5 rounded-full translate-y-24 -translate-x-24"></div>
-                
-                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6">
+            {[
+              { num: '01', title: 'Arquitetura de blocos validada', desc: 'Não criamos do zero. Utilizamos uma estrutura de conversão testada em dezenas de nichos — o que muda é o seu conteúdo, não o esqueleto. Isso elimina a fase de tentativa e erro.' },
+              { num: '02', title: 'Copy PAS para mobile', desc: 'A estrutura do texto segue o modelo Problema–Agitação–Solução, otimizado para leitura rápida em celular — onde mais de 80% dos leads de WhatsApp estão quando tomam a decisão de contato.' },
+              { num: '03', title: 'Integração direta ao WhatsApp', desc: 'Cada CTA é configurado com mensagem pré-preenchida e rastreamento de origem. O lead chega no seu WhatsApp já identificado — você sabe de qual campanha ou link ele veio.' },
+            ].map((pillar) => (
+              <div key={pillar.num} className="bg-white/[0.03] border border-white/[0.06] rounded-xl p-6 lg:p-8">
+                <span className="text-xs font-semibold tracking-widest uppercase mb-4 block" style={{ color: ACCENT }}>{pillar.num}</span>
+                <h3 className="font-display font-bold text-lg lg:text-xl mb-3">{pillar.title}</h3>
+                <p className="text-white/40 text-sm lg:text-[15px] leading-relaxed font-body">{pillar.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== TIMELINE 24H ===== */}
+      <section className="px-5 lg:px-8 py-20 lg:py-28 border-t border-white/5">
+        <div className="max-w-[1200px] mx-auto">
+          <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl tracking-tight mb-4">
+            Como as 24 horas são usadas
+          </h2>
+          <p className="text-white/40 text-base lg:text-lg max-w-2xl leading-relaxed mb-12 lg:mb-16 font-body">
+            Cada hora tem um dono. Sem reunião de alinhamento, sem aprovação em loop.
+          </p>
+
+          <div className="space-y-0">
+            {[
+              { phase: '01', title: 'Briefing acelerado', time: '1h', desc: 'Você preenche nosso formulário inteligente — sem reunião, sem call. Em menos de uma hora temos tudo que precisamos: oferta, público, diferencial e prova social.', dotColor: ACCENT },
+              { phase: '02', title: 'Estruturação PCS-24', time: '8h', desc: 'Nossa equipe aplica a arquitetura de conversão e redige o copy persuasivo baseado nas informações do briefing. Você não espera — a execução já começou.', dotColor: ACCENT },
+              { phase: '03', title: 'Integração e testes', time: '4h', desc: 'Configuração do redirecionamento para o WhatsApp com mensagem personalizada, rastreamento de origem e testes em mobile e desktop.', dotColor: ACCENT },
+              { phase: '04', title: 'Entrega e deploy', time: 'Fim', desc: 'Seu site no ar, no seu domínio, configurado e pronto para receber tráfego. Você recebe o link e começa a mandar leads hoje.', dotColor: '#25d366' },
+            ].map((step, i) => (
+              <div key={step.phase} className="flex gap-4 lg:gap-8">
+                {/* Left: time */}
+                <div className="w-16 lg:w-24 flex-shrink-0 text-right pt-6">
+                  <span className="text-xs lg:text-sm font-semibold text-white/30 tracking-wide">{step.time}</span>
+                </div>
+
+                {/* Center: line + dot */}
+                <div className="flex flex-col items-center flex-shrink-0">
+                  <div className="w-3 h-3 rounded-full border-2 mt-7" style={{ borderColor: step.dotColor, backgroundColor: i === 3 ? step.dotColor : 'transparent' }} />
+                  {i < 3 && <div className="w-px flex-1 bg-white/10" />}
+                </div>
+
+                {/* Right: content */}
+                <div className="pb-10 lg:pb-14 pt-4">
+                  <span className="text-xs font-semibold tracking-widest uppercase text-white/20 block mb-1">Fase {step.phase}</span>
+                  <h3 className="font-display font-bold text-base lg:text-lg mb-2">{step.title}</h3>
+                  <p className="text-white/40 text-sm lg:text-[15px] leading-relaxed max-w-xl font-body">{step.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== OFERTA ===== */}
+      <section id="oferta" className="px-5 lg:px-8 py-20 lg:py-28 border-t border-white/5">
+        <div className="max-w-[1200px] mx-auto">
+          <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl tracking-tight mb-3">
+            Tudo que você recebe
+          </h2>
+          <p className="text-white/40 text-base lg:text-lg max-w-2xl leading-relaxed mb-12 lg:mb-16 font-body">
+            Uma decisão, sem pegadinhas. O preço cobre tudo listado abaixo.
+          </p>
+
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12">
+            {/* List items */}
+            <div className="lg:col-span-3 space-y-6">
+              {[
+                { title: 'Página de vendas profissional (PCS-24)', desc: 'Design focado em conversão, mobile-first, com estrutura copy validada.' },
+                { title: 'Integração WhatsApp com mensagem pré-configurada', desc: 'Botão flutuante + CTA com mensagem personalizada para o seu negócio.' },
+                { title: 'Publicação no seu domínio', desc: 'Hospedagem de alta velocidade, carregamento em menos de 2 segundos.' },
+                { title: 'Certificado SSL', desc: 'Confiança visual que aumenta a taxa de conversão do visitante.' },
+              ].map((item, i) => (
+                <div key={i} className="flex gap-4">
+                  <Check className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: '#25d366' }} />
                   <div>
-                    <Badge className="bg-yellow-400 text-yellow-900 font-semibold text-sm mb-6 px-4 py-2 rounded-full">
-                      {t('services.featured.badge')}
-                    </Badge>
-                    <h3 className="text-white text-2xl sm:text-3xl md:text-4xl font-semibold tracking-[-0.02em] mb-4 leading-[1.1]">
-                      {t('services.featured.title')}
-                    </h3>
-                    <p className="text-blue-100 text-lg mb-2 font-light">
-                      {t('services.featured.from')}
-                    </p>
-                    <div className="text-white text-4xl sm:text-5xl font-semibold tracking-[-0.03em] mb-8">
-                      {t('services.featured.price')}
-                    </div>
-                    <Button 
-                      onClick={openWhatsApp} 
-                      size="lg" 
-                      className="bg-white text-blue-700 hover:bg-gray-50 font-semibold px-8 py-5 rounded-xl shadow-lg w-full sm:w-auto text-base"
-                    >
-                      {t('services.featured.cta')}
-                      <ArrowRight className="ml-2 w-5 h-5" />
-                    </Button>
-                  </div>
-                  <div className="space-y-4">
-                    {featuredItems.map((item) => (
-                      <div key={item} className="flex items-center space-x-3 text-white/90">
-                        <CheckCircle className="w-5 h-5 text-green-300 flex-shrink-0" />
-                        <span className="text-base font-medium">{item}</span>
-                      </div>
-                    ))}
+                    <h4 className="font-semibold text-base mb-1">{item.title}</h4>
+                    <p className="text-white/40 text-sm leading-relaxed font-body">{item.desc}</p>
                   </div>
                 </div>
-              </div>
-            </div>
-
-            {/* Other services */}
-            <div className="text-center mb-12">
-              <p className="text-gray-400 text-sm font-medium uppercase tracking-widest">
-                {t('services.other')}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-              {serviceCards.map(({ icon: Icon, title, desc, bgClass, iconClass, hoverBg }) => (
-                <Card key={title} className="group border-0 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1 rounded-2xl bg-white">
-                  <CardContent className="p-8 sm:p-10">
-                    <div className={`${bgClass} w-14 h-14 rounded-2xl flex items-center justify-center mb-6 ${hoverBg} transition-colors duration-300`}>
-                      <Icon className={`w-6 h-6 ${iconClass} group-hover:text-white transition-colors duration-300`} />
-                    </div>
-                    <h3 className="text-base font-semibold text-gray-900 mb-3 tracking-[-0.01em]">{title}</h3>
-                    <p className="text-gray-500 text-[14px] leading-[1.7]">{desc}</p>
-                  </CardContent>
-                </Card>
               ))}
+
+              {/* Bonus */}
+              <div className="flex gap-4 bg-white/[0.04] border border-white/[0.08] rounded-xl p-5">
+                <Check className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: ACCENT }} />
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <h4 className="font-semibold text-base">Script de Atendimento "Lead Quente"</h4>
+                    <span className="text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded" style={{ backgroundColor: ACCENT, color: '#000' }}>BÔNUS</span>
+                  </div>
+                  <p className="text-white/40 text-sm leading-relaxed font-body">Guia prático de como fechar a venda assim que o lead chamar no seu WhatsApp.</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Price card */}
+            <div className="lg:col-span-2 lg:sticky lg:top-24 self-start">
+              <div className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6 lg:p-8">
+                <span className="text-xs font-semibold tracking-widest uppercase text-white/30 block mb-4">Investimento único</span>
+                <div className="font-display font-extrabold text-4xl lg:text-5xl tracking-tight mb-2">
+                  R$ <span className="text-white/30">[PREÇO]</span>
+                </div>
+                <p className="text-white/30 text-sm mb-8 font-body">Entrega em até 24h após o briefing</p>
+
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full flex items-center justify-center gap-2 font-semibold text-base py-4 rounded-lg transition-all duration-200 hover:opacity-90 bg-[#25d366] text-white mb-6"
+                >
+                  <MessageCircle className="w-5 h-5" />
+                  Quero minha página agora
+                </a>
+
+                {/* Guarantee */}
+                <div className="border border-white/[0.08] rounded-xl p-5 bg-white/[0.02]">
+                  <p className="text-white/50 text-xs leading-relaxed font-body">
+                    <strong className="text-white/70">Garantia de entrega:</strong> Se sua página não estiver no ar em 24 horas úteis após o envio do briefing, você recebe 100% do valor de volta. Sem burocracia.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* About Section */}
-        <LazySection rootMargin="50px" id="sobre">
-          <section className="py-16 sm:py-20 md:py-24 lg:py-28 px-5 sm:px-6 lg:px-10 bg-gradient-to-br from-blue-50/60 to-white">
-            <div className="max-w-[1280px] mx-auto">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-24 items-center">
-              <div className="order-2 lg:order-1">
-                  <div className="relative max-w-md mx-auto lg:max-w-none">
-                    <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-5 sm:p-6 text-white shadow-xl inline-block">
-                      <div className="text-center">
-                        <div className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em]">200+</div>
-                        <div className="text-blue-200 text-xs sm:text-sm font-medium">{t('about.delivered')}</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="space-y-8 order-1 lg:order-2 text-center lg:text-left">
-                  <div>
-                    <h2 className="text-[1.75rem] sm:text-[2rem] md:text-[2.5rem] font-light text-gray-900 mb-6 tracking-[-0.03em] leading-[1.1]">
-                      {t('about.title')} <span className="text-blue-600 font-normal">{t('about.titleHighlight')}</span>
-                    </h2>
-                    <p className="text-base sm:text-lg text-gray-500 leading-[1.7] mb-6 italic">
-                      "{t('about.bio1')}"
-                    </p>
-                  </div>
-
-                  <div className="space-y-5 text-[15px]">
-                    <p className="text-gray-600 leading-[1.8]">
-                      {t('about.bio2')}
-                    </p>
-                    <p className="text-gray-600 leading-[1.8]">
-                      {t('about.bio3')}
-                    </p>
-                  </div>
-
-                  <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100/80">
-                    <h4 className="font-semibold text-gray-900 mb-6 text-sm uppercase tracking-widest">{t('about.title')} {t('about.titleHighlight')}</h4>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                      {[
-                        { icon: Target, label: t('about.fastResults'), sub: t('about.fastResultsDesc') },
-                        { icon: Users, label: t('about.globalService'), sub: t('about.globalServiceDesc') },
-                        { icon: Award, label: t('about.sitesCreated'), sub: t('about.sitesCreatedDesc') },
-                        { icon: Clock, label: t('about.delivery24h'), sub: t('about.delivery24hDesc') },
-                      ].map(({ icon: ItemIcon, label, sub }) => (
-                        <div key={label} className="flex items-start space-x-3">
-                          <ItemIcon className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
-                          <div>
-                            <div className="font-medium text-gray-900 text-sm">{label}</div>
-                            <div className="text-xs text-gray-400 mt-0.5">{sub}</div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-        </LazySection>
-
-        {/* Testimonials */}
-        <LazySection rootMargin="50px">
-          <section className="py-16 sm:py-20 md:py-24 lg:py-28 px-5 sm:px-6 lg:px-10 bg-gray-50/80">
-            <div className="max-w-[1280px] mx-auto">
-              <div className="text-center mb-16 sm:mb-20 max-w-3xl mx-auto">
-                <h2 className="text-[1.75rem] sm:text-[2rem] md:text-[2.5rem] lg:text-[2.75rem] font-light text-gray-900 mb-6 tracking-[-0.03em] leading-[1.1]">
-                  {t('testimonials.title')} <span className="text-blue-600 font-normal">{t('testimonials.titleHighlight')}</span>
-                </h2>
-                <p className="text-base sm:text-lg text-gray-500 leading-[1.7]">
-                  {t('testimonials.subtitle')}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
-                {testimonials.map(({ initials, name, role, text, bgClass, textClass }) => (
-                  <Card key={name} className="border-0 shadow-sm hover:shadow-xl transition-all duration-500 bg-white rounded-2xl">
-                    <CardContent className="p-8">
-                      <div className="flex items-center mb-5">
-                        {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 text-yellow-400 fill-current" />)}
-                      </div>
-                      <p className="text-gray-600 mb-8 italic text-[15px] leading-[1.8]">
-                        {text}
-                      </p>
-                      <div className="flex items-center">
-                        <div className={`w-10 h-10 ${bgClass} rounded-full flex items-center justify-center mr-3 flex-shrink-0`}>
-                          <span className={`${textClass} font-semibold text-xs`}>{initials}</span>
-                        </div>
-                        <div>
-                          <div className="font-medium text-gray-900 text-sm">{name}</div>
-                          <div className="text-xs text-gray-400">{role}</div>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </div>
-          </section>
-        </LazySection>
-
-        {/* FAQ Section */}
-        <LazySection rootMargin="100px" id="contato">
-          <section className="py-16 sm:py-20 md:py-24 lg:py-28 px-5 sm:px-6 lg:px-10 bg-white">
-            <div className="max-w-[1280px] mx-auto">
-              <div className="text-center mb-16 sm:mb-20 max-w-3xl mx-auto">
-                <h2 className="text-[1.75rem] sm:text-[2rem] md:text-[2.5rem] lg:text-[2.75rem] font-light text-gray-900 mb-6 tracking-[-0.03em] leading-[1.1]">
-                  {t('faq.title')} <span className="text-blue-600 font-normal">{t('faq.titleHighlight')}</span>
-                </h2>
-                <p className="text-base sm:text-lg text-gray-500 leading-[1.7]">
-                  {t('faq.subtitle')}
-                </p>
-              </div>
-
-              <div className="max-w-3xl mx-auto space-y-5">
-                {faqItems.map(({ q, a }) => (
-                  <Card key={q} className="border-0 shadow-sm hover:shadow-md transition-all duration-300 rounded-2xl">
-                    <CardContent className="p-8 sm:p-10">
-                      <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-4 tracking-[-0.01em]">{q}</h3>
-                      <p className="text-[15px] text-gray-500 leading-[1.8]">{a}</p>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </div>
-          </section>
-        </LazySection>
-
-        {/* Footer */}
-        <footer className="bg-gray-950 text-white py-20 sm:py-24 md:py-28 px-5 sm:px-6 lg:px-10">
-          <div className="max-w-[1280px] mx-auto">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-14">
-              <div className="sm:col-span-2 text-center sm:text-left">
-                <div className="flex items-center justify-center sm:justify-start space-x-3 mb-8">
-                  <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="IAC Marketing" className="w-9 h-9" width={36} height={36} loading="lazy" decoding="async" />
-                  <span className="text-xl font-semibold tracking-[-0.02em]">IAC Marketing</span>
-                </div>
-                <p className="text-gray-400 mb-10 max-w-sm mx-auto sm:mx-0 text-[15px] leading-[1.8]">
-                  {t('footer.desc')}
-                </p>
-                <div className="flex justify-center sm:justify-start space-x-3 mb-10">
-                  {['🇧🇷', '🇵🇹', '🇪🇸', '🇺🇸'].map((flag) => (
-                    <div key={flag} className="bg-gray-800/80 p-2.5 rounded-xl"><span className="text-xl">{flag}</span></div>
-                  ))}
-                </div>
-                
-                <div className="flex justify-center sm:justify-start">
-                  <a href="https://www.instagram.com/isa.almeidaac?igsh=MWlkNGd4cXEzN3gzbQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-5 py-3 rounded-xl flex items-center space-x-2.5 transition-all duration-300 hover:shadow-lg text-sm font-medium">
-                    <Instagram className="w-5 h-5 flex-shrink-0" />
-                    <span>@isa.almeidaac</span>
-                  </a>
-                </div>
-              </div>
-              
-              <div className="text-center sm:text-left">
-                <h4 className="font-semibold mb-6 text-xs uppercase tracking-[0.15em] text-gray-400">{t('footer.services')}</h4>
-                <ul className="space-y-4 text-gray-400 text-[15px]">
-                  <li className="hover:text-gray-200 transition-colors cursor-pointer">{t('footer.sites1day')}</li>
-                  <li className="hover:text-gray-200 transition-colors cursor-pointer">{t('footer.paidTraffic')}</li>
-                  <li className="hover:text-gray-200 transition-colors cursor-pointer">{t('footer.mediaProduction')}</li>
-                  <li className="hover:text-gray-200 transition-colors cursor-pointer">{t('footer.digitalConsulting')}</li>
-                </ul>
-              </div>
-              
-              <div className="text-center sm:text-left">
-                <h4 className="font-semibold mb-6 text-xs uppercase tracking-[0.15em] text-gray-400">{t('footer.contact')}</h4>
-                <ul className="space-y-4 text-gray-400 text-[15px]">
-                  <li>📧 <a href="mailto:suport@iacmarketing.digital" className="hover:text-gray-200 transition-colors">suport@iacmarketing.digital</a></li>
-                  <li>📱 <a href="https://wa.me/5511952137004" target="_blank" rel="noopener noreferrer" className="hover:text-gray-200 transition-colors">+55 11 95213-7004</a></li>
-                  <li>{t('footer.delivery24h')}</li>
-                  <li>{t('footer.internationalService')}</li>
-                </ul>
-                <h4 className="font-semibold mt-8 mb-4 text-xs uppercase tracking-[0.15em] text-gray-400">Links</h4>
-                <ul className="space-y-3 text-gray-400 text-[15px]">
-                  <li><Link to="/sobre" className="hover:text-gray-200 transition-colors">Sobre</Link></li>
-                  <li><Link to="/contato" className="hover:text-gray-200 transition-colors">Contato</Link></li>
-                  <li><Link to="/blog" className="hover:text-gray-200 transition-colors">Blog</Link></li>
-                  <li><Link to="/politica-de-privacidade" className="hover:text-gray-200 transition-colors">Política de Privacidade</Link></li>
-                  <li><Link to="/termos-de-uso" className="hover:text-gray-200 transition-colors">Termos de Uso</Link></li>
-                </ul>
-              </div>
-            </div>
-            
-            <div className="border-t border-gray-800/60 mt-16 sm:mt-20 pt-8 text-center text-gray-500 text-sm tracking-wide">
-              <p>{t('footer.copyright')}</p>
-            </div>
+      {/* ===== ARGUMENTO PSICOLÓGICO ===== */}
+      <section className="px-5 lg:px-8 py-16 lg:py-24" style={{ backgroundColor: '#1a5c3a' }}>
+        <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div>
+            <span className="text-xs font-semibold tracking-widest uppercase text-white/40 block mb-4">O porquê psicológico</span>
+            <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl tracking-tight text-white mb-4">
+              Velocidade não é conforto.<br />É vantagem competitiva.
+            </h2>
+            <p className="text-white/60 text-base leading-relaxed font-body">
+              O PCS-24 existe porque cada dia sem uma página de conversão é um custo real — não uma perda futura hipotética. Leads que chegam hoje não esperam você terminar o briefing de uma agência na semana que vem.
+            </p>
           </div>
-        </footer>
+          <div className="text-center lg:text-right">
+            <div className="font-display font-extrabold text-7xl sm:text-8xl lg:text-9xl tracking-tighter text-white/90">24h</div>
+            <p className="text-white/50 text-sm lg:text-base mt-2 font-body">
+              Da decisão de compra à sua página funcionando e recebendo leads no WhatsApp.
+            </p>
+          </div>
+        </div>
+      </section>
 
-      </div>{/* end main content wrapper */}
+      {/* ===== PROVAS REAIS ===== */}
+      <section className="px-5 lg:px-8 py-20 lg:py-28 border-t border-white/5" style={{ backgroundColor: BG_DARK }}>
+        <div className="max-w-[1200px] mx-auto">
+          <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl tracking-tight mb-3">
+            Resultados de quem já usou o PCS-24
+          </h2>
+          <p className="text-white/40 text-base lg:text-lg leading-relaxed mb-12 lg:mb-16 font-body">
+            Depoimentos reais de empresários que pararam de perder leads.
+          </p>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6">
+            {[
+              { text: 'Eu estava perdendo vendas porque não tinha um lugar para mandar os leads do Instagram. A IAC entregou tudo em um dia. No mesmo dia já recebi 3 orçamentos pelo WhatsApp.', name: '[Nome do cliente]', role: '[segmento] — Prestador de serviço local' },
+              { text: 'Tentei contratar uma agência antes. Dois meses de conversa e nada no ar. Com a IAC, paguei de manhã e de noite minha página já estava funcionando.', name: '[Nome do cliente]', role: '[segmento] — Infoprodutor' },
+              { text: 'O processo é simples: preenchi o formulário em 20 minutos e no dia seguinte recebi o link. Não precisei aprovar nada, não teve reunião, não teve revisão infinita.', name: '[Nome do cliente]', role: '[segmento] — Prova de processo' },
+            ].map((t, i) => (
+              <div key={i} className="bg-white/[0.03] border border-white/[0.06] rounded-xl p-6 lg:p-8 flex flex-col justify-between">
+                <p className="text-white/60 text-sm lg:text-[15px] leading-relaxed mb-6 font-body italic">"{t.text}"</p>
+                <div>
+                  <p className="font-semibold text-sm" style={{ color: ACCENT }}>{t.name}</p>
+                  <p className="text-white/30 text-xs">{t.role}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== CTA FINAL ===== */}
+      <section className="px-5 lg:px-8 py-20 lg:py-28 border-t border-white/5">
+        <div className="max-w-[800px] mx-auto text-center">
+          <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl tracking-tight mb-6">
+            Pronto para ter sua página amanhã?
+          </h2>
+          <p className="text-white/40 text-base lg:text-lg leading-relaxed mb-10 font-body">
+            Preencha o briefing hoje. Amanhã sua página estará no ar, integrada ao seu WhatsApp, capturando leads. Ou você recebe 100% do valor de volta.
+          </p>
+          <button
+            onClick={() => scrollTo('oferta')}
+            className="inline-flex items-center gap-2 font-semibold text-base px-8 py-4 rounded-lg transition-all duration-200 hover:opacity-90 hover:translate-y-[-1px]"
+            style={{ backgroundColor: ACCENT, color: '#000' }}
+          >
+            Começar agora
+            <ArrowRight className="w-5 h-5" />
+          </button>
+        </div>
+      </section>
+
+      {/* ===== FOOTER ===== */}
+      <footer className="px-5 lg:px-8 py-8 border-t border-white/[0.06]">
+        <div className="max-w-[1200px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+          <span className="text-white/30 text-sm font-body">© 2025 IAC Marketing Digital</span>
+          <span className="text-white/20 text-xs font-body">Protocolo de Conversão Síncrona PCS-24</span>
+        </div>
+      </footer>
     </div>
   );
 };
