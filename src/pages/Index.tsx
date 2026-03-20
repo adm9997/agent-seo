@@ -130,7 +130,7 @@ const Index = () => {
         <meta name="twitter:description" content="Protocolo PCS-24: página de vendas + WhatsApp ativa em 24 horas ou não paga. Mais de 200 páginas entregues em 5 países." />
         <meta name="twitter:image" content="https://iacmarketing.digital/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" />
         <meta name="robots" content="index, follow" />
-        <meta name="author" content="IAC Marketing — Isabelle Almeida Cardoso" />
+        <meta name="author" content="IAC Marketing Digital" />
       </Helmet>
       
       
