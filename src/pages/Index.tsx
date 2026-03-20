@@ -102,7 +102,7 @@ const Index = () => {
             <div className="flex items-center gap-8">
               <button onClick={() => scrollTo('problema')} className="text-sm text-white/60 hover:text-white transition-colors duration-200">O Problema</button>
               <button onClick={() => scrollTo('mecanismo')} className="text-sm text-white/60 hover:text-white transition-colors duration-200">PCS-24</button>
-              <button onClick={() => scrollTo('oferta')} className="text-sm text-white/60 hover:text-white transition-colors duration-200">Oferta</button>
+              
               <Link to="/blog" className="text-sm text-white/60 hover:text-white transition-colors duration-200">Blog</Link>
               <button
                 onClick={() => scrollTo('oferta')}
