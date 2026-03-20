@@ -497,61 +497,37 @@ const Index = () => {
           </div>
         </section>
 
-        {/* About Section */}
+        {/* Por que escolher Section */}
         <LazySection rootMargin="50px" id="sobre">
           <section className="py-16 sm:py-20 md:py-24 lg:py-28 px-5 sm:px-6 lg:px-10 bg-gradient-to-br from-blue-50/60 to-white">
             <div className="max-w-[1280px] mx-auto">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-24 items-center">
-              <div className="order-2 lg:order-1">
-                  <div className="relative max-w-md mx-auto lg:max-w-none">
-                    <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-5 sm:p-6 text-white shadow-xl inline-block">
-                      <div className="text-center">
-                        <div className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em]">200+</div>
-                        <div className="text-blue-200 text-xs sm:text-sm font-medium">{t('about.delivered')}</div>
+              <div className="text-center mb-14 sm:mb-20 max-w-3xl mx-auto">
+                <h2 className="text-[1.75rem] sm:text-[2rem] md:text-[2.5rem] font-light text-gray-900 mb-6 tracking-[-0.03em] leading-[1.1]">
+                  Por que sua página <span className="text-blue-600 font-normal">pode estar no ar amanhã</span>
+                </h2>
+                <p className="text-base sm:text-lg text-gray-500 leading-[1.7]">
+                  Enquanto outras agências demoram semanas, o Protocolo PCS-24 entrega sua página de vendas com WhatsApp em até 24 horas — sem reuniões longas e com garantia real.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
+                {[
+                  { icon: Clock, value: '24h', label: 'Entrega garantida', desc: 'Não entregou, não paga' },
+                  { icon: Target, value: '200+', label: 'Páginas entregues', desc: 'Com arquitetura validada' },
+                  { icon: Users, value: '15 min', label: 'Onboarding rápido', desc: 'Sem reuniões intermináveis' },
+                  { icon: Award, value: '100%', label: 'Foco em conversão', desc: 'WhatsApp ativo desde o 1º lead' },
+                ].map(({ icon: ItemIcon, value, label, desc }) => (
+                  <Card key={label} className="border-0 shadow-sm hover:shadow-xl transition-all duration-500 bg-white rounded-2xl text-center">
+                    <CardContent className="p-8">
+                      <div className="bg-blue-50 w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5">
+                        <ItemIcon className="w-7 h-7 text-blue-600" />
                       </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="space-y-8 order-1 lg:order-2 text-center lg:text-left">
-                  <div>
-                    <h2 className="text-[1.75rem] sm:text-[2rem] md:text-[2.5rem] font-light text-gray-900 mb-6 tracking-[-0.03em] leading-[1.1]">
-                      {t('about.title')} <span className="text-blue-600 font-normal">{t('about.titleHighlight')}</span>
-                    </h2>
-                    <p className="text-base sm:text-lg text-gray-500 leading-[1.7] mb-6 italic">
-                      "{t('about.bio1')}"
-                    </p>
-                  </div>
-
-                  <div className="space-y-5 text-[15px]">
-                    <p className="text-gray-600 leading-[1.8]">
-                      {t('about.bio2')}
-                    </p>
-                    <p className="text-gray-600 leading-[1.8]">
-                      {t('about.bio3')}
-                    </p>
-                  </div>
-
-                  <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100/80">
-                    <h4 className="font-semibold text-gray-900 mb-6 text-sm uppercase tracking-widest">{t('about.title')} {t('about.titleHighlight')}</h4>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                      {[
-                        { icon: Target, label: t('about.fastResults'), sub: t('about.fastResultsDesc') },
-                        { icon: Users, label: t('about.globalService'), sub: t('about.globalServiceDesc') },
-                        { icon: Award, label: t('about.sitesCreated'), sub: t('about.sitesCreatedDesc') },
-                        { icon: Clock, label: t('about.delivery24h'), sub: t('about.delivery24hDesc') },
-                      ].map(({ icon: ItemIcon, label, sub }) => (
-                        <div key={label} className="flex items-start space-x-3">
-                          <ItemIcon className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
-                          <div>
-                            <div className="font-medium text-gray-900 text-sm">{label}</div>
-                            <div className="text-xs text-gray-400 mt-0.5">{sub}</div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+                      <div className="text-2xl font-semibold text-blue-600 tracking-tight mb-1">{value}</div>
+                      <div className="font-medium text-gray-900 text-sm">{label}</div>
+                      <div className="text-xs text-gray-400 mt-1">{desc}</div>
+                    </CardContent>
+                  </Card>
+                ))}
               </div>
             </div>
           </section>
