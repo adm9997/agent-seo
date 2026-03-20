@@ -94,9 +94,12 @@ const Index = () => {
       {/* ===== NAV ===== */}
       <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-[#0a0a08]/95 backdrop-blur-md border-b border-white/5' : 'bg-transparent'}`}>
         <div className="max-w-[1200px] mx-auto px-5 lg:px-8 flex items-center justify-between h-16 lg:h-20">
-          <span className="text-xl lg:text-2xl font-bold tracking-tight">
-            IAC<span style={{ color: ACCENT }}>.</span>marketing
-          </span>
+          <Link to="/" className="flex items-center gap-2.5">
+            <img src="/lovable-uploads/5700f3fb-9fc2-4ea2-980e-215e677051d5.png" alt="iAC Marketing" className="h-9 lg:h-10 w-auto" />
+            <span className="text-lg lg:text-xl font-bold tracking-tight">
+              iAC<span style={{ color: ACCENT }}>.</span><span className="text-white/60 font-medium">MKT</span>
+            </span>
+          </Link>
 
           {isDesktop && (
             <div className="flex items-center gap-8">
