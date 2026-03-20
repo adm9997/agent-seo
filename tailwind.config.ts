@@ -18,8 +18,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        'sans': ['"Inter"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
-        'display': ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+        'sans': ['"DM Sans"', '"Inter"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+        'display': ['"Syne"', 'system-ui', '-apple-system', 'sans-serif'],
+        'body': ['"DM Sans"', '"Inter"', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         'micro': ['0.75rem', { lineHeight: '1rem', letterSpacing: '0.02em' }],
