@@ -31,6 +31,13 @@ img, video, iframe, canvas, svg {
   display: block;
 }
 
+.nav-logo {
+  height: 36px !important;
+  width: 36px !important;
+  max-width: none !important;
+  object-fit: contain;
+}
+
 .container, [class*="container"] {
   max-width: 100%;
   width: 100%;
