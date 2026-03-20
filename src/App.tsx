@@ -42,11 +42,11 @@ const App = () => (
       <MobilePerformanceOptimizer />
       <Toaster />
       <Sonner />
-      <WhatsAppFloatingButton />
-      <GlobalWhatsAppModal />
-      <ConversionSystem />
-      
+
       <BrowserRouter>
+        <WhatsAppFloatingButton />
+        <GlobalWhatsAppModal />
+        <ConversionSystem />
         <CookieBanner />
         <HreflangTags />
         <Suspense fallback={<div className="min-h-screen" />}>
