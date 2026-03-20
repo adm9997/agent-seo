@@ -667,7 +667,7 @@ export const translations: Record<Locale, Record<string, string>> = {
     'testimonials.subtitle': 'Témoignages réels sur notre livraison en 1 jour',
     'testimonials.1.name': 'Maria Clara',
     'testimonials.1.role': 'CEO, E-commerce Brésil',
-    'testimonials.1.text': '"Je n\'y croyais pas quand Isabelle a dit qu\'elle livrerait mon site en 1 jour. Mais ils ont tenu exactement leur promesse ! Site professionnel et 300% plus de leads !"',
+    'testimonials.1.text': '"Je n\'y croyais pas quand l\'équipe IAC a dit qu\'elle livrerait mon site en 1 jour. Mais ils ont tenu exactement leur promesse ! Site professionnel et 300% plus de leads !"',
     'testimonials.2.name': 'João Silva',
     'testimonials.2.role': 'Directeur, Conseil Portugal',
     'testimonials.2.text': '"Impressionnant ! J\'ai commandé le service le matin et le soir mon site était en ligne. Qualité professionnelle en temps record !"',
