@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Clock, ArrowLeft, ArrowRight, Home, User, Shield } from 'lucide-react';
 import { blogArticles } from '@/data/blogArticles';
+import { blogCoverImages } from '@/data/blogCoverImages';
 
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
