@@ -1650,6 +1650,9 @@ Não sabes por onde começar ou qual a estratégia certa para o teu negócio? **
     date: '18 Mar 2026',
     metaDescription: 'Entenda as diferenças entre tráfego orgânico e pago. Saiba quando usar cada estratégia para crescer seu negócio online com ROI comprovado.',
     imagePrompt: 'Gráfico comparativo mostrando duas setas: uma subindo lentamente (SEO/tráfego orgânico) e outra subindo rapidamente (Google Ads/tráfego pago), com ícones de moeda e calendário',
+    author: 'Isabelle Cardoso',
+    authorBio: 'Especialista em Marketing Digital com mais de 8 anos de experiência. Fundadora da IAC Marketing Digital.',
+    lastUpdated: 'Março 2026',
     content: `
 # Tráfego Orgânico vs Tráfego Pago: Qual a Diferença e Quando Usar Cada Um
 
