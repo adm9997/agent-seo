@@ -292,7 +292,7 @@ const Index = () => {
               Tudo que você recebe
             </h2>
             <p className="text-white/40 text-base lg:text-lg max-w-2xl leading-relaxed mb-12 lg:mb-16">
-              Uma decisão, sem pegadinhas. O preço cobre tudo listado abaixo.
+              Responda algumas perguntas rápidas e receba seu orçamento personalizado em até 3 minutos pelo WhatsApp.
             </p>
           </Reveal>
 
@@ -329,13 +329,12 @@ const Index = () => {
               </Reveal>
             </div>
 
+            {/* CTA Card — sem preço, foco no orçamento rápido */}
             <Reveal className="lg:col-span-2">
-              <div className="lg:sticky lg:top-24 self-start bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6 lg:p-8">
-                <span className="text-xs font-semibold tracking-widest uppercase text-white/30 block mb-4">Investimento único</span>
-                <div className="font-extrabold text-4xl lg:text-5xl tracking-tight mb-2">
-                  R$ <span className="text-white/30">[PREÇO]</span>
-                </div>
-                <p className="text-white/30 text-sm mb-8">Entrega em até 24h após o briefing</p>
+              <div className="lg:sticky lg:top-24 self-start bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6 lg:p-8 text-center">
+                <div className="font-extrabold text-5xl lg:text-6xl tracking-tight mb-3" style={{ color: ACCENT }}>3 min</div>
+                <p className="text-white/50 text-sm mb-2">para receber seu orçamento</p>
+                <p className="text-white/30 text-xs mb-8 leading-relaxed">Responda algumas perguntas rápidas no WhatsApp e receba uma proposta personalizada — sem reunião, sem espera.</p>
 
                 <a
                   href={WHATSAPP_URL}
@@ -344,21 +343,18 @@ const Index = () => {
                   className="w-full flex items-center justify-center gap-2 font-semibold text-base py-4 rounded-lg transition-all duration-200 hover:brightness-110 hover:translate-y-[-1px] active:scale-[0.97] bg-[#25d366] text-white mb-6 shadow-lg shadow-[#25d366]/10"
                 >
                   <MessageCircle className="w-5 h-5" />
-                  Quero minha página agora
+                  Solicitar orçamento agora
                 </a>
 
-                <div className="border border-white/[0.08] rounded-xl p-5 bg-white/[0.02]">
-                  <p className="text-white/50 text-xs leading-relaxed">
-                    <strong className="text-white/70">Garantia de entrega:</strong> Se sua página não estiver no ar em 24 horas úteis após o envio do briefing, você recebe 100% do valor de volta. Sem burocracia.
-                  </p>
+                <div className="flex items-center justify-center gap-2 text-white/30 text-xs">
+                  <Check className="w-3.5 h-3.5" style={{ color: '#25d366' }} />
+                  <span>Garantia: entrega em 24h ou dinheiro de volta</span>
                 </div>
               </div>
             </Reveal>
           </div>
         </div>
       </section>
-
-      {/* ===== ARGUMENTO PSICOLÓGICO ===== */}
       <section className="px-5 lg:px-8 py-16 lg:py-24 border-t border-white/[0.04]">
         <div className="max-w-[1200px] mx-auto">
           <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-8 lg:p-14">
