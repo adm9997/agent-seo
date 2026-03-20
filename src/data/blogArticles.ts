@@ -2793,7 +2793,7 @@ Uma página de R$ 397 convertendo em 24 horas tem ROI infinitamente superior a u
 ---
 
 [Página de vendas com WhatsApp em 24 horas](/) — valor a partir de R$ 397 com garantia real.
-    \`,
+    `,
   },
 ];
 
